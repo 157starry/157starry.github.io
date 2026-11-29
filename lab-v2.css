@@ -173,4 +173,28 @@
 .w-twin .ask:hover { color: #47e0ff; text-decoration: underline; }
 @media (max-width: 520px) { .w-twin { padding: 12px 5%; } .w-twin .q { font-size: 14px; } .w-twin .stage { width: 40%; } }
 
-@media (prefers-reduced-motion: reduce) { .w-twin .portal span, .w-twin .holo::before, .w-twin .holo.pop { animation: none; } .w-sotd .twk-sky i, .w-sotd .res { animation: none; transition: none; } .proj, .face, .peek { transition: none; } .blink, .w-term .cur, .w-novem .twk-sky i { animation: none; } }
+/* brass cosmic clock · Purrfect Tense · Jam Kosmik */
+.w-kos { background: radial-gradient(45% 70% at 50% 50%, rgba(201,164,92,.16), transparent 70%), radial-gradient(60% 80% at 85% 0%, rgba(90,110,220,.18), transparent 70%), radial-gradient(ellipse at 50% 120%, #1a1438, #070A1E 65%);
+  color: #F3E7C9; overflow: hidden; cursor: pointer; }
+.w-kos .twk-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #F3E7C9; animation: twk 4s ease-in-out infinite; }
+.w-kos > svg { position: absolute; inset: 4% 0; width: 100%; height: 92%; overflow: visible; }
+.w-kos .gears { fill: none; stroke: rgba(201,164,92,.22); stroke-width: 1.2; }
+.w-kos .gr { animation: kos-rot 60s linear infinite; } .w-kos .gr:nth-child(2) { animation-direction: reverse; animation-duration: 48s; } .w-kos .gr:nth-child(3) { animation-duration: 26s; }
+.w-kos .rim { fill: rgba(11,16,41,.55); stroke: #C9A45C; stroke-width: 2.2; } .w-kos .rim2 { fill: none; stroke: rgba(201,164,92,.4); stroke-width: 1; }
+.w-kos .tk { stroke: rgba(201,164,92,.45); stroke-width: 1; } .w-kos .tk.big { stroke: #C9A45C; stroke-width: 2; }
+.w-kos .face text { font-family: "Cinzel", var(--serif-display), serif; font-weight: 700; font-size: 11px; fill: #CFB27A; text-anchor: middle; letter-spacing: .04em; }
+.w-kos .orbits ellipse { fill: none; stroke: rgba(241,213,138,.28); stroke-width: .8; }
+.w-kos .halo { animation: kos-breathe 4s ease-in-out infinite; transform-origin: 200px 114px; }
+.w-kos .hand { stroke-linecap: round; } .w-kos .hand.h { stroke: #F1D58A; stroke-width: 3.4; } .w-kos .hand.m { stroke: #F1D58A; stroke-width: 2.2; } .w-kos .hand.s { stroke: #E2725B; stroke-width: 1; }
+.w-kos .k { position: absolute; left: 16px; top: 13px; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .3em; color: #C9A45C; }
+.w-kos .kos-line { position: absolute; left: 16px; bottom: 14px; max-width: 24%; font-family: "Cormorant Garamond", var(--serif-display), serif; font-style: italic; font-weight: 600; font-size: clamp(12px, 1.5vw, 15px); line-height: 1.25; color: #CFC4A8; opacity: .85; }
+.w-kos .ask { position: absolute; right: 16px; bottom: 12px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; letter-spacing: .04em; color: #A99E80; text-decoration: none; }
+.w-kos .ask:hover { color: #F1D58A; text-decoration: underline; }
+.w-kos .comet { position: absolute; top: 12%; left: -10%; width: 70px; height: 1.5px; background: linear-gradient(90deg, transparent, #F3E7C9); border-radius: 2px; opacity: 0; transform: rotate(14deg); animation: kos-comet 11s ease-in 3s infinite; }
+.w-kos.stir .rim { animation: kos-glow 1.4s ease-out; }
+@keyframes kos-rot { to { transform: rotate(360deg); } }
+@keyframes kos-breathe { 50% { transform: scale(1.5); opacity: .05; } }
+@keyframes kos-comet { 0% { left: -10%; opacity: 0; } 4% { opacity: .9; } 12% { left: 60%; opacity: 0; } 100% { left: 60%; opacity: 0; } }
+@keyframes kos-glow { 0% { stroke: #FFF3C4; filter: drop-shadow(0 0 10px #F1D58A); } 100% { stroke: #C9A45C; filter: none; } }
+@media (max-width: 520px) { .w-kos .kos-line { display: none; } .w-kos .k { font-size: 9px; } .w-kos .ask { font-size: 10px; right: 10px; bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { .w-kos .twk-sky i, .w-kos .gr, .w-kos .halo, .w-kos .comet, .w-kos.stir .rim { animation: none; } .w-twin .portal span, .w-twin .holo::before, .w-twin .holo.pop { animation: none; } .w-sotd .twk-sky i, .w-sotd .res { animation: none; transition: none; } .proj, .face, .peek { transition: none; } .blink, .w-term .cur, .w-novem .twk-sky i { animation: none; } }
