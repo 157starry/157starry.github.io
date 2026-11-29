@@ -233,7 +233,10 @@
     };
     let drag = null;
     this.idle = 0;
-    const down = (e) => { drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; this.idle = 0; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; };
+    // selama orrery di-drag/zoom, panel beranda memudar (lihat body.orrery-busy di style.css)
+    let busyT = 0;
+    const busy = (on) => { clearTimeout(busyT); document.body.classList.toggle('orrery-busy', on); };
+    const down = (e) => { busy(true); drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; this.idle = 0; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; };
     const move = (e) => {
       if (drag) {
         cam.gyaw -= (e.clientX - drag.x) * 0.006;
@@ -246,19 +249,20 @@
     };
     const up = (e) => {
       if (drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) { const id = pick(e); if (id) this.focus(id); }
-      drag = null; cv.style.cursor = 'grab';
+      drag = null; cv.style.cursor = 'grab'; busy(false);
     };
-    const leave = () => { if (this.opts.onHover) this.opts.onHover(null); };
-    const wheel = (e) => { e.preventDefault(); cam.gd = Math.max(5, Math.min(24, cam.gd * (1 + e.deltaY * 0.001))); this.idle = 0; };
+    const leave = () => { if (this.opts.onHover) this.opts.onHover(null); if (!drag) busy(false); };
+    const cancel = () => { drag = null; cv.style.cursor = 'grab'; busy(false); };
+    const wheel = (e) => { e.preventDefault(); busy(true); busyT = setTimeout(() => busy(false), 700); cam.gd = Math.max(5, Math.min(24, cam.gd * (1 + e.deltaY * 0.001))); this.idle = 0; };
     const onResize = () => this.resize();
     cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move);
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointerleave', leave);
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointerleave', leave); cv.addEventListener('pointercancel', cancel);
     cv.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('resize', onResize);
     cv.style.cursor = 'grab';
     this._unbind = () => {
       cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move);
-      cv.removeEventListener('pointerup', up); cv.removeEventListener('pointerleave', leave);
+      cv.removeEventListener('pointerup', up); cv.removeEventListener('pointerleave', leave); cv.removeEventListener('pointercancel', cancel); busy(false);
       cv.removeEventListener('wheel', wheel); window.removeEventListener('resize', onResize);
     };
   };
