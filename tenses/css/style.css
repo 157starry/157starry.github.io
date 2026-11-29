@@ -649,3 +649,28 @@ html[data-theme="day"] .sc-stars { opacity: .25; }
 .tower .fl-ico { flex-shrink: 0; width: 34px; height: 34px; color: var(--acc); opacity: .9; }
 .tower .floor.locked .fl-ico { color: var(--t3); }
 @media (max-width: 1259px) { .tw-art { display: none; } }
+
+/* ---------- beranda: Tuas Waktu & Roda Gigi berbahan liquid glass ---------- */
+.home .gears.panel, .home .lever.panel {
+  background: linear-gradient(140deg, rgba(255,255,255,.13), rgba(255,255,255,.035) 45%, rgba(255,255,255,.07));
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(255,255,255,.06), inset 0 0 24px rgba(241,213,138,.06), 0 14px 40px rgba(0,0,0,.28);
+  backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
+  transition: opacity .35s ease, transform .35s ease, filter .35s ease;
+  overflow: hidden;
+}
+.home .gears.panel::before, .home .lever.panel::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 60% at 18% -10%, rgba(255,255,255,.22), transparent 55%), radial-gradient(80% 50% at 100% 120%, rgba(241,213,138,.12), transparent 60%);
+}
+.home .gears.panel > *, .home .lever.panel > * { position: relative; }
+html[data-theme="day"] .home .gears.panel, html[data-theme="day"] .home .lever.panel {
+  background: linear-gradient(140deg, rgba(255,255,255,.42), rgba(255,255,255,.12) 45%, rgba(255,255,255,.26));
+  border-color: rgba(255,255,255,.7);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 14px 40px rgba(120,80,40,.16);
+}
+/* memudar saat orrery di-drag atau di-zoom */
+body.orrery-busy .home .gears.panel, body.orrery-busy .home .lever.panel { opacity: .07; filter: blur(2px); pointer-events: none; }
+body.orrery-busy .home .gears.panel { transform: translateY(10px); }
+body.orrery-busy .home .lever.panel { transform: translateX(-50%) translateY(10px); }
+@media (prefers-reduced-motion: reduce) { .home .gears.panel, .home .lever.panel { transition: opacity .2s; } body.orrery-busy .home .gears.panel, body.orrery-busy .home .lever.panel { transform: none; filter: none; } body.orrery-busy .home .lever.panel { transform: translateX(-50%); } }
