@@ -253,6 +253,94 @@ window.LAB_WORLDS = (function () {
     },
   });
 
+  // shared helper: a canvas that fills its card and keeps itself sharp
+  function cardCanvas(el, draw) {
+    const cv = el.querySelector("canvas"), g = cv.getContext("2d"); let w = 0, h = 0;
+    const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); draw.resize && draw.resize(w, h); };
+    fit(); if ("ResizeObserver" in window) new ResizeObserver(fit).observe(el);
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let last = 0; const tick = (ts) => { if (!el.isConnected) return; const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts; draw.frame(g, w, h, dt, ts / 1000); if (!still) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    return { still };
+  }
+
+  // How Indonesia says thank you — a dot archipelago that lights up one language at a time
+  const TK = [["Teurimong geunaseh", "Acehnese", 96.6, 4.4], ["Mauliate", "Batak", 99, 2.2], ["Bujur", "Batak", 98.3, 3.2], ["Saohagölö", "Nias", 97.6, 1.05], ["Tarimo kasih", "Minangkabau", 100.4, -0.8], ["Terimo kasih", "Jambi Malay", 103, -1.7], ["Nerima nihan", "Lampung", 104.9, -5], ["Makaseh", "Bangka Malay", 106, -2.2], ["Hatur nuhun", "Sundanese", 107.2, -6.9], ["Matur nuwun", "Javanese", 110.2, -7.3], ["Matur suwun", "Javanese (Malang)", 112.3, -7.9], ["Mator sekelangkong", "Madurese", 113.4, -7.1], ["Matur suksma", "Balinese", 115.1, -8.4], ["Tampi asih", "Sasak", 116.3, -8.6], ["Tarima kasih", "Bima", 118.7, -8.6], ["Tiba teing", "Manggarai", 120.4, -8.6], ["Songgompoasi", "Kaili", 119.9, -0.9], ["Makase", "Manado Malay", 124.8, 1.5], ["Makapulu sama'", "Minahasa", 124.9, 1.1], ["Odu'olo", "Gorontalo", 122.9, 0.6], ["Tinatauan", "Banggai", 123, -1.2], ["Tarima kasi'", "Mamuju", 119, -2.6], ["Kurre sumanga'", "Torajan", 119.9, -3], ["Kurru sumanga'", "Luwu", 120.3, -2.7], ["Kurru sumange", "Buginese", 120.1, -4.4], ["Tarima kasi", "Wolio", 122.7, -5.2], ["Nyawa", "Sumba", 120, -9.85], ["Nek seun banit", "Dawan (Uab Meto)", 124, -10.1], ["Obrigadu", "Tetun", 124.9, -9.6], ["Sukur dofu-dofu", "Ternate", 127.6, 0.9], ["Sukur dofu", "Tidore", 127.8, 0.4], ["Dangke", "Ambonese", 128.2, -3.5], ["Kasumasa", "Biak", 136, -1], ["Helem foi", "Sentani", 140.5, -2.7], ["Nagayawege", "Mee", 136.3, -3.9], ["Waa waa", "Yali", 139.3, -3.9]];
+  // rough island shapes in lon/lat: [lon, lat, rx, ry, rotation°]
+  const ISL = [[101.6, -.4, 6.6, 1.55, -38], [97.6, 1.1, .5, .3, 0], [106.2, -2.4, 1, .5, -30], [110.2, -7.3, 4.9, .72, 6], [113.6, -6.95, 1.1, .3, 0],
+    [115.1, -8.4, .6, .35, 0], [116.4, -8.6, .6, .3, 0], [118.2, -8.6, 1.4, .4, 0], [121, -8.65, 1.6, .4, -6], [124, -8.3, 1, .35, 0], [119.9, -9.6, .9, .45, -10], [124.4, -9.6, 1.6, .55, 30],
+    [114.2, .5, 4.1, 3.3, 10], [120.2, -1.6, .75, 1.9, 8], [119.8, -4.4, .65, 1.4, -8], [122.6, .75, 2.5, .4, -8], [124.6, 1.2, .5, .35, 0], [121.9, -4, 1.3, .45, 50], [121.8, -1.1, 1.3, .38, 15], [122.8, -4.8, .4, .5, 0],
+    [127.8, 1.1, .5, 1.3, 0], [129.5, -3.2, 1.6, .5, 0], [126.6, -3.3, .7, .5, 0], [138.2, -4.6, 6.2, 2.3, 18], [132.6, -1.4, 1.6, .9, 0], [135.9, -1, .7, .3, 0]];
+  const inIsl = (lo, la) => ISL.some(([cx, cy, rx, ry, rot]) => { const a = rot * Math.PI / 180, dx = lo - cx, dy = la - cy, u = dx * Math.cos(a) + dy * Math.sin(a), v = -dx * Math.sin(a) + dy * Math.cos(a); return (u / rx) ** 2 + (v / ry) ** 2 <= 1; });
+  W.push({
+    test: (p) => /thank ?you|terima.?kasih/i.test(p.name + " " + p.url), cls: "w-tk", sticker: ["new ✧", "pink"],
+    html: (p) => `<canvas aria-hidden="true"></canvas><div class="k">✦ 36 WAYS · ONE WORD</div>
+      <div class="say"><b data-w></b><span data-l></span></div>
+      ${p.url ? `<a class="ask" href="${p.url}" target="_blank" rel="noopener">walk the map ↗</a>` : ""}`,
+    init(el) {
+      let dots = [], i = Math.floor(Math.random() * TK.length), shown = -1, t = 0, glow = 0, X, Y;
+      const wEl = el.querySelector("[data-w]"), lEl = el.querySelector("[data-l]"), say = el.querySelector(".say");
+      const show = () => { wEl.textContent = TK[i][0]; lEl.textContent = TK[i][1]; say.classList.remove("in"); void say.offsetWidth; say.classList.add("in"); glow = 1; shown = i; };
+      const view = cardCanvas(el, {
+        resize(w, h) {
+          const s = Math.min(w / 47, h / 21); X = (lo) => w / 2 + (lo - 118.5) * s; Y = (la) => h * .44 - (la + 2.6) * s;
+          dots = []; const step = Math.max(.42, 5.2 / s);
+          for (let lo = 94; lo < 142; lo += step) for (let la = -11.5; la < 6.5; la += step) if (inIsl(lo, la)) dots.push([X(lo), Y(la), Math.random() * 6.28]);
+        },
+        frame(g, w, h, dt, now) {
+          t += dt; glow = Math.max(0, glow - dt * .5);
+          if (shown < 0 || t > 2.8) { if (shown >= 0) i = (i + 1) % TK.length; t = 0; show(); }
+          g.clearRect(0, 0, w, h);
+          const ax = X(TK[i][2]), ay = Y(TK[i][3]);
+          for (const [x, y, ph] of dots) {
+            const d = Math.hypot(x - ax, y - ay), near = Math.max(0, 1 - d / 46);
+            g.fillStyle = near > 0 ? `rgba(255,${190 - near * 40},${150 - near * 50},${.35 + near * .65})` : `rgba(246,226,214,${.16 + .08 * Math.sin(now * 1.3 + ph)})`;
+            g.beginPath(); g.arc(x, y, 1.2 + near * 1.6, 0, 6.28); g.fill();
+          }
+          g.strokeStyle = `rgba(255,170,140,${.25 + glow * .5})`; g.lineWidth = 1;
+          g.beginPath(); g.arc(ax, ay, 6 + (1 - glow) * 16, 0, 6.28); g.stroke();
+          g.fillStyle = "#FFD9B8"; g.beginPath(); g.arc(ax, ay, 3, 0, 6.28); g.fill();
+        },
+      });
+      el.addEventListener("click", (e) => { if (e.target.closest("a")) return; i = (i + 1) % TK.length; t = 0; show(); });
+      if (view.still) show();
+    },
+  });
+
+  // How Indonesia says I love you — a heart of phrases, each row drifting its own way
+  const AC = ["Abdi bogoh ka anjeun", "Aku tresno karo kowe", "Gue cinte elo", "Sengkok lebur ka be'nah", "Loen galak ngon gata", "Holong rohang ku tu ho", "Aku cinto kau", "Ambo mancintoi engkau", "Aku sayang samo kau", "Nyak cinta jama niku", "Titiang tresna sareng ragane", "Tiang meleq side", "Mada wara ade di ita", "Ulun cinta pian", "Ake uba iko", "Aku handak dengan ikau", "Meloka ri idi", "Ku kaboro' ko", "Kita sayang pa ngana", "Kita' ji kusayang", "Beta cinta ose", "Beta talalu cinta deng lu", "Sa cinta ko"];
+  W.push({
+    test: (p) => /i ?love ?you|aku.?cinta.?kamu/i.test(p.name + " " + p.url), cls: "w-acik", sticker: ["new ✧", "pink"],
+    html: (p) => `<canvas aria-hidden="true"></canvas><div class="k">♡ 23 LANGUAGES</div>
+      <div class="acik-line">one heart,<br>said twenty-three ways.</div>
+      ${p.url ? `<a class="ask" href="${p.url}" target="_blank" rel="noopener">hold the heart ↗</a>` : ""}`,
+    init(el) {
+      let rows = [], cx, cy, s, beat = 0;
+      const path = (g) => { g.beginPath(); for (let k = 0; k <= 120; k++) { const a = k / 120 * Math.PI * 2, x = 16 * Math.sin(a) ** 3, y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); k ? g.lineTo(cx + x * s, cy - y * s) : g.moveTo(cx + x * s, cy - y * s); } g.closePath(); };
+      cardCanvas(el, {
+        resize(w, h) {
+          s = Math.min(w * .5, h * .9) / 34; cx = w * .58; cy = h * .47; const fs = Math.max(8, s * 1.15);
+          rows = []; let k = 0;
+          for (let y = cy - 15 * s; y < cy + 18 * s; y += fs * 1.25) rows.push({ y, fs, off: Math.random() * 400, v: (k++ % 2 ? -1 : 1) * (8 + Math.random() * 8), start: Math.floor(Math.random() * AC.length) });
+        },
+        frame(g, w, h, dt, now) {
+          beat = Math.max(0, beat - dt * 1.6);
+          g.clearRect(0, 0, w, h);
+          g.save(); path(g); g.fillStyle = "rgba(255,143,143,.05)"; g.fill(); g.clip();
+          for (const r of rows) {
+            r.off += r.v * dt * (1 + beat * 8);
+            g.font = `600 ${r.fs}px "DM Sans", "Space Grotesk", system-ui, sans-serif`; g.textBaseline = "middle";
+            let x = -((r.off % 600) + 600) % 600 - 300, n = r.start;
+            while (x < w + 20) { const txt = AC[n % AC.length]; g.fillStyle = n % 2 ? "#FFC99A" : "#FF8F8F"; g.globalAlpha = .9; g.fillText(txt, x, r.y); x += g.measureText(txt).width + r.fs * .9; n++; }
+          }
+          g.restore(); g.globalAlpha = 1;
+          g.save(); path(g); g.strokeStyle = `rgba(255,143,143,${.18 + beat * .5})`; g.lineWidth = 1 + beat * 2; g.stroke(); g.restore();
+        },
+      });
+      el.addEventListener("click", (e) => { if (!e.target.closest("a")) beat = 1; });
+    },
+  });
+
   // where each character sits: [world test, svg, css position]
   const PEEKS = [
     [/tabula|gardenia/i, BUNNY, "right:22px;top:-26px;width:58px;height:58px"],

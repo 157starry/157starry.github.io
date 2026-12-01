@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terima Kasih — How Indonesia Says Thank You</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0a13; --ink:#f7e9d7; --muted:#b9a58f; --gold:#ffc878; --card:#1a1422; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  header { position: fixed; left: clamp(16px, 3vw, 40px); top: clamp(14px, 3vh, 32px); pointer-events: none; max-width: 520px; }
+  h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 4.4vw, 58px); line-height: 1; letter-spacing: -.5px; }
+  h1 em { font-weight: 400; color: var(--gold); }
+  header p { margin: 10px 0 0; color: var(--muted); font-size: clamp(13px, 1.3vw, 16px); line-height: 1.45; }
+  .controls { position: fixed; right: clamp(16px, 3vw, 40px); top: clamp(14px, 3vh, 32px); display: flex; gap: 8px; }
+  button.pill { pointer-events: auto; font: 600 14px "DM Sans", sans-serif; color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid rgba(247,233,215,.22); border-radius: 999px; height: 44px; padding: 0 18px; cursor: pointer; backdrop-filter: blur(6px); }
+  button.pill:hover, button.pill:focus-visible { background: rgba(255,200,120,.16); border-color: var(--gold); outline: none; }
+  .legend { position: fixed; left: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3vh, 28px); font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; pointer-events: none; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #8f6f4d; box-shadow: 0 0 6px #8f6f4d; }
+  .sw { font-weight: 700; color: var(--gold); }
+  #card { position: fixed; z-index: 10; width: min(300px, calc(100vw - 32px)); background: var(--card); border: 1px solid rgba(255,200,120,.35); border-radius: 18px; padding: 18px 20px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.55), 0 0 40px rgba(255,180,90,.12); opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .2s, transform .2s; pointer-events: none; }
+  #card.show { opacity: 1; transform: none; pointer-events: auto; }
+  #card .phrase { font-family: Fraunces, Georgia, serif; font-size: 28px; line-height: 1.1; color: var(--gold); }
+  #card .lang { margin-top: 10px; font-weight: 700; font-size: 16px; }
+  #card .reg { margin-top: 2px; color: var(--muted); font-size: 14px; }
+  #card .alt { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  #card .x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; border-radius: 50%; }
+  #panel { position: fixed; z-index: 20; top: 0; right: 0; height: 100%; width: min(380px, 100vw); background: #140f1b; border-left: 1px solid rgba(247,233,215,.12); transform: translateX(100%); transition: transform .3s ease; overflow-y: auto; padding: 24px 22px 40px; }
+  #panel.open { transform: none; }
+  #panel h2 { margin: 0 0 4px; font-family: Fraunces, Georgia, serif; font-size: 28px; }
+  #panel h3 { margin: 22px 0 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  #panel .row { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(247,233,215,.08); color: var(--ink); font: 500 14px "DM Sans", sans-serif; padding: 10px 4px; cursor: pointer; }
+  #panel .row:hover, #panel .row:focus-visible { background: rgba(255,200,120,.08); outline: none; }
+  #panel .row b { font-weight: 700; }
+  #panel .row i { font-style: normal; color: var(--muted); text-align: right; }
+  #panel .src { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  #panel .src a { color: var(--gold); }
+  #panel .close { position: absolute; top: 14px; right: 14px; }
+  .stats { position: fixed; right: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3vh, 28px); display: flex; gap: 28px; align-items: flex-end; z-index: 5; }
+  .stat .num { font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1; color: var(--ink); }
+  .stat .num small { font-family: "DM Sans", sans-serif; font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .stat.ours .num { color: var(--gold); }
+  .stat .lbl { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 190px; }
+  .stat .lbl a { color: var(--gold); text-decoration: none; border-bottom: 1px dashed rgba(255,200,120,.5); }
+  .bar { margin-top: 8px; width: 170px; height: 4px; border-radius: 2px; background: rgba(247,233,215,.12); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--gold); border-radius: 2px; }
+  #panel .stats { position: static; flex-wrap: wrap; gap: 18px 24px; margin: 18px 0 6px; padding: 16px 0; border-top: 1px solid rgba(247,233,215,.1); border-bottom: 1px solid rgba(247,233,215,.1); }
+  @media (max-width: 1150px) { body > .stats { left: clamp(16px, 3vw, 40px); right: auto; } .legend { bottom: 122px; } }
+  @media (max-width: 700px) { body > .stats { display: none; } }
+  @media (max-width: 700px) { .controls { top: auto; bottom: 16px; right: 16px; } .legend { bottom: 72px; flex-direction: column; gap: 6px; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A map of Indonesia made of the words for thank you in its regional languages. Use the All languages button for a text version."></canvas>
+
+<header>
+  <h1>How Indonesia says <em>thank you</em></h1>
+  <p>Every word on this map means “thank you”, in <span id="count">43</span> of Indonesia’s regional languages, placed where they are spoken. Brush the letters, click a word.</p>
+</header>
+
+<div class="controls">
+  <button class="pill" id="openList" aria-expanded="false" aria-controls="panel">All languages</button>
+</div>
+
+<div class="legend">
+  <span id="hint" hidden><span class="sw">⇆</span> drag to explore the map</span>
+  <span><span class="sw">Aa</span> “thank you” in the local language</span>
+  <span><span class="dot"></span> no verified source yet</span>
+</div>
+
+<div class="stats" aria-label="Language counts">
+  <div class="stat">
+    <div class="num">718<small>languages</small></div>
+    <div class="lbl">National record: <a href="https://pusbanglin.kemendikdasmen.go.id/sakip/628_LAKIP_2019.pdf" target="_blank" rel="noopener">Badan Bahasa, Laporan Kinerja 2019</a> (verified across 2,560 research areas)</div>
+  </div>
+  <div class="stat">
+    <div class="num">706<small>living</small></div>
+    <div class="lbl">International record: <a href="https://www.ethnologue.com/country/ID/" target="_blank" rel="noopener">Ethnologue</a> (indigenous languages)</div>
+  </div>
+  <div class="stat ours">
+    <div class="num"><span class="statCount">43</span><small>on this map</small></div>
+    <div class="bar"><i class="statBar" style="width:6%"></i></div>
+    <div class="lbl">have a verified “thank you” so far: <span class="statPct">6%</span> of 718</div>
+  </div>
+</div>
+
+<div id="card" role="dialog" aria-live="polite">
+  <button class="x" id="cardClose" aria-label="Close">×</button>
+  <div class="phrase" id="cPhrase"></div>
+  <div class="lang" id="cLang"></div>
+  <div class="reg" id="cReg"></div>
+  <div class="alt" id="cAlt"></div>
+</div>
+
+<aside id="panel" aria-label="All languages">
+  <button class="pill close" id="closeList">Close</button>
+  <h2>All languages</h2>
+  <p class="src">Indonesia has 700+ languages. In Indonesian, the national language, “thank you” is <b>terima kasih</b>. Click a language to light it up on the map.</p>
+  <div id="panelStats"></div>
+  <div id="list"></div>
+  <h3>Sources</h3>
+  <p class="src">
+    Most phrases: <a href="https://mamikos.com/info/kosatakata-bahasa-di-berbagai-daerah-yang-sering-digunakan/" target="_blank" rel="noopener">Mamikos, “140 Kosakata Bahasa di Berbagai Daerah”</a>.
+    Minangkabau: <a href="https://en.wikipedia.org/wiki/Minangkabau_language" target="_blank" rel="noopener">Wikipedia</a>.
+    Jambi: <a href="https://www.idntimes.com/life/education/agnes-z-yonatan/tata-cara-penulisan-terima-kasih-yang-benar-c1c2" target="_blank" rel="noopener">IDN Times</a>.
+    Sentani: <a href="https://samdhana.org/node/346" target="_blank" rel="noopener">Samdhana Institute</a>.
+    Kaili: <a href="https://pustaka.taratsa.id/download/5482/pdf" target="_blank" rel="noopener">bilingual Kaili–Indonesian storybook</a>.
+    Dawan &amp; Tetun: <a href="https://en.wikipedia.org/wiki/Uab_Meto_language" target="_blank" rel="noopener">Wikipedia Uab Meto</a>, <a href="https://omniglot.com/language/phrases/tetum.php" target="_blank" rel="noopener">Omniglot Tetum</a>.
+    Banjar: <a href="https://omniglot.com/language/phrases/banjar.htm" target="_blank" rel="noopener">Omniglot</a>.
+    Sumba: <a href="https://www.traveloka.com/id-id/explore/destination/bahasa-sumba-trp/434973" target="_blank" rel="noopener">Traveloka</a>.
+    Mee: <a href="https://awidabydumupa.wordpress.com/2014/11/17/daftar-120-kata-bahasa-mee-paniai-mee-mana/" target="_blank" rel="noopener">Mee 120-word list</a>.
+    Yali: <a href="https://id.wikipedia.org/wiki/Bahasa_Yali" target="_blank" rel="noopener">Wikipedia</a>.
+    Biak: <a href="https://rri.co.id/biak/wisata/1737582/festival-kasumasa-2025-kkn-ppm-ugm-biak-elok-satukan-tiga-kampung" target="_blank" rel="noopener">RRI Biak</a>.
+    Torajan (kurre sumanga'): also confirmed in the Lingtersa journal (USU).<br><br>
+    Language names follow their sources (some, like Manado or Kendari, are named after a city). Word positions approximate where each language is spoken; they are not exact language borders. Coastlines are simplified. Glowing dots mark areas with no verified source yet; phrases were never guessed to fill them.
+  </p>
+</aside>
+
+<script>
+(() => {
+  // ---------- Data: ucapan terima kasih + titik perkiraan wilayah penutur [lon, lat] ----------
+  const LANGS = [
+    { w: ['Teurimong geunaseh', 'Sabah'], lang: 'Acehnese', reg: 'Aceh', isl: 'Sumatra', at: [96.6, 4.4] },
+    { w: ['Mauliate'], lang: 'Batak', reg: 'Sumatra Utara', isl: 'Sumatra', at: [99.0, 2.2] },
+    { w: ['Bujur'], lang: 'Batak', reg: 'Sumatra Utara', isl: 'Sumatra', at: [98.3, 3.2] },
+    { w: ['Saohagölö'], lang: 'Nias', reg: 'Pulau Nias, Sumatra Utara', isl: 'Sumatra', at: [97.6, 1.05] },
+    { w: ['Tarimo kasih'], lang: 'Minangkabau', reg: 'Sumatra Barat', isl: 'Sumatra', at: [100.4, -0.8] },
+    { w: ['Terimo kasih'], lang: 'Jambi Malay', reg: 'Jambi', isl: 'Sumatra', at: [103.0, -1.7] },
+    { w: ['Nerima nihan', 'Teghima kasih'], lang: 'Lampung', reg: 'Lampung', isl: 'Sumatra', at: [104.9, -5.0] },
+    { w: ['Makaseh'], lang: 'Bangka Malay', reg: 'Bangka Belitung', isl: 'Sumatra', at: [106.0, -2.2] },
+    { w: ['Hatur nuhun'], lang: 'Sundanese', reg: 'Jawa Barat & Banten', isl: 'Jawa & Madura', at: [107.2, -6.9] },
+    { w: ['Matur nuwun', 'Suwun', 'Kasuwun'], lang: 'Javanese', reg: 'Jawa Tengah & DIY', isl: 'Jawa & Madura', at: [110.2, -7.3] },
+    { w: ['Matur suwun'], lang: 'Javanese (Malang)', reg: 'Jawa Timur', isl: 'Jawa & Madura', at: [112.3, -7.9] },
+    { w: ['Mator sekelangkong', "Keso'on"], lang: 'Madurese', reg: 'Pulau Madura, Jawa Timur', isl: 'Jawa & Madura', at: [113.4, -7.1] },
+    { w: ['Matur suksma'], lang: 'Balinese', reg: 'Bali', isl: 'Nusa Tenggara & Bali', at: [115.1, -8.4] },
+    { w: ['Tampi asih'], lang: 'Sasak', reg: 'Lombok, NTB', isl: 'Nusa Tenggara & Bali', at: [116.3, -8.6] },
+    { w: ['Tarima kasih'], lang: 'Bima', reg: 'Sumbawa, NTB', isl: 'Nusa Tenggara & Bali', at: [118.7, -8.6] },
+    { w: ['Tiba teing', "Walidi'a"], lang: 'Manggarai', reg: 'Flores barat, NTT', isl: 'Nusa Tenggara & Bali', at: [120.4, -8.6] },
+    { w: ['Tarima kasih'], lang: 'Dayak Ngaju', reg: 'Kalimantan Tengah', isl: 'Kalimantan', at: [113.9, -2.0] },
+    { w: ['Tarima kasih'], lang: 'Dayak Maanyan', reg: 'Kalimantan Tengah & Selatan', isl: 'Kalimantan', at: [115.2, -2.0] },
+    { w: ['Tarima kasih'], lang: 'Banjarese', reg: 'Kalimantan Selatan', isl: 'Kalimantan', at: [114.9, -3.1] },
+    { w: ['Tarima kasih'], lang: 'Dayak Kenyah', reg: 'Kalimantan Timur & Utara', isl: 'Kalimantan', at: [116.0, 2.4] },
+    { w: ['Songgompoasi'], lang: 'Kaili', reg: 'Palu, Sulawesi Tengah', isl: 'Sulawesi', at: [119.9, -0.9] },
+    { w: ['Makase'], lang: 'Manado Malay', reg: 'Sulawesi Utara', isl: 'Sulawesi', at: [124.8, 1.5] },
+    { w: ["Makapulu sama'"], lang: 'Minahasa', reg: 'Sulawesi Utara', isl: 'Sulawesi', at: [124.9, 1.1] },
+    { w: ["Odu'olo"], lang: 'Gorontalo', reg: 'Gorontalo', isl: 'Sulawesi', at: [122.9, 0.6] },
+    { w: ['Terima kasih'], lang: 'Buol', reg: 'Sulawesi Tengah', isl: 'Sulawesi', at: [121.4, 1.0] },
+    { w: ['Tinatauan'], lang: 'Banggai', reg: 'Sulawesi Tengah', isl: 'Sulawesi', at: [123.0, -1.2] },
+    { w: ["Tarima kasi'"], lang: 'Mamuju', reg: 'Sulawesi Barat', isl: 'Sulawesi', at: [119.0, -2.6] },
+    { w: ["Tarima kasi'"], lang: 'Mandar', reg: 'Sulawesi Barat', isl: 'Sulawesi', at: [119.0, -3.4] },
+    { w: ["Kurre sumanga'"], lang: 'Torajan', reg: 'Sulawesi Selatan', isl: 'Sulawesi', at: [119.9, -3.0] },
+    { w: ["Kurru sumanga'"], lang: 'Luwu', reg: 'Luwu/Palopo, Sulawesi Selatan', isl: 'Sulawesi', at: [120.3, -2.7] },
+    { w: ['Kurru sumange', "Tarima kasi'"], lang: 'Buginese', reg: 'Sulawesi Selatan', isl: 'Sulawesi', at: [120.1, -4.4] },
+    { w: ["Tarima kasi'"], lang: 'Makassarese', reg: 'Sulawesi Selatan', isl: 'Sulawesi', at: [119.5, -5.2] },
+    { w: ['Tarima kasih'], lang: 'Kendari', reg: 'Sulawesi Tenggara', isl: 'Sulawesi', at: [122.4, -4.0] },
+    { w: ['Tarima kasi'], lang: 'Wolio', reg: 'Buton, Sulawesi Tenggara', isl: 'Sulawesi', at: [122.7, -5.2] },
+    { w: ['Tarima kasi'], lang: 'Wakatobi', reg: 'Wakatobi, Sulawesi Tenggara', isl: 'Sulawesi', at: [123.6, -5.4] },
+    { w: ['Nyawa', 'Nyawa kabali'], lang: 'Sumba', reg: 'Pulau Sumba, NTT', isl: 'Nusa Tenggara & Bali', at: [120.0, -9.85] },
+    { w: ['Nek seun banit'], lang: 'Dawan (Uab Meto)', reg: 'Timor Barat, NTT', isl: 'Nusa Tenggara & Bali', at: [124.0, -10.1] },
+    { w: ['Obrigadu'], lang: 'Tetun', reg: 'Belu & Malaka, NTT', isl: 'Nusa Tenggara & Bali', at: [124.9, -9.6] },
+    { w: ['Sukur dofu-dofu'], lang: 'Ternate', reg: 'Maluku Utara', isl: 'Maluku & Papua', at: [127.6, 0.9] },
+    { w: ['Sukur dofu'], lang: 'Tidore', reg: 'Maluku Utara', isl: 'Maluku & Papua', at: [127.8, 0.4] },
+    { w: ['Dangke', 'Tarima kasih'], lang: 'Ambonese', reg: 'Maluku', isl: 'Maluku & Papua', at: [128.2, -3.5] },
+    { w: ['Kasumasa'], lang: 'Biak', reg: 'Biak, Papua', isl: 'Maluku & Papua', at: [136.0, -1.0] },
+    { w: ['Helem foi'], lang: 'Sentani', reg: 'Danau Sentani, Jayapura', isl: 'Maluku & Papua', at: [140.5, -2.7] },
+    { w: ['Nagayawege', 'Idekagagaa'], lang: 'Mee', reg: 'Paniai, Papua Tengah', isl: 'Maluku & Papua', at: [136.3, -3.9] },
+    { w: ['Waa waa'], lang: 'Yali', reg: 'Pegunungan Papua', isl: 'Maluku & Papua', at: [139.3, -3.9] }
+  ];
+  const RADIUS_DEG = 1.8; // makin jauh dari titik penutur → jadi titik redup
+
+  // ---------- Garis pulau (disederhanakan) [lon, lat] ----------
+  const ISLANDS = [
+    [[95.3,5.6],[97.5,5.2],[98.7,3.8],[100.3,2.2],[101.5,1.7],[103.0,0.6],[104.3,-0.8],[104.6,-1.8],[105.9,-3.0],[105.8,-5.8],[104.6,-5.9],[103.4,-4.9],[102.3,-4.0],[101.0,-2.5],[100.3,-1.0],[99.2,0.2],[98.7,1.7],[97.6,2.6],[96.4,3.9],[95.2,4.9]],
+    [[97.3,1.5],[97.9,1.0],[98.0,0.6],[97.5,0.6],[97.1,1.1]],
+    [[105.1,-1.6],[106.0,-1.6],[106.8,-3.0],[105.9,-3.0],[105.1,-2.1]],
+    [[107.6,-2.6],[108.3,-2.6],[108.3,-3.2],[107.6,-3.2]],
+    [[105.2,-6.8],[106.0,-6.0],[107.0,-5.9],[108.3,-6.3],[109.5,-6.8],[110.5,-6.9],[111.2,-6.6],[112.6,-6.9],[113.5,-7.1],[114.4,-7.7],[114.4,-8.6],[113.2,-8.3],[111.6,-8.3],[110.3,-8.1],[109.0,-7.7],[107.5,-7.6],[106.4,-7.4],[105.5,-6.9]],
+    [[112.7,-6.9],[114.0,-6.9],[114.0,-7.2],[112.7,-7.2]],
+    [[114.45,-8.1],[115.2,-8.05],[115.7,-8.4],[115.2,-8.85],[114.6,-8.4]],
+    [[116.0,-8.25],[116.6,-8.25],[116.7,-8.8],[116.0,-8.85]],
+    [[116.8,-8.4],[117.5,-8.2],[118.3,-8.3],[119.1,-8.4],[119.0,-8.8],[118.0,-8.9],[117.2,-9.0],[116.8,-8.8]],
+    [[119.8,-8.5],[121.0,-8.4],[122.3,-8.2],[123.0,-8.3],[122.8,-8.6],[121.5,-8.9],[120.2,-8.85]],
+    [[118.9,-9.6],[120.2,-9.5],[120.8,-10.1],[120.0,-10.3],[119.0,-9.9]],
+    [[123.5,-10.3],[124.5,-9.6],[125.5,-9.0],[127.0,-8.4],[127.2,-8.6],[125.5,-9.6],[124.4,-10.2],[123.6,-10.5]],
+    [[108.9,1.5],[109.6,2.0],[110.5,1.6],[111.5,1.2],[112.5,1.5],[113.5,1.3],[114.6,1.6],[115.6,2.8],[116.3,4.3],[117.6,4.2],[117.9,3.0],[118.0,1.5],[119.0,0.9],[117.9,0.6],[117.5,-0.5],[116.8,-1.5],[116.4,-2.6],[116.0,-3.8],[114.6,-4.1],[113.0,-3.1],[111.7,-3.2],[110.2,-2.9],[110.0,-1.6],[109.1,-0.6],[108.9,0.4]],
+    [[119.3,-5.6],[120.4,-5.6],[120.5,-3.0],[121.0,-2.6],[121.5,-4.6],[122.0,-4.9],[122.7,-4.4],[122.0,-3.2],[121.4,-1.9],[122.5,-1.0],[123.3,-0.9],[123.4,-0.6],[121.3,-0.5],[120.5,0.5],[121.0,0.4],[123.0,0.4],[124.3,0.4],[125.2,1.5],[124.8,1.7],[123.8,1.0],[122.5,1.0],[120.8,1.3],[120.2,0.8],[119.8,0.0],[119.5,-0.9],[118.9,-2.6],[119.4,-3.5],[119.6,-4.6]],
+    [[122.6,-4.7],[123.2,-4.9],[123.1,-5.6],[122.6,-5.5]],
+    [[127.6,1.9],[128.2,2.2],[128.0,1.0],[128.7,0.9],[128.2,0.4],[127.9,-0.5],[127.5,0.0],[127.6,1.0]],
+    [[125.9,-3.2],[126.8,-3.1],[127.2,-3.6],[126.2,-3.8]],
+    [[128.0,-3.0],[129.5,-2.8],[130.9,-3.4],[130.0,-3.6],[128.5,-3.5]],
+    [[135.4,-0.7],[136.3,-0.8],[136.2,-1.2],[135.5,-1.2]],
+    [[131.0,-1.4],[132.0,-0.4],[133.5,-0.7],[134.1,-0.9],[134.3,-2.4],[135.0,-3.3],[136.0,-2.3],[137.2,-1.5],[138.7,-1.8],[140.0,-2.4],[141.0,-2.6],[141.0,-9.1],[140.1,-8.2],[139.0,-8.1],[138.0,-8.4],[137.6,-7.5],[138.4,-6.9],[138.0,-5.6],[136.0,-4.6],[134.7,-4.1],[133.6,-3.6],[132.9,-4.0],[132.1,-2.9],[133.0,-2.4],[132.2,-2.2],[131.3,-1.5]]
+  ];
+  const LON0 = 94.6, LON1 = 141.6, LAT0 = 6.4, LAT1 = -11.0;
+  const COLORS = ['#ffd6a0', '#ffc27a', '#ffb39a', '#f6d48e', '#ffcf9e', '#f7b583', '#ffe2b8'];
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mapW = 0, maxPan = 0, panX = 0, W, H, DPR, scale, ox, oy, fontPx, chars = [], words = [], dots = [], grid, cellSize, glow;
+  const mouse = { x: -9999, y: -9999, down: false };
+  let hoverWord = -1, highlightLang = null, highlightUntil = 0;
+
+  const nLang = new Set(LANGS.map(l => l.lang.replace(/\s*\(.*\)/, ''))).size;
+  document.getElementById('count').textContent = nLang;
+  const pct = Math.round(nLang / 718 * 1000) / 10;
+  document.querySelectorAll('.statCount').forEach(e => e.textContent = nLang);
+  document.querySelectorAll('.statPct').forEach(e => e.textContent = pct + '%');
+  document.querySelectorAll('.statBar').forEach(e => e.style.width = Math.max(pct, 1.5) + '%');
+  document.getElementById('panelStats').appendChild(document.querySelector('body > .stats').cloneNode(true));
+  LANGS.forEach((l, i) => { l.color = COLORS[i % COLORS.length]; l.n = 0; });
+
+  // pulau tempat titik penutur berada (atau pulau terdekat bila titiknya di pulau kecil yang tak digambar)
+  function pip(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  function islandOf(pt) {
+    let k = ISLANDS.findIndex(p => pip(pt, p)); if (k >= 0) return k;
+    let bd = 1e9; ISLANDS.forEach((p, i) => p.forEach(v => { const d = Math.hypot(v[0] - pt[0], v[1] - pt[1]); if (d < bd) { bd = d; k = i; } })); return k;
+  }
+  const proj = (lon, lat) => [ox + (lon - LON0) * scale, oy + (LAT0 - lat) * scale];
+  const unproj = (x, y) => [LON0 + (x - ox) / scale, LAT0 - (y - oy) / scale];
+
+  function layout() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const narrow = W < 700;
+    const padX = narrow ? 8 : 40, padTop = narrow ? 190 : 160, padBot = narrow ? 130 : (W < 1150 ? 180 : 110);
+    const mw = LON1 - LON0, mh = LAT0 - LAT1;
+    scale = Math.min((W - padX * 2) / mw, (H - padTop - padBot) / mh);
+    if (scale < 24) scale = Math.min(24, (H - padTop - padBot) / mh);   // layar sempit: peta lebih besar, bisa digeser
+    mapW = mw * scale + padX * 2;
+    ox = mapW > W ? padX : (W - mw * scale) / 2;
+    maxPan = Math.max(0, mapW - W);
+    panX = Math.min(panX, maxPan);
+    document.getElementById('hint').hidden = maxPan === 0;
+    oy = padTop + ((H - padTop - padBot) - mh * scale) / 2;
+    fontPx = Math.max(7, Math.min(12, scale * 0.3));
+
+    // mask pulau
+    const WW = Math.ceil(Math.max(W, mapW));   // lebar dunia (bisa lebih lebar dari layar)
+    const m = document.createElement('canvas'); m.width = WW; m.height = H;
+    const mc = m.getContext('2d');
+    mc.fillStyle = '#fff';
+    ISLANDS.forEach(poly => { mc.beginPath(); poly.forEach(([lo, la], i) => { const [x, y] = proj(lo, la); i ? mc.lineTo(x, y) : mc.moveTo(x, y); }); mc.closePath(); mc.fill(); });
+    const data = mc.getImageData(0, 0, WW, H).data;
+    const inside = (x, y) => { x |= 0; y |= 0; return x >= 0 && y >= 0 && x < WW && y < H && data[(y * WW + x) * 4 + 3] > 128; };
+    // peta ID pulau: tiap pulau diwarnai kode sendiri, supaya kata tidak "menyeberang" ke pulau tetangga
+    const idc = document.createElement('canvas'); idc.width = WW; idc.height = H;
+    const ic = idc.getContext('2d');
+    ISLANDS.forEach((poly, k) => { ic.fillStyle = `rgb(${k + 1},0,0)`; ic.beginPath(); poly.forEach(([lo, la], i) => { const [x, y] = proj(lo, la); i ? ic.lineTo(x, y) : ic.moveTo(x, y); }); ic.closePath(); ic.fill(); });
+    const idData = ic.getImageData(0, 0, WW, H).data;
+    const islandAt = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= WW || y >= H) return -1; const o = (y * WW + x) * 4; return idData[o + 3] === 255 ? idData[o] - 1 : -1; };
+
+    const anchors = LANGS.map(l => ({ l, p: l.at, isl: islandOf(l.at) }));
+    const nearest = (x, y) => {
+      const k = islandAt(x, y); if (k < 0) return null;
+      const [lo, la] = unproj(x, y); let best = null, bd = 1e9;
+      for (const a of anchors) { if (a.isl !== k) continue; const d = Math.hypot(a.p[0] - lo, a.p[1] - la); if (d < bd) { bd = d; best = a.l; } }
+      return bd <= RADIUS_DEG ? best : null;
+    };
+
+    chars = []; words = []; dots = [];
+    ctx.font = `600 ${fontPx}px "DM Sans", system-ui, sans-serif`;
+    const lineH = fontPx * 1.12;
+    // tiap bahasa punya "aliran teks" sendiri: kata-katanya diulang terus, dipotong mengikuti garis pantai
+    LANGS.forEach(l => { l.si = 0; l.wi = 0; l.cur = -1; });
+    const adv = {};
+    const cwOf = ch => adv[ch] ?? (adv[ch] = ctx.measureText(ch).width);
+    const startWord = (l, x, y) => {
+      const text = l.w[l.wi % l.w.length];
+      l.cur = words.length; l.si = 0;
+      words.push({ text, l, chars: [] });
+    };
+    for (let y = oy + lineH * 0.8; y < H - 4; y += lineH) {
+      const cy = y - fontPx * 0.32;
+      let x = ox - 2, lastDot = -1e9, prevL = null;
+      while (x < WW) {
+        if (!inside(x + fontPx * .25, cy)) { x += 1.5; prevL = null; continue; }
+        if (islandAt(x, cy) < 0) { x += 1.5; continue; }   // tepi pantai yang samar: lewati
+        const l = nearest(x, cy);
+        if (!l) {
+          if (x - lastDot > fontPx * 1.15) { dots.push({ x, y: cy, ph: Math.random() * 6.28 }); lastDot = x; }
+          x += 1.5; prevL = null; continue;
+        }
+        if (l.cur < 0) startWord(l, x, y);
+        if (prevL !== l && l.si > 0) { l.wi++; startWord(l, x, y); }   // masuk wilayah bahasa lain → mulai dari awal kata
+        let wd = words[l.cur];
+        if (l.si >= wd.text.length) {           // kata selesai → jeda spasi, lalu kata berikutnya
+          l.wi++; startWord(l, x, y); wd = words[l.cur];
+          x += cwOf(' ') * 1.4; prevL = l; continue;
+        }
+        const ch = wd.text[l.si++];
+        const cw = cwOf(ch);
+        if (ch !== ' ' && inside(x + cw * .5, cy)) {
+          wd.chars.push(chars.length);
+          chars.push({ ch, hx: x, hy: y, x, y, vx: 0, vy: 0, w: l.cur, col: l.color, cw });
+        }
+        x += cw; prevL = l;
+      }
+    }
+
+    // grid untuk hover/klik
+    cellSize = 28; grid = new Map();
+    chars.forEach((c, i) => { const k = ((c.hx / cellSize) | 0) + ',' + ((c.hy / cellSize) | 0); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+
+    // lapisan cahaya lembut (statis)
+    glow = document.createElement('canvas'); glow.width = WW * DPR; glow.height = H * DPR;
+    const sharp = document.createElement('canvas'); sharp.width = WW; sharp.height = H;
+    const s = sharp.getContext('2d');
+    s.font = ctx.font; s.textBaseline = 'alphabetic';
+    chars.forEach(c => { s.fillStyle = c.col; s.fillText(c.ch, c.hx, c.hy); });
+    const g = glow.getContext('2d');
+    g.filter = `blur(${Math.max(3, fontPx * .7) * DPR}px)`;   // satu kali blur untuk seluruh lapisan
+    g.drawImage(sharp, 0, 0, WW * DPR, H * DPR);
+    glow.ww = WW;
+  }
+
+  function wordAt(px, py) {
+    const gx = (px / cellSize) | 0, gy = (py / cellSize) | 0;
+    let best = -1, bd = (fontPx * 1.1) ** 2;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const arr = grid.get((gx + i) + ',' + (gy + j)); if (!arr) continue;
+      for (const ci of arr) { const c = chars[ci]; const dx = c.hx + c.cw / 2 - px, dy = c.hy - fontPx * .35 - py; const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = c.w; } }
+    }
+    return best;
+  }
+
+  // ---------- Animasi ----------
+  let t0 = performance.now();
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    // latar: vinyet hangat + garis lintang halus
+    const rg = ctx.createRadialGradient(W * .55, H * .55, 0, W * .55, H * .55, Math.max(W, H) * .7);
+    rg.addColorStop(0, '#1c1220'); rg.addColorStop(1, '#0d0a13');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(-panX, 0);
+    ctx.strokeStyle = 'rgba(255,200,120,.045)'; ctx.lineWidth = 1;
+    for (let lat = 5; lat >= -10; lat -= 5) { const [, y] = proj(0, lat); ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + (LON1 - LON0) * scale, y); ctx.stroke(); }
+    for (let lon = 95; lon <= 140; lon += 5) { const [x] = proj(lon, 0); ctx.beginPath(); ctx.moveTo(x, oy); ctx.lineTo(x, oy + (LAT0 - LAT1) * scale); ctx.stroke(); }
+
+    // titik redup (berkedip)
+    for (const d of dots) { const a = .25 + .35 * (0.5 + 0.5 * Math.sin(t * 1.6 + d.ph)); ctx.fillStyle = `rgba(160,124,86,${a})`; ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(1.1, fontPx * .14), 0, 6.283); ctx.fill(); }
+
+    ctx.globalAlpha = .55 + .1 * Math.sin(t * .8);
+    ctx.drawImage(glow, 0, 0, glow.ww, H);
+    ctx.globalAlpha = 1;
+
+    // fisika huruf
+    const R = Math.max(50, fontPx * 7), R2 = R * R;
+    for (const c of chars) {
+      const dx = c.x - mouse.x, dy = c.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (!reduced && d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.2; c.vx += dx / d * f; c.vy += dy / d * f; }
+      c.vx += (c.hx - c.x) * .055; c.vy += (c.hy - c.y) * .055;
+      c.vx *= .84; c.vy *= .84; c.x += c.vx; c.y += c.vy;
+    }
+
+    const hl = highlightLang && now < highlightUntil ? highlightLang : null;
+    ctx.font = `600 ${fontPx}px "DM Sans", system-ui, sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    for (const c of chars) {
+      const off = Math.abs(c.x - c.hx) + Math.abs(c.y - c.hy);
+      ctx.fillStyle = off > 2 ? '#fff4e2' : c.col;
+      ctx.fillText(c.ch, c.x, c.y);
+    }
+    // sorotan kata (hover / dari daftar)
+    const lit = [];
+    if (hoverWord >= 0) lit.push(hoverWord);
+    if (hl) words.forEach((w, i) => { if (w.l.lang === hl) lit.push(i); });
+    if (lit.length) {
+      ctx.save(); ctx.shadowColor = '#ffb347'; ctx.shadowBlur = 14; ctx.fillStyle = '#fffaf0';
+      const pulse = hl ? 1 + .06 * Math.sin(t * 6) : 1;
+      for (const wi of lit) for (const ci of words[wi].chars) { const c = chars[ci]; ctx.save(); ctx.translate(c.x, c.y); ctx.scale(pulse, pulse); ctx.fillText(c.ch, 0, 0); ctx.restore(); }
+      ctx.restore();
+    }
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Kartu info ----------
+  const card = document.getElementById('card');
+  function showCard(wi, px, py) {
+    const wd = words[wi], l = wd.l;
+    document.getElementById('cPhrase').textContent = wd.text;
+    document.getElementById('cLang').textContent = l.lang + ' language';
+    document.getElementById('cReg').textContent = l.reg;
+    const others = LANGS.filter(o => o.lang === l.lang).flatMap(o => o.w).filter(x => x !== wd.text);
+    document.getElementById('cAlt').textContent = others.length ? 'Also said as: ' + [...new Set(others)].join(' · ') : '';
+    card.classList.add('show');
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    let x = px + 16, y = py + 16;
+    if (x + cw > W - 12) x = px - cw - 16;
+    if (y + ch > H - 12) y = py - ch - 16;
+    card.style.left = Math.max(12, x) + 'px'; card.style.top = Math.max(12, y) + 'px';
+  }
+  const hideCard = () => card.classList.remove('show');
+  document.getElementById('cardClose').onclick = hideCard;
+
+  // ---------- Input ----------
+  let drag = null;
+  cv.addEventListener('pointermove', e => {
+    if (drag && maxPan > 0) {
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) drag.moved = true;
+      if (drag.moved) panX = Math.max(0, Math.min(maxPan, drag.pan - dx));
+    }
+    mouse.x = e.clientX + panX; mouse.y = e.clientY;
+    hoverWord = e.pointerType === 'mouse' ? wordAt(mouse.x, mouse.y) : -1;
+    cv.style.cursor = drag && drag.moved ? 'grabbing' : hoverWord >= 0 ? 'pointer' : (maxPan > 0 ? 'grab' : 'default');
+  });
+  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; hoverWord = -1; drag = null; });
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, pan: panX, moved: false }; mouse.x = e.clientX + panX; mouse.y = e.clientY; });
+  cv.addEventListener('pointerup', e => {
+    const moved = drag && drag.moved; drag = null;
+    if (!moved) { const wi = wordAt(e.clientX + panX, e.clientY); if (wi >= 0) showCard(wi, e.clientX, e.clientY); else hideCard(); }
+    if (e.pointerType !== 'mouse') setTimeout(() => { mouse.x = mouse.y = -9999; }, 250);
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { hideCard(); closePanel(); } });
+
+  // ---------- Panel daftar ----------
+  const panel = document.getElementById('panel'), openBtn = document.getElementById('openList');
+  const list = document.getElementById('list');
+  const groups = {};
+  LANGS.forEach(l => { (groups[l.isl] = groups[l.isl] || new Map()); const g = groups[l.isl]; if (!g.has(l.lang)) g.set(l.lang, { l, w: [] }); g.get(l.lang).w.push(...l.w); });
+  Object.entries(groups).forEach(([isl, g]) => {
+    const h = document.createElement('h3'); h.textContent = isl; list.appendChild(h);
+    g.forEach(({ l, w }, lang) => {
+      const b = document.createElement('button'); b.className = 'row';
+      b.innerHTML = '<b></b><i></i>'; b.querySelector('b').textContent = lang; b.querySelector('i').textContent = [...new Set(w)].join(' · ');
+      b.onclick = () => { highlightLang = lang; highlightUntil = performance.now() + 4000; if (innerWidth < 700) closePanel(); };
+      list.appendChild(b);
+    });
+  });
+  function closePanel() { panel.classList.remove('open'); openBtn.setAttribute('aria-expanded', 'false'); }
+  openBtn.onclick = () => { panel.classList.add('open'); openBtn.setAttribute('aria-expanded', 'true'); hideCard(); };
+  document.getElementById('closeList').onclick = closePanel;
+
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); hideCard(); }, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
