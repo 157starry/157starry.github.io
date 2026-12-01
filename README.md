@@ -51,9 +51,10 @@ Pakai **project Supabase yang sama dengan Quefory**, dan **login Keeper yang sam
 **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, `/ (root)` → **Save**.
 
 ### 5. Selesai ✧
-- Website: **https://157starry.github.io/**
-- Keeper's room: **https://157starry.github.io/admin.html**
-- Quefory tetap di **https://157starry.github.io/quefory/**
+- Website: **https://starrylight.me/** (custom domain; alamat lama `157starry.github.io` otomatis dialihkan)
+- Keeper's room: **https://starrylight.me/admin.html**
+- Quefory: **https://starrylight.me/quefory/**
+- Domain dibeli di Spaceship (auto-renew ON). File `CNAME` di repo jangan dihapus.
 
 ---
 

@@ -12,7 +12,7 @@
 
 import postgres from "npm:postgres@3.4.5";
 
-const ALLOWED_ORIGINS = ["https://157starry.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
+const ALLOWED_ORIGINS = ["https://starrylight.me", "https://www.starrylight.me", "https://157starry.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
 const NEW_PER_IP_DAY = 30; // ID browser baru per jaringan per hari
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

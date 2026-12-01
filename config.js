@@ -9,7 +9,7 @@ window.STARLIGHT = {
   // Text you can change any time
   title: "s(T☆R)light",
   subtitle: "finding æquanimitas in a princess-coded constellation",
-  queforyUrl: "https://157starry.github.io/quefory/",
+  queforyUrl: "https://starrylight.me/quefory/",
 
   // Each star on the home sky: x/y are % of the sky (0–100)
   stars: [

@@ -11,7 +11,7 @@ const MODEL = "claude-haiku-5-5";
 const PER_VISITOR = 20;   // cek per pengunjung per hari
 const PER_DAY = 500;      // cek total per hari untuk seluruh website (rem darurat biaya)
 const MAX_CHARS = 300;
-const ALLOWED_ORIGINS = ["https://157starry.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
+const ALLOWED_ORIGINS = ["https://starrylight.me", "https://www.starrylight.me", "https://157starry.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
 
 const TENSES = [
   "simple-present", "present-continuous", "present-perfect", "present-perfect-continuous",
