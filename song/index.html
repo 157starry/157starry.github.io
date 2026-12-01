@@ -47,6 +47,7 @@ button,input{font:inherit;color:inherit}
 /* ---------- header ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
 .brand{font-family:var(--f-hud);font-size:12px;letter-spacing:.28em;color:var(--muted);display:flex;align-items:center;gap:10px}
+.brand .lab-back{font-family:var(--f-cute);font-size:13px;letter-spacing:.02em;color:var(--muted);text-decoration:none;margin-left:6px;pointer-events:auto}.brand .lab-back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .brand b{font-family:var(--f-cute);font-weight:600;letter-spacing:.02em;font-size:18px;color:var(--ink);
   background:linear-gradient(90deg,var(--peri),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lang{position:relative;display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -191,7 +192,7 @@ svg.blink .closed,svg.wink #eyeL .closed{opacity:1}
 <div id="flash"></div>
 
 <header>
-  <div class="brand"><b>✦ Starry</b><span>SONG ORACLE</span></div>
+  <div class="brand"><b>✦ Starry</b><span>SONG ORACLE</span><a class="lab-back" href="../lab.html">← Starry Lab</a></div>
   <div class="lang" id="lang" data-l="id">
     <div class="pill"></div>
     <button data-l="id" class="on">ID</button>
