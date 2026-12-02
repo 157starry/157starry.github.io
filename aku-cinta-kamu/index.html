@@ -230,7 +230,8 @@
       if (cx + 16 * sz > ctl.left - 16) [sz, cx, top] = fit(ctl.bottom + 14);   // jangan tabrak tombol kanan atas
       s = sz; cx0 = cx; cy0 = top + 12.5 * s;
     } else {
-      const top = narrow ? 170 : 160, bot = narrow ? 90 : 60;
+      const hb = document.querySelector('header').getBoundingClientRect().bottom;
+      const top = Math.max(narrow ? 170 : 160, hb + 18), bot = narrow ? 90 : 60;   // mulai di bawah judul, berapa pun tingginya
       const left = narrow ? 10 : 40, right = narrow ? 10 : 40;
       const availH = H - top - bot, availW = W - left - right;
       s = Math.min(availW / 34, availH / 30);
