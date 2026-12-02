@@ -330,6 +330,7 @@
     .lm-box.fun .lb{color:#6E5490}
     .lm-box.fun p{font-family:var(--hand);font-size:22px;line-height:1.35}
     .lm-box.recall{background:transparent;border:1.5px dashed #C9A9B0}
+    .lm-box.crit{background:#FBF6F6;border-left:3px solid var(--mauve)}
     .lm-box.recall .q{font-family:var(--serif-display);font-weight:700;font-size:18px;line-height:1.4;margin-top:8px}
     .lm-reveal{margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--sans);font-size:13px}
     .lm-box.recall .a{font-family:var(--hand);font-size:23px;line-height:1.35;margin-top:12px;color:#4E3D42}
@@ -777,14 +778,16 @@
         written: "written", toCome: "to come", notYet: "not written yet", legend: "bright star = written · faint star = not written yet",
         empty: "The first card is still being written.", none: "Nothing here yet.", hint: "swipe sideways to see the whole constellation",
         atlas: "Brain Atlas", what: "What is it?", glance: "At a glance", fun: "Fun fact", func: "What it does", why: "Why it matters",
-        recall: "Recall check", reveal: "show the answer", hide: "hide the answer", firstSeen: "first described" },
+        recall: "Recall check", reveal: "show the answer", hide: "hide the answer", firstSeen: "first described",
+        yr: "Year", ideas: "Key ideas", today: "Seen today", crit: "Criticism" },
       id: { lede: "Teori-teori yang aku pelajari, satu kartu demi satu kartu.", cards: "Kartu", map: "Peta", all: "Semua",
         exp: "Penjelasan", coined: "Dicetuskan oleh", work: "Karya kunci", ana: "Analogi", saw: "Di mana aku melihatnya", src: "Sumber",
         prev: "Teori sebelumnya", next: "Teori berikutnya", close: "Tutup", back: "semua rasi", explore: "ketuk untuk menjelajah",
         written: "ditulis", toCome: "menyusul", notYet: "belum ditulis", legend: "bintang terang = sudah ditulis · bintang redup = belum ditulis",
         empty: "Kartu pertama masih ditulis.", none: "Belum ada di sini.", hint: "geser ke samping untuk melihat seluruh rasi",
         atlas: "Atlas Otak", what: "Apa itu?", glance: "Sekilas", fun: "Fun fact", func: "Fungsinya", why: "Kenapa penting",
-        recall: "Cek ingatan", reveal: "lihat jawabannya", hide: "sembunyikan jawaban", firstSeen: "pertama dideskripsikan" },
+        recall: "Cek ingatan", reveal: "lihat jawabannya", hide: "sembunyikan jawaban", firstSeen: "pertama dideskripsikan",
+        yr: "Tahun", ideas: "Gagasan utama", today: "Terlihat hari ini", crit: "Kritik" },
     };
     const STAR = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="#F5E3E2"/></svg>`;
     const lm = { rows: null, lang: "en", view: "cards", disc: "all", sub: "all", zoom: "", open: -1, from: null };
@@ -795,6 +798,8 @@
     const pad2 = (n) => String(n).padStart(2, "0");
     const written = () => lm.rows.filter((x) => !x.planned);
     const isAtlas = (x) => x.kind === "atlas";
+    // a theory card with any of the long-form fields filled opens in the full layout (same look as Brain Atlas)
+    const isRich = (x) => !isAtlas(x) && ["glance", "fun", "func", "why", "crit", "recall_q"].some((k) => tx(x, k));
     const lines = (v) => String(v || "").split("\n").map((l) => l.trim()).filter(Boolean);
     const splitKV = (l) => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ["", l]; };
     const label = (x) => { const d = DISC[x.disc] || DISC.comm; return x.sub && SUB[x.sub] ? `${d.sh ? d.sh[lm.lang] : d[lm.lang]} · ${SUB[x.sub][lm.lang]}` : d[lm.lang]; };
@@ -888,6 +893,7 @@
       const exp = tx(x, "exp"), ana = tx(x, "analogy"), saw = tx(x, "saw");
       $("lmModal").setAttribute("aria-label", x.name);
       if (isAtlas(x)) return renderAtlas(x, d);
+      if (isRich(x)) return renderAtlas(x, d, true);
       $("lmSheet").innerHTML = `<div class="lm-shd"><span class="lm-k" style="justify-content:flex-start"><span><span class="dot" style="background:${d.dot}"></span>No. ${pad2(lm.open + 1)} · ${esc(label(x))}</span></span>
         <div class="lm-nav"><button data-lnav="-1" aria-label="${esc(t.prev)}">←</button><button data-lnav="1" aria-label="${esc(t.next)}">→</button><button class="x" data-lclose aria-label="${esc(t.close)}">✕</button></div></div>
         <h2>${esc(x.name)}</h2>${lm.lang === "id" && x.name_id && x.name_id !== x.name ? `<div class="alt">${esc(x.name_id)}</div>` : ""}
@@ -902,24 +908,28 @@
         <div class="lm-foot"><span>${x.source ? `<b>${esc(t.src)}:</b> ${esc(x.source)}` : ""}</span><span>s(T☆R)light · lect(o)</span></div>`;
     }
     // ✦ Brain Atlas: a part of the brain, laid out as What is it? · At a glance · Fun fact · What it does · Why it matters · Recall check
-    function renderAtlas(x, d) {
+    // theory = true: a full theory card: Explanation · At a glance (Coined by / Year / Key work first) · Fun fact · Key ideas · Seen today · Criticism · Recall check
+    function renderAtlas(x, d, theory) {
       const t = T();
       const img = SL.safeUrl(x.image_url), cap = tx(x, "image_cap");
       const exp = tx(x, "exp"), fun = tx(x, "fun"), ana = tx(x, "analogy"), saw = tx(x, "saw");
       const glance = lines(tx(x, "glance")), func = lines(tx(x, "func")), why = lines(tx(x, "why"));
+      const crit = lines(tx(x, "crit"));
+      if (theory) glance.unshift(...[[t.coined, x.who], [t.yr, x.year], [t.work, x.work]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`));
       const q = tx(x, "recall_q"), a = tx(x, "recall_a");
       const list = (ls) => `<ul class="fl">${ls.map((l) => { const [k, v] = splitKV(l); return `<li>${k ? `<b>${esc(k)}:</b> ` : ""}${esc(v)}</li>`; }).join("")}</ul>`;
-      $("lmSheet").innerHTML = `<div class="lm-shd"><span class="lm-k" style="justify-content:flex-start"><span><span class="dot" style="background:${d.dot}"></span>No. ${pad2(lm.open + 1)} · ${esc(label(x))} · ${esc(t.atlas)}</span></span>
+      $("lmSheet").innerHTML = `<div class="lm-shd"><span class="lm-k" style="justify-content:flex-start"><span><span class="dot" style="background:${d.dot}"></span>No. ${pad2(lm.open + 1)} · ${esc(label(x))}${theory ? "" : ` · ${esc(t.atlas)}`}</span></span>
         <div class="lm-nav"><button data-lnav="-1" aria-label="${esc(t.prev)}">←</button><button data-lnav="1" aria-label="${esc(t.next)}">→</button><button class="x" data-lclose aria-label="${esc(t.close)}">✕</button></div></div>
         <h2>${esc(x.name)}</h2>${lm.lang === "id" && x.name_id && x.name_id !== x.name ? `<div class="alt">${esc(x.name_id)}</div>` : ""}
         ${tx(x, "one") ? `<p class="one">${esc(tx(x, "one"))}</p>` : ""}
         ${img ? `<figure class="lm-fig"><img src="${esc(img)}" alt="${esc(cap || x.name)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>` : ""}
         <div class="lm-boxes">
-          ${exp ? `<div class="lm-box w"><div class="lb">${esc(t.what)}</div><p>${esc(exp)}</p></div>` : ""}
+          ${exp ? `<div class="lm-box w"><div class="lb">${esc(theory ? t.exp : t.what)}</div><p>${esc(exp)}</p></div>` : ""}
           ${glance.length ? `<div class="lm-box"><div class="lb">${esc(t.glance)}</div><ul class="gl">${glance.map((l) => { const [k, v] = splitKV(l); return `<li>${k ? `<span class="gk">${esc(k)}</span>` : ""}<span class="gv">${esc(v)}</span></li>`; }).join("")}</ul></div>` : ""}
           ${fun ? `<div class="lm-box full fun"><div class="lb">✧ ${esc(t.fun)}</div><p>${esc(fun)}</p></div>` : ""}
-          ${func.length ? `<div class="lm-box half"><div class="lb">${esc(t.func)}</div>${list(func)}</div>` : ""}
-          ${why.length ? `<div class="lm-box half"><div class="lb">${esc(t.why)}</div>${list(why)}</div>` : ""}
+          ${func.length ? `<div class="lm-box half"><div class="lb">${esc(theory ? t.ideas : t.func)}</div>${list(func)}</div>` : ""}
+          ${why.length ? `<div class="lm-box half"><div class="lb">${esc(theory ? t.today : t.why)}</div>${list(why)}</div>` : ""}
+          ${crit.length ? `<div class="lm-box full crit"><div class="lb">${esc(t.crit)}</div>${list(crit)}</div>` : ""}
           ${ana ? `<div class="lm-box full ana"><div class="lb">${esc(t.ana)}</div><p>${esc(ana)}</p></div>` : ""}
           ${saw ? `<div class="lm-box full saw"><div class="lb">${esc(t.saw)}</div><p>${esc(saw)}</p></div>` : ""}
           ${q ? `<div class="lm-box full recall"><div class="lb">${esc(t.recall)}</div><p class="q">${esc(q)}</p>
