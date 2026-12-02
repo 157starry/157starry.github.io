@@ -56,6 +56,24 @@
   @media (max-width: 1150px) { body > .stats { left: clamp(16px, 3vw, 40px); right: auto; } .legend { bottom: 122px; } }
   @media (max-width: 700px) { body > .stats { display: none; } }
   @media (max-width: 700px) { .controls { top: auto; bottom: 16px; right: 16px; } .legend { bottom: 72px; flex-direction: column; gap: 6px; } }
+
+  /* fun facts: hidden until asked for */
+  .controls { display: flex; gap: 8px; }
+  #factBtn .spark { color: var(--acc); margin-right: 4px; }
+  #fact { position: fixed; z-index: 20; width: min(340px, calc(100vw - 32px)); background: var(--card); color: var(--ink); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 18px 20px 16px; box-shadow: 0 22px 60px rgba(0,0,0,.55); opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none; transition: opacity .2s, transform .2s; }
+  #fact.show { opacity: 1; transform: none; pointer-events: auto; }
+  #fact .k { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--acc); }
+  #fact .k b { font-weight: 500; color: var(--muted); letter-spacing: .1em; margin-left: 6px; }
+  #fact p { margin: 10px 0 12px; font-size: 15px; line-height: 1.55; }
+  #fact p em { font-style: italic; color: var(--acc); }
+  #fact .src { font-size: 12px; color: var(--muted); }
+  #fact .src a { color: var(--acc); text-decoration: none; border-bottom: 1px dashed currentColor; }
+  #fact .row { display: flex; justify-content: flex-end; margin-top: 12px; }
+  #fact .next { font: 600 13px "DM Sans", sans-serif; color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  #fact .next:hover, #fact .next:focus-visible { border-color: var(--acc); outline: none; }
+  #fact .x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; border-radius: 50%; }
+  #fact .x:hover { color: var(--ink); }
+  :root { --acc: var(--gold); }
 </style>
 </head>
 <body>
@@ -68,7 +86,7 @@
 </header>
 
 <div class="controls">
-  <button class="pill" id="openList" aria-expanded="false" aria-controls="panel">All languages</button>
+  <button class="pill" id="factBtn" aria-expanded="false" aria-controls="fact"><span class="spark">✦</span>Fun fact</button><button class="pill" id="openList" aria-expanded="false" aria-controls="panel">All languages</button>
 </div>
 
 <div class="legend">
@@ -447,6 +465,49 @@
 
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); hideCard(); }, 150); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(frame); });
+})();
+</script>
+<div id="fact" role="dialog" aria-labelledby="factKicker" aria-hidden="true">
+  <button class="x" id="factClose" aria-label="Close">×</button>
+  <div class="k" id="factKicker">Fun fact<b id="factNum"></b></div>
+  <p id="factText"></p>
+  <div class="src" id="factSrc"></div>
+  <div class="row"><button class="next" id="factNext">Another fact →</button></div>
+</div>
+<script>
+(() => {
+  const FACTS = [
+    { t: 'Indonesian grew out of Malay (<em>Melayu</em>), a trade language used across the archipelago since the 7th century. At the Youth Pledge on 28 October 1928, it got a new name: <em>Bahasa Indonesia</em>.',
+      s: 'detikEdu', u: 'https://www.detik.com/edu/detikpedia/d-7004880/mengulik-sejarah-bahasa-indonesia-dan-perkembangannya-benarkah-dari-bahasa-melayu' },
+    { t: 'The head of Badan Bahasa puts it plainly: historically, Indonesian comes from Malay, but the new language was agreed to be called <em>Indonesian</em>, not Malay.',
+      s: 'detikEdu', u: 'https://www.detik.com/edu/detikpedia/d-6000297/5-perbedaan-bahasa-' },
+    { t: 'Sanskrit didn’t give birth to Indonesian, it lent it words. <em>Istri</em>, <em>raja</em> and <em>putra</em> already appear in Malay inscriptions from the Sriwijaya kingdom.',
+      s: 'Gramedia Literasi', u: 'https://www.gramedia.com/literasi/sejarah-bahasa-indonesia-dari-era-kerajaan-hingga-era-penjajahan/' },
+    { t: 'Inside Indonesia, Malay itself is one of the 718 regional languages, and Badan Bahasa counts 87 dialects of it.',
+      s: 'Bisnis.com', u: 'https://kabar24.bisnis.com/read/20220409/79/1521022/bahasa-indonesia-berkembang-pesat' },
+    { t: 'The everyday language of Manado grew from the Malay once used for trade in eastern Indonesia, which is why <em>kita</em> there means “I”, not “we”.',
+      s: 'Glottolog', u: 'https://glottolog.org/resource/languoid/id/mala1481' },
+  ];
+  const box = document.getElementById('fact'), btn = document.getElementById('factBtn');
+  const txt = document.getElementById('factText'), src = document.getElementById('factSrc'), num = document.getElementById('factNum');
+  let i = 0;
+  const fill = () => { const f = FACTS[i]; txt.innerHTML = f.t; num.textContent = (i + 1) + ' / ' + FACTS.length; src.innerHTML = 'Source: <a href="' + f.u + '" target="_blank" rel="noopener">' + f.s + '</a>'; };
+  const place = () => {
+    const r = btn.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    const left = Math.max(16, Math.min(innerWidth - w - 16, r.right - w));
+    const top = r.top < innerHeight / 2 ? r.bottom + 10 : r.top - h - 10;
+    box.style.left = left + 'px'; box.style.top = Math.max(16, top) + 'px';
+  };
+  const open = () => { fill(); place(); box.classList.add('show'); box.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true'); };
+  const close = () => { box.classList.remove('show'); box.setAttribute('aria-hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); box.classList.contains('show') ? close() : open(); });
+  document.getElementById('factNext').addEventListener('click', (e) => { e.stopPropagation(); i = (i + 1) % FACTS.length; fill(); place(); });
+  document.getElementById('factClose').addEventListener('click', close);
+  box.addEventListener('pointerdown', (e) => e.stopPropagation());
+  box.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('pointerdown', (e) => { if (box.classList.contains('show') && !box.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  addEventListener('resize', () => { if (box.classList.contains('show')) place(); });
 })();
 </script>
 </body>
