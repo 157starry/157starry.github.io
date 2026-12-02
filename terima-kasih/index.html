@@ -252,7 +252,8 @@
     cv.width = W * DPR; cv.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const narrow = W < 700;
-    const padX = narrow ? 8 : 40, padTop = narrow ? 190 : 160, padBot = narrow ? 130 : (W < 1150 ? 180 : 110);
+    const hb = document.querySelector('header').getBoundingClientRect().bottom;   // peta mulai di bawah judul, berapa pun tingginya
+    const padX = narrow ? 8 : 40, padTop = Math.max(narrow ? 190 : 160, hb + 14), padBot = narrow ? 130 : (W < 1150 ? 180 : 110);
     const mw = LON1 - LON0, mh = LAT0 - LAT1;
     scale = Math.min((W - padX * 2) / mw, (H - padTop - padBot) / mh);
     if (scale < 24) scale = Math.min(24, (H - padTop - padBot) / mh);   // layar sempit: peta lebih besar, bisa digeser
