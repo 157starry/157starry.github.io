@@ -13,7 +13,7 @@
   [hidden] { display: none !important; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; overflow: hidden; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  header { position: fixed; left: clamp(16px, 3vw, 40px); top: clamp(14px, 3vh, 32px); pointer-events: none; max-width: 460px; z-index: 5; }
+  header { position: fixed; left: clamp(16px, 3vw, 40px); top: clamp(14px, 3vh, 32px); pointer-events: none; max-width: 400px; z-index: 5; }
   h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 4.2vw, 56px); line-height: 1; letter-spacing: -.5px; }
   h1 em { font-weight: 400; color: var(--rose); white-space: nowrap; }
   header .back { pointer-events: auto; display: inline-block; margin-bottom: 10px; font: 500 13px "DM Sans", sans-serif; letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 4px 0; }
@@ -213,12 +213,30 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const narrow = W < 700;
     const wide = W >= 1100;
-    const top = wide ? 40 : (narrow ? 170 : 160), bot = narrow ? 90 : (wide ? 120 : 60);
-    const left = wide ? 500 : (narrow ? 10 : 40), right = narrow ? 10 : 40;   // sisakan ruang untuk judul di kiri
-    const availH = H - top - bot, availW = W - left - right;
-    const s = Math.min(availW / 34, availH / 30);          // hati ±34 x 29 satuan (atas +12, ujung bawah -17)
-    cx0 = left + availW / 2; cy0 = top + availH / 2 - s * 2.5;
-    fontPx = Math.max(8, Math.min(14, s * 0.62));
+    let s;
+    if (wide) {
+      // laptop: hati sebesar mungkin, di tengah layar, tapi tidak menabrak judul di kiri
+      const st = document.querySelector('body > .stats'), right = 40;
+      const bot = st && getComputedStyle(st).display !== 'none' ? Math.max(44, H - st.getBoundingClientRect().top + 14) : 44;   // ujung hati berhenti di atas angka-angka
+      const hdr = document.querySelector('header').getBoundingClientRect();
+      const ctl = document.querySelector('.controls').getBoundingClientRect();
+      const minLeft = hdr.right + 32;                          // tepi kiri hati harus lewat judul
+      const fit = (top) => {
+        let sz = (H - top - bot) / 30, cx = Math.max(W / 2, minLeft + 16 * sz);
+        if (cx + 16 * sz > W - right) { sz = (W - right - minLeft) / 32; cx = minLeft + 16 * sz; }
+        return [sz, cx, top];
+      };
+      let [sz, cx, top] = fit(28);
+      if (cx + 16 * sz > ctl.left - 16) [sz, cx, top] = fit(ctl.bottom + 14);   // jangan tabrak tombol kanan atas
+      s = sz; cx0 = cx; cy0 = top + 12.5 * s;
+    } else {
+      const top = narrow ? 170 : 160, bot = narrow ? 90 : 60;
+      const left = narrow ? 10 : 40, right = narrow ? 10 : 40;
+      const availH = H - top - bot, availW = W - left - right;
+      s = Math.min(availW / 34, availH / 30);
+      cx0 = left + availW / 2; cy0 = top + availH / 2 - s * 2.5;
+    }
+    fontPx = Math.max(8, Math.min(16, s * 0.62));
 
     const m = document.createElement('canvas'); m.width = W; m.height = H;
     const mc = m.getContext('2d'); mc.fillStyle = '#fff'; heartPath(mc, cx0, cy0, s); mc.fill();
