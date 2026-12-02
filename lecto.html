@@ -311,6 +311,30 @@
     .lm-box.saw{background:transparent;border:1.5px dashed #C9A9B0}
     .lm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--muted)}
     .lm-foot b{color:var(--ink)}
+    /* ✦ Brain Atlas cards (a part of the brain, not a theory) */
+    .lm-fig{margin:22px 0 0}
+    .lm-fig img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #EADADC;background:#F3E9E9}
+    .lm-fig figcaption{font-family:var(--sans);font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:8px}
+    .lm-box .gl{list-style:none;margin:8px 0 0;padding:0}
+    .lm-box .gl li{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px dashed #EADADC}
+    .lm-box .gl li:last-child{border-bottom:0;padding-bottom:0}
+    .lm-box .gl .gk{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .lm-box .gl .gv{font-family:var(--serif-display);font-weight:700;font-size:16.5px;line-height:1.3;margin-top:2px}
+    .lm-box.half{flex:1 1 320px}
+    .lm-box.full{flex:1 1 100%}
+    .lm-box .fl{list-style:none;margin:6px 0 0;padding:0}
+    .lm-box .fl li{font-size:15px;line-height:1.6;padding:9px 0 0 18px;position:relative}
+    .lm-box .fl li::before{content:"✦";position:absolute;left:0;top:10px;font-size:10px;color:var(--mauve)}
+    .lm-box .fl b{font-family:var(--serif-display);font-weight:700}
+    .lm-box.fun{background:#EFE7F4;border-color:transparent;transform:rotate(.4deg)}
+    .lm-box.fun .lb{color:#6E5490}
+    .lm-box.fun p{font-family:var(--hand);font-size:22px;line-height:1.35}
+    .lm-box.recall{background:transparent;border:1.5px dashed #C9A9B0}
+    .lm-box.recall .q{font-family:var(--serif-display);font-weight:700;font-size:18px;line-height:1.4;margin-top:8px}
+    .lm-reveal{margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--sans);font-size:13px}
+    .lm-box.recall .a{font-family:var(--hand);font-size:23px;line-height:1.35;margin-top:12px;color:#4E3D42}
+    .lm-box.recall .a[hidden]{display:none}
+    .lm-card .tag{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E5490;background:#EFE7F4;border-radius:999px;padding:3px 9px;align-self:flex-start}
     @media (prefers-reduced-motion:reduce){.lm-card,.lm-star svg{transition:none}}
 
     /* ===== Scrip(Ta) · the door to Les Muses de La Muse ===== */
@@ -751,12 +775,16 @@
         exp: "Explanation", coined: "Coined by", work: "Key work", ana: "Analogy", saw: "Where I saw it", src: "Source",
         prev: "Previous theory", next: "Next theory", close: "Close", back: "all constellations", explore: "tap to explore",
         written: "written", toCome: "to come", notYet: "not written yet", legend: "bright star = written · faint star = not written yet",
-        empty: "The first card is still being written.", none: "Nothing here yet.", hint: "swipe sideways to see the whole constellation" },
+        empty: "The first card is still being written.", none: "Nothing here yet.", hint: "swipe sideways to see the whole constellation",
+        atlas: "Brain Atlas", what: "What is it?", glance: "At a glance", fun: "Fun fact", func: "What it does", why: "Why it matters",
+        recall: "Recall check", reveal: "show the answer", hide: "hide the answer", firstSeen: "first described" },
       id: { lede: "Teori-teori yang aku pelajari, satu kartu demi satu kartu.", cards: "Kartu", map: "Peta", all: "Semua",
         exp: "Penjelasan", coined: "Dicetuskan oleh", work: "Karya kunci", ana: "Analogi", saw: "Di mana aku melihatnya", src: "Sumber",
         prev: "Teori sebelumnya", next: "Teori berikutnya", close: "Tutup", back: "semua rasi", explore: "ketuk untuk menjelajah",
         written: "ditulis", toCome: "menyusul", notYet: "belum ditulis", legend: "bintang terang = sudah ditulis · bintang redup = belum ditulis",
-        empty: "Kartu pertama masih ditulis.", none: "Belum ada di sini.", hint: "geser ke samping untuk melihat seluruh rasi" },
+        empty: "Kartu pertama masih ditulis.", none: "Belum ada di sini.", hint: "geser ke samping untuk melihat seluruh rasi",
+        atlas: "Atlas Otak", what: "Apa itu?", glance: "Sekilas", fun: "Fun fact", func: "Fungsinya", why: "Kenapa penting",
+        recall: "Cek ingatan", reveal: "lihat jawabannya", hide: "sembunyikan jawaban", firstSeen: "pertama dideskripsikan" },
     };
     const STAR = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="#F5E3E2"/></svg>`;
     const lm = { rows: null, lang: "en", view: "cards", disc: "all", sub: "all", zoom: "", open: -1, from: null };
@@ -766,6 +794,9 @@
     const tx = (x, k) => x[k + "_" + lm.lang] || x[k + "_" + other()] || "";
     const pad2 = (n) => String(n).padStart(2, "0");
     const written = () => lm.rows.filter((x) => !x.planned);
+    const isAtlas = (x) => x.kind === "atlas";
+    const lines = (v) => String(v || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    const splitKV = (l) => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ["", l]; };
     const label = (x) => { const d = DISC[x.disc] || DISC.comm; return x.sub && SUB[x.sub] ? `${d.sh ? d.sh[lm.lang] : d[lm.lang]} · ${SUB[x.sub][lm.lang]}` : d[lm.lang]; };
     function pos(x) {
       const n = (v) => (v === null || v === undefined || v === "" || isNaN(+v) ? null : Math.min(96, Math.max(4, +v)));
@@ -815,8 +846,9 @@
         return `<button class="lm-card" data-lo="${i}">
           <span class="lm-k"><span><span class="dot" style="background:${d.dot}"></span>${esc(label(x))}</span><span>No. ${pad2(i + 1)}</span></span>
           <h3>${esc(x.name)}</h3>${lm.lang === "id" && x.name_id && x.name_id !== x.name ? `<span class="alt">${esc(x.name_id)}</span>` : ""}
+          ${isAtlas(x) ? `<span class="tag">✦ ${esc(t.atlas)}</span>` : ""}
           ${tx(x, "one") ? `<p>${esc(tx(x, "one"))}</p>` : ""}
-          <span class="by">${esc([x.who, x.year].filter(Boolean).join(" · "))}</span></button>`;
+          <span class="by">${esc(isAtlas(x) ? (x.year ? `${t.firstSeen} · ${x.year}` : "") : [x.who, x.year].filter(Boolean).join(" · "))}</span></button>`;
       }).join("");
     }
 
@@ -855,6 +887,7 @@
       const d = DISC[x.disc] || DISC.comm;
       const exp = tx(x, "exp"), ana = tx(x, "analogy"), saw = tx(x, "saw");
       $("lmModal").setAttribute("aria-label", x.name);
+      if (isAtlas(x)) return renderAtlas(x, d);
       $("lmSheet").innerHTML = `<div class="lm-shd"><span class="lm-k" style="justify-content:flex-start"><span><span class="dot" style="background:${d.dot}"></span>No. ${pad2(lm.open + 1)} · ${esc(label(x))}</span></span>
         <div class="lm-nav"><button data-lnav="-1" aria-label="${esc(t.prev)}">←</button><button data-lnav="1" aria-label="${esc(t.next)}">→</button><button class="x" data-lclose aria-label="${esc(t.close)}">✕</button></div></div>
         <h2>${esc(x.name)}</h2>${lm.lang === "id" && x.name_id && x.name_id !== x.name ? `<div class="alt">${esc(x.name_id)}</div>` : ""}
@@ -865,6 +898,32 @@
             ${x.work ? `<div class="lb" style="margin-top:14px">${esc(t.work)}</div><div class="wk">${esc(x.work)}</div>` : ""}</div>` : ""}
           ${ana ? `<div class="lm-box w ana"><div class="lb">${esc(t.ana)}</div><p>${esc(ana)}</p></div>` : ""}
           ${saw ? `<div class="lm-box saw"><div class="lb">${esc(t.saw)}</div><p>${esc(saw)}</p></div>` : ""}
+        </div>
+        <div class="lm-foot"><span>${x.source ? `<b>${esc(t.src)}:</b> ${esc(x.source)}` : ""}</span><span>s(T☆R)light · lect(o)</span></div>`;
+    }
+    // ✦ Brain Atlas: a part of the brain, laid out as What is it? · At a glance · Fun fact · What it does · Why it matters · Recall check
+    function renderAtlas(x, d) {
+      const t = T();
+      const img = SL.safeUrl(x.image_url), cap = tx(x, "image_cap");
+      const exp = tx(x, "exp"), fun = tx(x, "fun"), ana = tx(x, "analogy"), saw = tx(x, "saw");
+      const glance = lines(tx(x, "glance")), func = lines(tx(x, "func")), why = lines(tx(x, "why"));
+      const q = tx(x, "recall_q"), a = tx(x, "recall_a");
+      const list = (ls) => `<ul class="fl">${ls.map((l) => { const [k, v] = splitKV(l); return `<li>${k ? `<b>${esc(k)}:</b> ` : ""}${esc(v)}</li>`; }).join("")}</ul>`;
+      $("lmSheet").innerHTML = `<div class="lm-shd"><span class="lm-k" style="justify-content:flex-start"><span><span class="dot" style="background:${d.dot}"></span>No. ${pad2(lm.open + 1)} · ${esc(label(x))} · ${esc(t.atlas)}</span></span>
+        <div class="lm-nav"><button data-lnav="-1" aria-label="${esc(t.prev)}">←</button><button data-lnav="1" aria-label="${esc(t.next)}">→</button><button class="x" data-lclose aria-label="${esc(t.close)}">✕</button></div></div>
+        <h2>${esc(x.name)}</h2>${lm.lang === "id" && x.name_id && x.name_id !== x.name ? `<div class="alt">${esc(x.name_id)}</div>` : ""}
+        ${tx(x, "one") ? `<p class="one">${esc(tx(x, "one"))}</p>` : ""}
+        ${img ? `<figure class="lm-fig"><img src="${esc(img)}" alt="${esc(cap || x.name)}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>` : ""}
+        <div class="lm-boxes">
+          ${exp ? `<div class="lm-box w"><div class="lb">${esc(t.what)}</div><p>${esc(exp)}</p></div>` : ""}
+          ${glance.length ? `<div class="lm-box"><div class="lb">${esc(t.glance)}</div><ul class="gl">${glance.map((l) => { const [k, v] = splitKV(l); return `<li>${k ? `<span class="gk">${esc(k)}</span>` : ""}<span class="gv">${esc(v)}</span></li>`; }).join("")}</ul></div>` : ""}
+          ${fun ? `<div class="lm-box full fun"><div class="lb">✧ ${esc(t.fun)}</div><p>${esc(fun)}</p></div>` : ""}
+          ${func.length ? `<div class="lm-box half"><div class="lb">${esc(t.func)}</div>${list(func)}</div>` : ""}
+          ${why.length ? `<div class="lm-box half"><div class="lb">${esc(t.why)}</div>${list(why)}</div>` : ""}
+          ${ana ? `<div class="lm-box full ana"><div class="lb">${esc(t.ana)}</div><p>${esc(ana)}</p></div>` : ""}
+          ${saw ? `<div class="lm-box full saw"><div class="lb">${esc(t.saw)}</div><p>${esc(saw)}</p></div>` : ""}
+          ${q ? `<div class="lm-box full recall"><div class="lb">${esc(t.recall)}</div><p class="q">${esc(q)}</p>
+            ${a ? `<button class="lm-reveal" data-lreveal aria-expanded="false">${esc(t.reveal)}</button><p class="a" hidden>${esc(a)}</p>` : ""}</div>` : ""}
         </div>
         <div class="lm-foot"><span>${x.source ? `<b>${esc(t.src)}:</b> ${esc(x.source)}` : ""}</span><span>s(T☆R)light · lect(o)</span></div>`;
     }
@@ -893,6 +952,8 @@
     });
     $("lmModal").addEventListener("click", (e) => {
       if (e.target.closest("[data-lclose]")) return closeSheet();
+      const rv = e.target.closest("[data-lreveal]");
+      if (rv) { const ans = rv.nextElementSibling, open = ans.hidden; ans.hidden = !open; rv.setAttribute("aria-expanded", String(open)); rv.textContent = open ? T().hide : T().reveal; return; }
       const n = e.target.closest("[data-lnav]"); if (n) stepSheet(+n.dataset.lnav);
     });
     document.addEventListener("keydown", (e) => {
