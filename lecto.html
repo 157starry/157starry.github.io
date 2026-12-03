@@ -79,6 +79,10 @@
     .s-stamp .dstamp{top:24px;right:24px}
     /* envelope */
     .s-envelope{cursor:pointer}
+    /* polka dot papers */
+    .polka .env,.polka .env .flap,.polka .nb,.vm-env.polka,.vm-env.polka .vm-flap{
+      background-image:radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px),radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px);
+      background-size:18px 18px;background-position:0 0,9px 9px}
     .env{position:relative;aspect-ratio:3/2;background:var(--nc);overflow:hidden;
       box-shadow:0 1px 2px rgba(58,42,46,.10),0 12px 24px -12px rgba(58,42,46,.34)}
     .env::before{content:"";position:absolute;inset:0;
@@ -515,7 +519,11 @@
 
     // ---------- Scrip(Ta) | Verbum Diei ----------
     const { hash } = SL;
-    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E" };
+    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E",
+      polka: "#F8F1E3", polkapink: "#EDD3D9", polkalilac: "#E6E1F1", polkablue: "#E3ECF3" };
+    // polka dot papers: dot colour per paper
+    const DOTS = { polka: "rgba(176,122,134,.42)", polkapink: "rgba(255,255,255,.8)", polkalilac: "rgba(255,255,255,.8)", polkablue: "rgba(255,255,255,.85)" };
+    const polkaOf = (x) => (DOTS[x.color] ? { cls: " polka", css: `;--dc:${DOTS[x.color]}` } : { cls: "", css: "" });
     const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let verbum = null;
     const $ = (id) => document.getElementById(id);
@@ -660,7 +668,7 @@
       while (main.length && !main[main.length - 1]) main.pop();
       const nc = COLORS[x.color] || COLORS.cream;
       $("vmBox").innerHTML = `<button class="vm-x" data-close aria-label="Close">×</button>
-        <div class="vm-env" style="--nc:${nc}"><div class="vm-flap"></div></div>
+        <div class="vm-env${polkaOf(x).cls}" style="--nc:${nc}${polkaOf(x).css}"><div class="vm-flap"></div></div>
         <article class="vm-letter">${washiHtml(x)}${stampHtml(x)}
           <h2>${esc(title)}</h2>
           <div class="body">${main.map((l) => l ? `<span class="ln">${esc(l.replace(/^#+\s*/, ""))}</span>` : `<span class="gap"></span>`).join("")}</div>
@@ -738,7 +746,7 @@
         .order("written_on", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false });
       if (error) { $("notes").innerHTML = `<div class="empty">Couldn't load right now.</div>`; return; }
       verbum = data || [];
-      $("notes").innerHTML = verbum.length ? verbum.map((x, i) => noteHtml(x).replace("<article ", `<article data-i="${i}" `)).join("")
+      $("notes").innerHTML = verbum.length ? verbum.map((x, i) => noteHtml(x).replace("<article ", `<article data-i="${i}" `).replace(/^(\s*<article[^>]*?class="note)([^"]*")([^>]*?style=")/, (m, a, b, c) => (polkaOf(x).cls ? a + polkaOf(x).cls + b + c + polkaOf(x).css.slice(1) + ";" : m))).join("")
         : `<div class="empty">No little thoughts yet.<br><span class="scribble">soon ✧</span></div>`;
       $("notes").querySelectorAll("[data-flip]").forEach((el) => {
         const t = () => { const on = el.classList.toggle("flipped"); el.setAttribute("aria-pressed", String(on));
