@@ -525,7 +525,9 @@
     const washiHtml = (x) => `<span class="washi w${Math.floor(hash(x.id + "w") * 4) % 4}" style="--wr:${(hash(x.id + "t") * 8 - 4).toFixed(1)}deg"></span>`;
     const dateSm = (x) => { const d = dateOf(x); return `<span class="dsm">${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</span>`; };
     const linkOf = (x) => { const u = String(x.link || "").trim(); return /^(https:\/\/|lecto\.html\?p=)[^\s"'<>]+$/i.test(u) ? u : ""; };
-    const tail = (x, small) => `${linkOf(x) ? `<a class="nlink" href="${esc(linkOf(x))}">${esc(x.link_label || "baca selengkapnya")} →</a>` : ""}${x.context ? `<p class="ctx">${esc(x.context)}</p>` : ""}${x.signature ? `<span class="sign">${esc(x.signature)}</span>` : ""}${small ? dateSm(x) : ""}`;
+    const linkLabel = (u) => /\/playlist\//i.test(u) && /music\.apple\.com|spotify\.com|youtube\.com|youtu\.be/i.test(u) ? "dengerin playlist-nya"
+      : /music\.apple\.com|spotify\.com|youtube\.com|youtu\.be|soundcloud\.com/i.test(u) ? "dengerin di sini" : "baca selengkapnya";
+    const tail = (x, small) => `${linkOf(x) ? `<a class="nlink" href="${esc(linkOf(x))}"${/^https:/i.test(linkOf(x)) ? ' target="_blank" rel="noopener"' : ""}>${esc(x.link_label || linkLabel(linkOf(x)))} →</a>` : ""}${x.context ? `<p class="ctx">${esc(x.context)}</p>` : ""}${x.signature ? `<span class="sign">${esc(x.signature)}</span>` : ""}${small ? dateSm(x) : ""}`;
     const CLIP = `<svg class="d-clip" viewBox="0 0 34 44" aria-hidden="true"><path d="M5 14h24l-3 12H8z" fill="#3a3436"/><path d="M11 14V5a6 6 0 0 1 12 0v9" fill="none" stroke="#8d8487" stroke-width="2.4"/></svg>`;
     const bodyLines = (t) => String(t || "").replace(/\r/g, "").split("\n").map((l) => l.trim());
     const linesHtml = (ls) => { const a = ls.slice(); while (a.length && !a[0]) a.shift(); while (a.length && !a[a.length - 1]) a.pop();
