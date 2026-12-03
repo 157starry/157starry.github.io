@@ -89,6 +89,15 @@
     .s-envelope{cursor:pointer}
     /* polka dot papers */
     .polka{--pd:radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px)}
+    /* polka envelopes: dots only on the flap and the two side folds; the bottom pocket (title) stays plain */
+    .polka.s-envelope .env,.vm-env.polka{background-image:none!important}
+    .polka.s-envelope .env::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background-image:radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px),radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px);
+      background-size:18px 18px;background-position:0 0,9px 9px;filter:brightness(.985);
+      -webkit-mask:linear-gradient(to top left,transparent calc(50% - .5px),#000 50%) left/50.2% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - .5px),#000 50%) right/50.2% 100% no-repeat;
+              mask:linear-gradient(to top left,transparent calc(50% - .5px),#000 50%) left/50.2% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - .5px),#000 50%) right/50.2% 100% no-repeat}
+    .polka.s-envelope .env .flap{z-index:1}
+    .polka.s-envelope .env .ttl,.polka.s-envelope .env .open{z-index:2}
     .polka .env,.polka .env .flap,.polka .nb,.vm-env.polka,.vm-env.polka .vm-flap{
       background-image:radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px),radial-gradient(circle,var(--dc) 2.3px,transparent 2.8px);
       background-size:18px 18px;background-position:0 0,9px 9px}
