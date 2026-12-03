@@ -40,6 +40,7 @@
         { k: "written_on", label: "Date on the stamp", type: "date", today: true },
         { k: "signature", label: "Signature", type: "text", max: 80, hint: "e.g. with ♡ve, Tarry · de Muse, Anice" },
         { k: "context", label: "Mood / context (optional)", type: "text", max: 200, hint: "Shown small & italic, exactly as you write it." },
+        { k: "link", label: "Link (optional)", type: "text", max: 300, hint: "Shows a small \"baca selengkapnya →\" link on the note. Use lecto.html?p=<slug> for your own post, or a full https:// link." },
         { k: "published", label: "Visible", type: "check", def: true },
       ],
     },
