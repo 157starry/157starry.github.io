@@ -487,7 +487,7 @@
     }
     function renderPosts() {
       const list = posts.filter((p) => cat === "All" || p.category === cat);
-      // Les Muses de La Muse lives in Scrip(Ta): a door to the oracle deck, right after the featured piece
+      // Les Muses de La Muse lives in Scrip(Ta): a door to the oracle deck, closing the list
       const door = `<a class="deckdoor" href="muses.html" aria-label="Open Les Muses de La Muse, an oracle deck for de Muse">
         <div class="dd-text"><div class="dd-k">AN ORACLE DECK · DE MUSE</div><h3>Les Muses de La Muse</h3>
           <p class="dd-dek">untuk mereka yang kusaksikan mekar</p>
@@ -508,7 +508,7 @@
           <h3>${esc(p.title)}</h3>${p.dek ? `<p>${esc(p.dek)}</p>` : ""}
           <div class="small">${fmtMonth(p.published_at)} · ${readMins(p.body)} min read</div></a>`;
       });
-      if (cat === "All") cards.splice(feat ? 1 : 0, 0, door);
+      if (cat === "All") cards.push(door);
       document.getElementById("posts").innerHTML = cards.join("");
     }
     renderCats(); renderPosts();
