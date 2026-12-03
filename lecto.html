@@ -247,6 +247,14 @@
       background:radial-gradient(circle,rgba(241,220,164,.16) 1px,transparent 1.5px) 7px 7px/14px 14px,linear-gradient(165deg,#B4262F 0%,#9C1F29 55%,#861A23 100%);
       box-shadow:0 1px 2px rgba(58,20,24,.18),0 14px 26px -12px rgba(90,20,28,.55)}
     .xmas .nb::after{content:"";position:absolute;inset:9px;border:1px solid rgba(217,180,94,.75);box-shadow:inset 0 0 0 4px rgba(217,180,94,.35);pointer-events:none}
+    /* every Christmas card is the same size; long words scroll inside the card */
+    .xmas .nb{height:440px;display:flex;flex-direction:column}
+    .xmas .xscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;z-index:4;padding-right:4px;
+      scrollbar-width:thin;scrollbar-color:rgba(217,180,94,.7) transparent}
+    .xmas .xscroll::-webkit-scrollbar{width:4px}.xmas .xscroll::-webkit-scrollbar-thumb{background:rgba(217,180,94,.7);border-radius:4px}
+    .xmas .xscroll.more:not(.end){-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+    .xmas .xhint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#D9B45E;z-index:5;pointer-events:none;transition:opacity .3s}
+    .xmas .xhint.gone{opacity:0}
     .xmas .txt{padding-right:20px;text-shadow:0 1px 0 rgba(80,10,16,.35)}
     .xmas .ctx{color:#F1DCA4;opacity:.9}
     .xmas .sign{color:#D9B45E}
@@ -662,7 +670,7 @@
       return `<article class="note xmas" style="--r:${(hash(x.id) * 4 - 2).toFixed(1)}deg;--sr:${(hash(x.id + "s") * 10 - 13).toFixed(1)}deg" data-x>
         <span class="washi ${tape}" style="--wr:${(hash(x.id + "t") * 8 - 4).toFixed(1)}deg"></span>
         <div class="nb">${XORN}${stampHtml(x)}${XSPARK("40px", "58%", 9)}${XSPARK("22px", "68%", 6)}${XSPARK("calc(100% - 34px)", "14%", 7)}
-          <div class="txt">${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>${tail(x)}</div>
+          <div class="xscroll"><div class="txt">${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>${tail(x)}</div></div>
         <svg class="stk" viewBox="0 0 80 100" aria-hidden="true">${XSTICKERS[k]}</svg></article>`;
     }
     // tap or hover: the ornaments get a little nudge
@@ -766,6 +774,15 @@
     $("book").addEventListener("pointerup", (e) => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (dx < -40) turn(pg + 1); else if (dx > 40) turn(pg - 1); });
 
     // ---------- columns: keep date order (newest top-left) ----------
+      // Christmas cards: fade + "scroll" hint only when the words don't fit
+    function xfit() { $("notes").querySelectorAll(".xmas .xscroll").forEach((sc) => {
+      const more = sc.scrollHeight > sc.clientHeight + 2, nb = sc.parentElement;
+      sc.classList.toggle("more", more);
+      let h = nb.querySelector(".xhint");
+      if (more && !h) { h = document.createElement("span"); h.className = "xhint"; h.textContent = "scroll ↓"; nb.appendChild(h); }
+      if (!more && h) h.remove();
+      sc.onscroll = () => { const end = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4; sc.classList.toggle("end", end); if (h) h.classList.toggle("gone", end); };
+    }); }
     function layout(force) {
       const box = $("notes"), items = [...box.querySelectorAll(".note")].sort((a, b) => a.dataset.i - b.dataset.i);
       if (!items.length || $("verbumView").hidden) return;
@@ -776,6 +793,7 @@
       const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "ncol"; box.appendChild(c); return c; });
       // newest first; each card goes to the currently shortest column, so the columns end (almost) level
       items.forEach((it) => { let c = cols[0]; for (const k of cols) if (k.offsetHeight < c.offsetHeight - 2) c = k; c.appendChild(it); });
+      xfit();
     }
     let lt; window.addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(() => layout(), 150); });
 
@@ -787,6 +805,7 @@
       verbum = data || [];
       $("notes").innerHTML = verbum.length ? verbum.map((x, i) => noteHtml(x).replace("<article ", `<article data-i="${i}" `).replace(/^(\s*<article[^>]*?class="note)([^"]*")([^>]*?style=")/, (m, a, b, c) => (polkaOf(x).cls ? a + polkaOf(x).cls + b + c + polkaOf(x).css.slice(1) + ";" : m))).join("")
         : `<div class="empty">No little thoughts yet.<br><span class="scribble">soon ✧</span></div>`;
+      xfit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(xfit);
       $("notes").querySelectorAll("[data-flip]").forEach((el) => {
         const t = () => { const on = el.classList.toggle("flipped"); el.setAttribute("aria-pressed", String(on));
           el.querySelector(".front").setAttribute("aria-hidden", String(on)); el.querySelector(".fb").setAttribute("aria-hidden", String(!on)); };
