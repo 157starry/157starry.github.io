@@ -765,8 +765,8 @@
       box.dataset.n = n;
       box.innerHTML = "";
       const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "ncol"; box.appendChild(c); return c; });
-      // newest first, read left → right then down: card i goes to column i % n
-      items.forEach((it, i) => cols[i % n].appendChild(it));
+      // newest first; each card goes to the currently shortest column, so the columns end (almost) level
+      items.forEach((it) => { let c = cols[0]; for (const k of cols) if (k.offsetHeight < c.offsetHeight - 2) c = k; c.appendChild(it); });
     }
     let lt; window.addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(() => layout(), 150); });
 
