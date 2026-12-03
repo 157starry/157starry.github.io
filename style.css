@@ -95,7 +95,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(58,42,46
 .prose p.dropcap::first-letter { font-family: var(--serif-display); font-weight: 900; font-size: 3.3em; float: left; line-height: .85; padding: 6px 8px 0 0; color: var(--mauve); }
 .prose h2 { font-family: var(--serif-display); font-weight: 700; font-size: 26px; line-height: 1.2; margin-top: 1.6em; }
 .prose h3 { font-family: var(--serif-display); font-weight: 700; font-size: 20px; margin-top: 1.4em; }
-.prose blockquote { font-family: var(--serif-display); font-style: italic; font-size: 21px; line-height: 1.4; border-left: 3px solid var(--mauve); padding: 4px 0 4px 16px; color: var(--ink); }
+.prose blockquote { font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.7; border-left: 3px solid var(--mauve); padding: 4px 0 4px 16px; color: var(--ink); }
 .prose a { color: var(--mauve-d); }
 .prose img { border-radius: 14px; margin: 1.2em auto; }
 .prose ul, .prose ol { padding-left: 1.3em; }
