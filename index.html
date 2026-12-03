@@ -167,8 +167,6 @@
     // tiny stars: one per published entry, scattered around its star
     if (!sb) return;
 
-    sb.from("star_sky").select("weather").eq("id", 1).maybeSingle().then(({ data }) => data && weather(data.weather));
-
     const short = (d) => { const x = new Date(d); return `${x.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()]}`; };
     const SRC = [
       ["star_posts", "slug,title,published_at", "published_at", (r) => ({ key: "lecto", text: String(r.title || "lect(o)").slice(0, 34), href: `lecto.html?p=${encodeURIComponent(r.slug)}` })],
@@ -179,38 +177,62 @@
       ["star_places", "created_at", "created_at", () => ({ key: "lieux", text: "in Lieux", href: "lieux.html" })],
       ["star_projects", "created_at", "created_at", () => ({ key: "lab", text: "in Starry Lab", href: "lab.html" })],
     ];
-    Promise.all(SRC.map(async ([t, cols, by, make]) => {
-      try {
-        let q = sb.from(t).select(cols).eq("published", true);
-        if (t === "star_lumina") q = q.eq("planned", false); // faint "not written yet" stars don't count
-        const { data, error } = await q.order(by, { ascending: false }).limit(1);
-        if (error || !data || !data[0] || !data[0][by]) return null;
-        return { at: new Date(data[0][by]).getTime(), when: data[0][by], ...make(data[0]) };
-      } catch { return null; }
-    })).then((all) => {
-      const best = all.filter(Boolean).sort((a, b) => b.at - a.at)[0];
-      if (!best) return;
-      latest = { ...best, text: `${best.text} · ${short(best.when)}` };
-      setTimeout(shoot, 2500); setInterval(shoot, 25000);
-    });
-
     const tables = { lecto: ["star_posts", "star_verbum", "star_lumina"], florilegium: "star_flori", nocturnes: "star_songs", lieux: "star_places", lab: "star_projects" };
     const sky = document.getElementById("sky");
-    stars.forEach(async (s) => {
-      if (!tables[s.key]) return;
-      const res = await Promise.all([].concat(tables[s.key]).map((t) => (t === "star_lumina" ? sb.from(t).select("id").eq("planned", false) : sb.from(t).select("id")).limit(14)));
-      res.flatMap((r) => r.data || []).slice(0, 14).forEach((row) => {
-        const a = hash(row.id) * Math.PI * 2;
-        const r = 7 + hash(row.id + "r") * 7; // % of width
-        const el = document.createElement("span");
-        el.className = "tiny";
-        el.textContent = "✧";
-        el.style.left = `${s.x + Math.cos(a) * r}%`;
-        el.style.top = `${s.y + Math.sin(a) * r * 0.46}%`;
-        el.style.animationDelay = `${(hash(row.id + "d") * 3).toFixed(2)}s`;
-        sky.appendChild(el);
+
+    // draw the sky from one bundle: { weather, latest: {table: row}, ids: {table: [id…]} }
+    function paint(h) {
+      if (h.weather) weather(h.weather);
+
+      const all = SRC.map(([t, , by, make]) => {
+        const row = h.latest && h.latest[t];
+        if (!row || !row[by]) return null;
+        return { at: new Date(row[by]).getTime(), when: row[by], ...make(row) };
       });
-    });
+      const best = all.filter(Boolean).sort((a, b) => b.at - a.at)[0];
+      if (best) {
+        latest = { ...best, text: `${best.text} · ${short(best.when)}` };
+        setTimeout(shoot, 2500); setInterval(shoot, 25000);
+      }
+
+      stars.forEach((s) => {
+        if (!tables[s.key]) return;
+        [].concat(tables[s.key]).flatMap((t) => (h.ids && h.ids[t]) || []).slice(0, 14).forEach((id) => {
+          const a = hash(id) * Math.PI * 2;
+          const r = 7 + hash(id + "r") * 7; // % of width
+          const el = document.createElement("span");
+          el.className = "tiny";
+          el.textContent = "✧";
+          el.style.left = `${s.x + Math.cos(a) * r}%`;
+          el.style.top = `${s.y + Math.sin(a) * r * 0.46}%`;
+          el.style.animationDelay = `${(hash(id + "d") * 3).toFixed(2)}s`;
+          sky.appendChild(el);
+        });
+      });
+    }
+
+    // old way (15 separate requests) — only used if star_home() isn't installed yet
+    async function slowBundle() {
+      const h = { weather: null, latest: {}, ids: {} };
+      const w = await sb.from("star_sky").select("weather").eq("id", 1).maybeSingle();
+      h.weather = w.data && w.data.weather;
+      await Promise.all(SRC.map(async ([t, cols, by]) => {
+        try {
+          let q = sb.from(t).select(cols).eq("published", true);
+          if (t === "star_lumina") q = q.eq("planned", false); // faint "not written yet" stars don't count
+          const { data } = await q.order(by, { ascending: false }).limit(1);
+          h.latest[t] = data && data[0];
+        } catch {}
+        try {
+          const { data } = await (t === "star_lumina" ? sb.from(t).select("id").eq("planned", false) : sb.from(t).select("id")).limit(14);
+          h.ids[t] = (data || []).map((r) => r.id);
+        } catch {}
+      }));
+      return h;
+    }
+
+    // new way: ONE request (see star-home.sql)
+    sb.rpc("star_home").then(({ data, error }) => (error || !data ? slowBundle() : data)).then(paint).catch(() => {});
   })();
   </script>
   <script src="living-sky.js"></script>

@@ -248,19 +248,40 @@ window.LAB_WORLDS = (function () {
       }
       el.addEventListener("click", (e) => { if (!e.target.closest("a")) { boost = 1; el.classList.remove("stir"); void el.offsetWidth; el.classList.add("stir"); } });
       frame(0);
-      if (!still) { let last = 0; const tick = (ts) => { if (!el.isConnected) return; frame(Math.min(.05, (ts - (last || ts)) / 1000)); last = ts; requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+      if (!still) loop(el, frame);
       else setInterval(() => frame(0), 1000);
     },
   });
 
+  // shared helper: an animation loop that only runs while its card is on screen.
+  // lab.html puts .idle on cards outside the screen; the loop then sleeps and
+  // wakes again (via wake) when the card scrolls back in. The last frame stays
+  // visible, like a poster.
+  const wakers = [];
+  function loop(el, step) {
+    let last = 0, on = false;
+    const tick = (ts) => {
+      if (!el.isConnected) { on = false; return; }
+      const card = el.closest(".proj");
+      if (card && card.classList.contains("idle")) { on = false; last = 0; return; }
+      step(Math.min(.05, (ts - (last || ts)) / 1000), ts);
+      last = ts; requestAnimationFrame(tick);
+    };
+    const start = () => { if (!on) { on = true; requestAnimationFrame(tick); } };
+    wakers.push([el, start]);
+    start();
+  }
+
   // shared helper: a canvas that fills its card and keeps itself sharp
+  // (1.5x instead of 2x pixels: looks the same at card size, ~45% less drawing)
   function cardCanvas(el, draw) {
-    const cv = el.querySelector("canvas"), g = cv.getContext("2d"); let w = 0, h = 0;
-    const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); draw.resize && draw.resize(w, h); };
+    const cv = el.querySelector("canvas"), g = cv.getContext("2d"); let w = 0, h = 0, ready = false;
+    const paint = (dt, ts) => draw.frame(g, w, h, dt, ts / 1000);
+    const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); draw.resize && draw.resize(w, h); if (ready) paint(0, performance.now()); };
     fit(); if ("ResizeObserver" in window) new ResizeObserver(fit).observe(el);
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let last = 0; const tick = (ts) => { if (!el.isConnected) return; const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts; draw.frame(g, w, h, dt, ts / 1000); if (!still) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+    paint(0, performance.now()); ready = true; // first frame always drawn, so a sleeping card is never blank
+    if (!still) loop(el, paint);
     return { still };
   }
 
@@ -353,6 +374,7 @@ window.LAB_WORLDS = (function () {
   ];
   return {
     find: (p) => W.find((w) => w.test(p)),
+    wake: (card) => wakers.forEach(([el, start]) => { if (card.contains(el)) start(); }),
     peek: (p) => { const k = PEEKS.find(([re]) => re.test(p.name + " " + p.url)); return k ? `<span class="peek" style="${k[2]}">${k[1]}</span>` : ""; },
   };
 })();

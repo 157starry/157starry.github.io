@@ -4,6 +4,8 @@
 .proj { position: relative; margin: 0; padding: 14px 14px 18px; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .3s; }
 .proj:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 16px 30px -18px rgba(143,88,100,.4); }
 .proj h3 { margin-top: 14px; }
+/* cards outside the screen hold still (lab.html adds .idle); they wake when scrolled into view */
+.proj.idle *, .proj.idle *::before, .proj.idle *::after { animation-play-state: paused !important; }
 .proj .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .proj .row .btn { margin-top: 0; }
 .flipbtn { font-family: var(--hand); font-size: 19px; color: var(--mauve-d); background: none; border: 0; cursor: pointer; padding: 4px 2px; }
@@ -151,11 +153,12 @@
 .w-twin .orb { inset: 36%; background: radial-gradient(circle at 35% 30%, #fff, #8ff7ff 25%, #5a3dd8 65%, #1a1446); box-shadow: 0 0 30px rgba(71,224,255,.7), 0 0 60px rgba(139,107,255,.5); animation: tw-breathe 3s ease-in-out infinite; }
 .w-twin .portal.busy .orb { animation-duration: .5s; } .w-twin .portal.busy .r2 { animation-duration: 1.2s; }
 @keyframes tw-rot { to { transform: rotate(360deg); } }
-@keyframes tw-breathe { 50% { transform: scale(.88); filter: brightness(1.3); } }
+@keyframes tw-breathe { 50% { transform: scale(.88); opacity: .85; } }
 .w-twin .holo { position: relative; z-index: 2; width: 64%; aspect-ratio: 3 / 4.3; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
   background: linear-gradient(160deg, #1e2050, #10122c 55%, #26124c); box-shadow: 0 10px 30px rgba(80,40,200,.6), 0 0 0 1.5px var(--c1, #47e0ff); overflow: hidden; }
-.w-twin .holo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 20%, rgba(255,60,200,.4) 35%, rgba(60,220,255,.4) 50%, rgba(255,235,90,.3) 62%, transparent 78%); background-size: 250% 250%; mix-blend-mode: color-dodge; animation: tw-sheen 3s ease-in-out infinite alternate; }
-@keyframes tw-sheen { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.w-twin .holo::before { content: ""; position: absolute; top: 0; left: 0; width: 250%; height: 250%; pointer-events: none; background: linear-gradient(115deg, transparent 20%, rgba(255,60,200,.4) 35%, rgba(60,220,255,.4) 50%, rgba(255,235,90,.3) 62%, transparent 78%); mix-blend-mode: color-dodge; animation: tw-sheen 3s ease-in-out infinite alternate; }
+/* same sweep as before, but moved with transform (no repaint every frame) */
+@keyframes tw-sheen { from { transform: translate(0, 0); } to { transform: translate(-60%, -60%); } }
 .w-twin .holo.pop { animation: tw-pop .8s cubic-bezier(.2,.8,.2,1); }
 @keyframes tw-pop { 0% { transform: rotateY(180deg) scale(.5); opacity: 0; filter: brightness(3); } 100% { transform: none; opacity: 1; filter: none; } }
 .w-twin .ht { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: #b4b8e6; }
@@ -209,7 +212,7 @@
 .w-tk .say.in { animation: tk-in .6s cubic-bezier(.2,.8,.2,1); }
 .w-tk .ask, .w-acik .ask { position: absolute; right: 16px; bottom: 12px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; letter-spacing: .04em; color: #C4A3A6; text-decoration: none; }
 .w-tk .ask:hover, .w-acik .ask:hover { color: #FFC99A; text-decoration: underline; }
-@keyframes tk-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+@keyframes tk-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* How Indonesia says I love you · drifting heart */
 .w-acik { background: radial-gradient(50% 70% at 58% 47%, rgba(255,120,120,.16), transparent 70%), #12080F; color: #FBE9E4; overflow: hidden; cursor: pointer; }
