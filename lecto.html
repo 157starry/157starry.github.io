@@ -986,7 +986,10 @@
       renderLumina();
     }
 
+    const hitTab = async (v) => { try { const key = `page:lecto-${v}`; if (sessionStorage.getItem("sl_v_" + key)) return; sessionStorage.setItem("sl_v_" + key, "1");
+      const { data } = await sb.auth.getSession(); if (data && data.session) return; await sb.rpc("star_hit", { k: key }); } catch {} };
     function setView(v) {
+      if (v === "verbum" || v === "lumina") hitTab(v);
       document.querySelectorAll(".ltabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
       $("scriptaView").hidden = v !== "scripta";
       $("verbumView").hidden = v !== "verbum";

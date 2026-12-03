@@ -216,7 +216,11 @@
     if (error) { box.textContent = "Run star_views.sql in Supabase first."; return; }
     const { data: posts } = await sb.from("star_posts").select("slug,title");
     const titles = Object.fromEntries((posts || []).map((p) => [`post:${p.slug}`, p.title]));
-    const PAGES = { "page:index": "Home (the sky)", "page:lecto": "lect(o)", "page:florilegium": "Florilegium", "page:nocturnes": "Nocturnes", "page:lieux": "Lieux", "page:lab": "Starry Lab", "page:muses": "Les Muses de La Muse" };
+    const PAGES = { "page:index": "Home (the sky)", "page:lecto": "lect(o)", "page:florilegium": "Florilegium", "page:nocturnes": "Nocturnes", "page:lieux": "Lieux", "page:lab": "Starry Lab", "page:muses": "Les Muses de La Muse",
+      "page:lecto-verbum": "lect(o) › Verbum Diei", "page:lecto-lumina": "lect(o) › Lumina(Ry)",
+      "page:tenses": "Lab · Purrfect Tense", "page:song": "Lab · I Know Your Song of the Day", "page:dunia-paralel": "Lab · Siapa Kamu di Dunia Paralel?",
+      "page:terima-kasih": "Lab · Terima Kasih", "page:aku-cinta-kamu": "Lab · Aku Cinta Kamu", "page:grind": "Lab · GRIND.EXE", "page:study-quest": "Lab · Study Quest",
+      "page:fallacy": "Lab · Logical Fallacies Explorer", "page:christmas": "Lab · Merry Christmas", "page:tabula": "Lab · (Ta)bula", "page:gardenia": "Lab · (Ta)bula (gardenia)", "page:novem": "Lab · Novem" };
     const rows = data || [];
     $("viewsTotal").textContent = rows.length ? `· ${rows.reduce((a, r) => a + Number(r.count), 0)} total` : "";
     box.innerHTML = rows.length ? rows.map((r) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid var(--line,#eee)">
