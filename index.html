@@ -181,7 +181,7 @@
     const sky = document.getElementById("sky");
 
     // draw the sky from one bundle: { weather, latest: {table: row}, ids: {table: [id…]} }
-    function paint(h) {
+    function paintHome(h) {
       if (h.weather) weather(h.weather);
 
       const all = SRC.map(([t, , by, make]) => {
@@ -232,7 +232,7 @@
     }
 
     // new way: ONE request (see star-home.sql)
-    sb.rpc("star_home").then(({ data, error }) => (error || !data ? slowBundle() : data)).then(paint).catch(() => {});
+    sb.rpc("star_home").then(({ data, error }) => (error || !data ? slowBundle() : data)).then(paintHome).catch(() => {});
   })();
   </script>
   <script src="living-sky.js"></script>
