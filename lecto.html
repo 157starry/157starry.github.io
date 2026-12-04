@@ -288,6 +288,33 @@
     @keyframes xglow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.15)}}
     @media (prefers-reduced-motion:reduce){.xmas .orn .sw,.xmas .stk,.xmas .stk .tw,.xmas .stk .glow{animation:none!important}}
 
+    /* ===== Starry navy: gold ink + gold glitter (any shape, Dec 2026) ===== */
+    .starry{--ink:#F3D98F;--mauve:#E2BC72;--muted:#D2BB86}
+    .starry:not(.s-fold) .nb,.starry.s-fold .nb::before{background:radial-gradient(120% 70% at 25% 0%,rgba(120,132,214,.28),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(212,170,90,.14),transparent 60%),var(--nc)}
+    .starry .nb{color:#F3D98F;box-shadow:0 1px 2px rgba(20,24,60,.2),0 14px 26px -12px rgba(20,24,60,.55)}
+    .starry.s-stamp .nb,.starry.s-torn .nb,.starry.s-fold .nb,.starry.mask .nb,.starry.s-star .nb{box-shadow:none}
+    .starry .txt span,.starry .word,.starry .ttl,.starry .bt{color:#F3D98F}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      .starry .txt span,.starry .word,.starry .ttl,.starry .bt{color:transparent;-webkit-background-clip:text;background-clip:text;background-size:250% 100%;
+        background-image:linear-gradient(100deg,#B8893A 0%,#F6DC9A 22%,#D9AD5B 40%,#FFF1C6 52%,#C99A48 66%,#F3D38A 82%,#B8893A 100%);
+        filter:drop-shadow(0 0 5px rgba(246,214,140,.32));animation:skShine 6s linear infinite}}
+    @keyframes skShine{from{background-position:0% 0}to{background-position:250% 0}}
+    .starry .sign,.starry .nlink,.starry .hintx,.starry .open,.starry .pg{color:#E2BC72}
+    .starry .ctx{color:#D2BB86}
+    .starry .dstamp{border-color:#D9B061;color:#E8C77A;background:rgba(20,24,60,.25)}
+    .starry .washi{background:repeating-linear-gradient(90deg,#E8C77A 0 9px,#F6E0AA 9px 16px);opacity:.92}
+    .starry .txt{scrollbar-color:rgba(226,188,114,.6) transparent}
+    .starry .txt::-webkit-scrollbar-thumb{background:rgba(226,188,114,.6)}
+    .starry.s-stamp .nb::after{border-color:rgba(232,199,122,.55)}
+    .starry.s-torn::before{background:#3A4278}
+    .starry.s-fold .nb::after{background:linear-gradient(315deg,transparent 50%,rgba(243,217,143,.4) 50%,rgba(20,24,60,.25))}
+    .starry .glit{position:absolute;inset:0;margin:0!important;pointer-events:none;z-index:3;overflow:hidden}
+    .starry .glit i{position:absolute;width:var(--s);height:var(--s);opacity:.25;animation:skTw 2.8s ease-in-out infinite;
+      background:radial-gradient(circle,#FFF6D8 0%,#F1CF7C 45%,#C9963F 100%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+    .starry .glit i.d{clip-path:none;border-radius:50%;background:#F4D68E;box-shadow:0 0 4px #F4D68E;animation-duration:3.6s}
+    @keyframes skTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+    @media (prefers-reduced-motion:reduce){.starry .txt span,.starry .word,.starry .ttl,.starry .bt,.starry .glit i{animation:none}.starry .glit i{opacity:.7}}
+
     /* ===== Lumina(Ry): theory cards + constellation map ===== */
     @media (max-width:440px){.ltabs{gap:16px}.ltabs button{font-size:18px}}
     .lm-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:2px 0 12px}
@@ -571,7 +598,7 @@
 
     // ---------- Scrip(Ta) | Verbum Diei ----------
     const { hash } = SL;
-    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E",
+    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E", starry: "#232A5C",
       polka: "#F8F1E3", polkapink: "#EDD3D9", polkalilac: "#E6E1F1", polkablue: "#E3ECF3" };
     // polka dot papers: dot colour per paper
     const DOTS = { polka: "rgba(176,122,134,.42)", polkapink: "rgba(255,255,255,.8)", polkalilac: "rgba(255,255,255,.8)", polkablue: "rgba(255,255,255,.85)" };
@@ -684,8 +711,18 @@
     $("notes").addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") jingle(e.target.closest && e.target.closest(".xmas")); }, true);
     $("notes").addEventListener("click", (e) => jingle(e.target.closest(".xmas")));
 
+    // Starry navy: gold glitter scattered near the edges of the paper (same spots every time for a card)
+    const GLIT = (x) => { let s = "";
+      for (let i = 0; i < 16; i++) {
+        const a = hash(x.id + "g" + i), b = hash(x.id + "h" + i), e = i % 4, dot = i % 3 === 2;
+        const L = e < 2 ? 4 + a * 88 : e === 2 ? 2 + b * 9 : 89 + b * 8, T = e === 0 ? 2 + b * 10 : e === 1 ? 86 + b * 11 : 10 + a * 76;
+        s += `<i${dot ? ' class="d"' : ""} style="left:${L.toFixed(1)}%;top:${T.toFixed(1)}%;--s:${dot ? 3 + Math.round(b * 2) : 7 + Math.round(a * 10)}px;animation-delay:${(a * 2.8).toFixed(2)}s"></i>`;
+      }
+      return `<span class="glit" aria-hidden="true">${s}</span>`; };
+
     function noteHtml(x) {
       if (x.color === "christmas") return xmasHtml(x);
+      if (x.color === "starry" && !x._sk) return noteHtml({ ...x, _sk: 1 }).replace('class="note ', 'class="note starry ').replace('<div class="nb">', `<div class="nb">${GLIT(x)}`);
       const shape = x.shape || "square";
       const style = `--nc:${COLORS[x.color] || COLORS.cream};--r:${(hash(x.id) * 4 - 2).toFixed(1)}deg`;
       if (shape === "envelope" || shape === "envelope2") {
