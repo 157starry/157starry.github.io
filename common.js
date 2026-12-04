@@ -100,4 +100,19 @@
       await sb.rpc("star_hit", { k: key });
     } catch {}
   })();
+  // ---------- small © line at the bottom of every page (not the homepage sky, not Keeper's room) ----------
+  (function copyright() {
+    const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    if (page === "index.html" || page === "admin.html") return;
+    const put = () => {
+      if (document.querySelector(".sl-copy")) return;
+      const p = document.createElement("p");
+      p.className = "sl-copy";
+      const y = new Date().getFullYear();
+      p.textContent = `© 2026${y > 2026 ? "–" + y : ""} Tarry · s(T☆R)light`;
+      p.style.cssText = "margin:48px auto 28px;text-align:center;font:italic 12px/1.4 Lora,Georgia,serif;letter-spacing:.04em;color:inherit;opacity:.55;position:relative;z-index:1";
+      document.body.appendChild(p);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+  })();
 })();
