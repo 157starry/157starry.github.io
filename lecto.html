@@ -71,15 +71,15 @@
     .s-circle .dstamp,.s-star .dstamp{top:-6px;right:2px;background:rgba(251,244,243,.75)}
     .s-star{filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 10px 10px rgba(58,42,46,.18))}
     /* star: bigger (Dec 2026) and holds medium notes; number, signature and date sit INSIDE the star */
-    .note.s-star{max-width:400px}
-    .s-star .nb{box-shadow:none;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30% 22% 17%;
+    .note.s-star{width:calc(100% + 56px);max-width:420px}
+    .s-star .nb{box-shadow:none;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30% 19% 20%;
       clip-path:polygon(50% 1%,64% 34%,98% 37%,72% 60%,80% 96%,50% 78%,20% 96%,28% 60%,2% 37%,36% 34%)}
-    .s-star .txt{font-size:20px;padding:0;line-height:1.12}
+    .s-star .txt{font-size:19px;padding:0;line-height:1.06}
     .s-star .washi{top:8px}
-    .s-star .after{text-align:center;margin-top:6px;max-width:62%}
-    .s-star .after .ctx{margin-top:4px;font-size:11px}
-    .s-star .after .sign{text-align:center;font-size:17px;margin-top:2px}
-    .s-star .after .dsm{margin-top:2px;font-size:8.5px}
+    .s-star .after{text-align:center;margin-top:4px;max-width:58%}
+    .s-star .after .ctx{margin-top:2px;font-size:10.5px;line-height:1.2}
+    .s-star .after .sign{text-align:center;font-size:16px;margin-top:0;line-height:1.1}
+    .s-star .after .dsm{margin-top:1px;font-size:8px}
     .s-stamp{filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 10px 10px rgba(58,42,46,.18))}
     .s-stamp .nb{--h:6px;box-shadow:none;padding:calc(2*var(--h));
       -webkit-mask:radial-gradient(var(--h) at var(--h) var(--h),#0000 97%,#000) calc(-1*var(--h)) calc(-1*var(--h))/calc(3*var(--h)) calc(3*var(--h)) round,linear-gradient(#000 0 0) content-box;
