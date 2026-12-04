@@ -70,12 +70,16 @@
     .s-circle .sign{text-align:center}
     .s-circle .dstamp,.s-star .dstamp{top:-6px;right:2px;background:rgba(251,244,243,.75)}
     .s-star{filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 10px 10px rgba(58,42,46,.18))}
-    .s-star .nb{box-shadow:none;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24% 24% 20%;
-      clip-path:polygon(50% 2%,63% 33%,97% 36%,71% 59%,79% 94%,50% 77%,21% 94%,29% 59%,3% 36%,37% 33%)}
-    .s-star .txt{font-size:22px;padding:0;line-height:1.1}
+    /* star: bigger (Dec 2026) and holds medium notes; number, signature and date sit INSIDE the star */
+    .note.s-star{max-width:400px}
+    .s-star .nb{box-shadow:none;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30% 22% 17%;
+      clip-path:polygon(50% 1%,64% 34%,98% 37%,72% 60%,80% 96%,50% 78%,20% 96%,28% 60%,2% 37%,36% 34%)}
+    .s-star .txt{font-size:20px;padding:0;line-height:1.12}
     .s-star .washi{top:8px}
-    .s-star .after{text-align:center;margin-top:4px}
-    .s-star .after .sign{text-align:center}
+    .s-star .after{text-align:center;margin-top:6px;max-width:62%}
+    .s-star .after .ctx{margin-top:4px;font-size:11px}
+    .s-star .after .sign{text-align:center;font-size:17px;margin-top:2px}
+    .s-star .after .dsm{margin-top:2px;font-size:8.5px}
     .s-stamp{filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 10px 10px rgba(58,42,46,.18))}
     .s-stamp .nb{--h:6px;box-shadow:none;padding:calc(2*var(--h));
       -webkit-mask:radial-gradient(var(--h) at var(--h) var(--h),#0000 97%,#000) calc(-1*var(--h)) calc(-1*var(--h))/calc(3*var(--h)) calc(3*var(--h)) round,linear-gradient(#000 0 0) content-box;
@@ -743,7 +747,7 @@
       }
       const lines = bodyLines(x.body).filter(Boolean);
       const txt = `<div class="txt">${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>`;
-      if (shape === "star") return `<article class="note s-star" style="${style}">${washiHtml(x)}<div class="nb">${txt}</div><div class="after">${tail(x, true)}</div></article>`;
+      if (shape === "star") return `<article class="note s-star" style="${style}">${washiHtml(x)}<div class="nb">${txt}<div class="after">${tail(x, true)}</div></div></article>`;
       if (shape === "circle") return `<article class="note s-circle" style="${style}">${washiHtml(x)}<div class="nb">${txt}${tail(x, true)}</div></article>`;
       if (shape === "cloud" || shape === "heart") return `<article class="note s-${shape} mask" style="${style}">${washiHtml(x)}<div class="nb">${txt}${tail(x, true)}</div></article>`;
       if (shape === "fold") return `<article class="note s-fold" style="${style}">${CLIP}${stampHtml(x)}<div class="nb">${txt}${tail(x)}</div></article>`;
