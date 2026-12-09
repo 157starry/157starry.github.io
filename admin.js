@@ -433,9 +433,15 @@
     const s = SECTIONS[cur];
     editing = row || {};
     $("formTitle").textContent = (row ? "Edit · " : "New · ") + s.label;
-    $("form").innerHTML = s.fields.map((f) => fieldHtml(f, editing)).join("");
+    $("form").innerHTML = (cur === "verbum" && row && row.id ? (() => {
+      const md = `[booklet di Verbum Diei](lecto.html#verbum-${String(row.id).slice(0, 8)})`;
+      return `<div style="margin:0 0 18px;padding:12px 14px;border-radius:12px;background:#F6EDEE;font-size:13px;line-height:1.5">
+        <b>Link to this note</b> (paste into a Scrip(Ta) essay; change the words in [ ] if you like)<br>
+        <code id="vLink" style="word-break:break-all">${esc(md)}</code><br>
+        <button type="button" class="b ghost" id="vCopy" style="margin-top:8px">Copy link</button></div>`; })() : "") + s.fields.map((f) => fieldHtml(f, editing)).join("");
     $("formErr").textContent = "";
     $("delBtn").hidden = !row;
+    if ($("vCopy")) $("vCopy").onclick = async () => { try { await navigator.clipboard.writeText($("vLink").textContent); $("vCopy").textContent = "Copied ✧"; } catch { $("vCopy").textContent = "Select the text above and copy it"; } };
     $("actions").innerHTML = `<button class="b ghost" id="cancelBtn">Cancel</button><button class="b dark" id="saveBtn">Save</button>`;
     $("cancelBtn").onclick = closeForm;
     $("saveBtn").onclick = save;

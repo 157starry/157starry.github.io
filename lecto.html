@@ -272,6 +272,8 @@
     .vm-paper .vm-letter{margin:0;box-shadow:none}
     .vm-paper>.washi{opacity:0;animation:washiIn .4s ease 1.2s forwards}@keyframes washiIn{to{opacity:.9}}
 
+    .note.vfocus{animation:vFocus 1.2s ease 2}
+    @keyframes vFocus{50%{transform:rotate(var(--r,0deg)) scale(1.04)}}
     /* ===== Parchment · old letter (Dec 2026) ===== */
     .old,.breader.old,.vm-scroll{--ink:#3A2616;--muted:#6E5236;--mauve:#8B4F5C;
       --parch:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .28  0 0 0 0 .1  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") 0 0/220px 220px,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .15  0 0 0 .28 -.05'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>") 0 0/600px 600px,radial-gradient(ellipse at 50% 45%,#F6EBCF 0%,#EEDDB4 55%,#DCC18A 100%);
@@ -617,7 +619,9 @@
     const fetchLumina = () => sb.from("star_lumina").select("*").eq("published", true)
       .order("position", { ascending: true }).order("created_at", { ascending: true });
     // start the tab's fetch right away (in parallel with Scrip(Ta)) instead of waiting in line
-    let vPromise = !slug && sb && location.hash === "#verbum" ? fetchVerbum() : null;
+    // deep link to one note: lecto.html#verbum-<first 8 letters of its id>
+    let vTarget = (location.hash.match(/^#verbum-([\w-]+)$/) || [])[1] || null;
+    let vPromise = !slug && sb && location.hash.startsWith("#verbum") ? fetchVerbum() : null;
     let lPromise = !slug && sb && location.hash === "#lumina" ? fetchLumina() : null;
 
     if (slug) {
@@ -983,6 +987,16 @@
         el.onclick = go;
         el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
       });
+      if (vTarget) {
+        const i = verbum.findIndex((x) => String(x.id).startsWith(vTarget));
+        const el = i < 0 ? null : $("notes").querySelector(`[data-i="${i}"]`);
+        vTarget = null;
+        if (el) setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (el.matches("[data-book],[data-open]")) setTimeout(() => el.click(), 600);
+          else { el.classList.add("vfocus"); setTimeout(() => el.classList.remove("vfocus"), 2400); }
+        }, 300);
+      }
     }
 
     // ---------- Lumina(Ry): theory cards + constellation map ----------
@@ -1231,7 +1245,7 @@
       if (v === "lumina") loadLumina();
     }
     document.querySelectorAll(".ltabs button").forEach((b) => b.onclick = () => setView(b.dataset.v));
-    if (location.hash === "#verbum") setView("verbum");
+    if (location.hash.startsWith("#verbum")) setView("verbum");
     if (location.hash === "#lumina") setView("lumina");
     // warm up Verbum Diei quietly so the tab opens instantly
     setTimeout(() => { if (!verbum && !vPromise && !cacheGet("verbum")) vPromise = fetchVerbum(); }, 1200);
