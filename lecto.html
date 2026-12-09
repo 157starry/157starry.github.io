@@ -252,6 +252,17 @@
     @media (prefers-reduced-motion:reduce){.note{transition:none}.vm-env{display:none}.vm-letter{animation:none;opacity:1}}
 
 
+
+    /* ===== inside paper: grain + watercolour corners + torn edge (Dec 2026) ===== */
+    .wpaper{--acc:#B07A86;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .35  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") 0 0/200px 200px,radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%),radial-gradient(55% 40% at 100% 100%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),#FBF7EF;
+      clip-path:polygon(0 1.2%,5% .2%,11% 1%,18% 0,26% .9%,34% .2%,42% 1.1%,50% .1%,58% 1%,66% .2%,74% 1.1%,82% 0,90% .9%,100% .3%,99.3% 10%,100% 22%,99.4% 35%,100% 48%,99.2% 61%,100% 74%,99.4% 87%,100% 99.5%,92% 99%,84% 100%,76% 99.2%,68% 100%,60% 99.1%,52% 100%,44% 99.3%,36% 100%,28% 99%,20% 100%,12% 99.2%,4% 100%,0 99%,.7% 86%,0 72%,.8% 58%,0 44%,.6% 30%,0 16%);border-radius:0}
+    .breader:not(.old){filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 14px 16px rgba(58,42,46,.28))}
+    .breader:not(.old) .leaf .pf{box-shadow:inset 14px 0 18px -14px rgba(58,42,46,.3)}
+    .breader:not(.old) .leaf .pb{border-radius:0;clip-path:polygon(0 1.2%,5% .2%,11% 1%,18% 0,26% .9%,34% .2%,42% 1.1%,50% .1%,58% 1%,66% .2%,74% 1.1%,82% 0,90% .9%,100% .3%,99.3% 10%,100% 22%,99.4% 35%,100% 48%,99.2% 61%,100% 74%,99.4% 87%,100% 99.5%,92% 99%,84% 100%,76% 99.2%,68% 100%,60% 99.1%,52% 100%,44% 99.3%,36% 100%,28% 99%,20% 100%,12% 99.2%,4% 100%,0 99%,.7% 86%,0 72%,.8% 58%,0 44%,.6% 30%,0 16%)}
+    .vm-paper{position:relative;filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 16px 18px rgba(58,42,46,.3));margin:24px 8px 8px}
+    .vm-paper .vm-letter{margin:0;box-shadow:none}
+    .vm-paper>.washi{opacity:0;animation:washiIn .4s ease 1.2s forwards}@keyframes washiIn{to{opacity:.9}}
+
     /* ===== Parchment · old letter (Dec 2026) ===== */
     .old,.breader.old,.vm-scroll{--ink:#3A2616;--muted:#6E5236;--mauve:#8B4F5C;
       --parch:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .28  0 0 0 0 .1  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") 0 0/220px 220px,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .15  0 0 0 .28 -.05'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>") 0 0/600px 600px,radial-gradient(ellipse at 50% 45%,#F6EBCF 0%,#EEDDB4 55%,#DCC18A 100%);
@@ -677,6 +688,8 @@
     const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E", starry: "#232A5C", parchment: "#EEDDB4",
       polka: "#F8F1E3", polkapink: "#EDD3D9", polkalilac: "#E6E1F1", polkablue: "#E3ECF3" };
     // polka dot papers: dot colour per paper
+    // watercolour tint inside booklets & letters, by cover colour
+    const ACC = { cream: "#B07A86", pink: "#C47F90", lilac: "#9585C2", blue: "#6F9BC2", green: "#86A873", polka: "#B07A86", polkapink: "#C47F90", polkalilac: "#9585C2", polkablue: "#6F9BC2", starry: "#C9A45C", christmas: "#B4262F" };
     const DOTS = { polka: "rgba(176,122,134,.42)", polkapink: "rgba(255,255,255,.8)", polkalilac: "rgba(255,255,255,.8)", polkablue: "rgba(255,255,255,.85)" };
     const SEAL = `<span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 9l2.6 7.4 7.8.2-6.2 4.8 2.2 7.5L20 24.5l-6.4 4.4 2.2-7.5-6.2-4.8 7.8-.2z" fill="rgba(255,236,240,.55)"/></svg></span>`;
     const polkaOf = (x) => (DOTS[x.color] ? { cls: " polka", css: `;--dc:${DOTS[x.color]}` } : { cls: "", css: "" });
@@ -838,12 +851,12 @@
       $("vmBox").innerHTML = `<button class="vm-x" data-close aria-label="Close">×</button>
         ${old ? `<div class="vm-scroll"><div class="roll"></div><div class="sheet">` : ""}
         ${old ? "" : `<div class="vm-env${polkaOf(x).cls}${x.shape === "envelope2" ? " env2" : ""}" style="--nc:${nc}${polkaOf(x).css}"><div class="vm-flap"></div>${x.shape === "envelope2" ? SEAL : ""}</div>`}
-        <article class="vm-letter">${washiHtml(x)}${stampHtml(x)}
+        ${old ? "" : `<div class="vm-paper">${washiHtml(x)}`}<article class="vm-letter${old ? "" : " wpaper"}" style="--acc:${ACC[x.color] || ACC.cream}">${old ? washiHtml(x) : ""}${stampHtml(x)}
           <h2>${esc(title)}</h2>
           <div class="body">${main.map((l) => l ? `<span class="ln">${esc(l.replace(/^#+\s*/, ""))}</span>` : `<span class="gap"></span>`).join("")}</div>
           ${songs.length ? `<p class="songs">${songs.map((l) => `<span>${esc(l)}</span>`).join("")}</p>` : ""}
           ${tail(x)}
-        </article>${old ? `</div><div class="roll"></div></div>` : ""}`;
+        </article>${old ? `</div><div class="roll"></div></div>` : "</div>"}`;
       $("vmodal").hidden = false;
       document.body.style.overflow = "hidden";
       $("vmBox").scrollTop = 0;
@@ -870,7 +883,8 @@
       pages = ps.map((p, i) => `<div class="body">${linesHtml(bodyLines(p))}</div>${i === ps.length - 1 ? tail(x) : ""}`);
       if (!pages.length) pages = [`${t ? `<h2>${esc(t)}</h2>` : ""}${tail(x)}`];
       $("book").classList.toggle("old", x.color === "parchment");
-      $("book").innerHTML = pages.map((p, i) => `<div class="leaf" style="z-index:${pages.length - i}">${i === 0 ? washiHtml(x) : ""}<div class="pf"><div class="pgin">${p}</div></div><span class="pn">${i + 1} / ${pages.length}</span><div class="pb"></div></div>`).join("");
+      $("book").style.setProperty("--acc", ACC[x.color] || ACC.cream);
+      $("book").innerHTML = pages.map((p, i) => `<div class="leaf" style="z-index:${pages.length - i}">${i === 0 ? washiHtml(x) : ""}<div class="pf${x.color === "parchment" ? "" : " wpaper"}"><div class="pgin">${p}</div></div><span class="pn">${i + 1} / ${pages.length}</span><div class="pb"></div></div>`).join("");
       $("bDots").innerHTML = pages.map(() => "<i></i>").join("");
       openBook.from = from; turn(0);
       $("bm").hidden = false;
