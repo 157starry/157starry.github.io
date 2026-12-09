@@ -825,7 +825,7 @@
     let pg = 0, pages = [];
     function openBook(x, from) {
       const ps = pagesOf(x), t = (x.title || "").trim();
-      pages = ps.map((p, i) => `${i === 0 && t ? `<h2>${esc(t)}</h2>` : ""}<div class="body">${linesHtml(bodyLines(p))}</div>${i === ps.length - 1 ? tail(x) : ""}`);
+      pages = ps.map((p, i) => `<div class="body">${linesHtml(bodyLines(p))}</div>${i === ps.length - 1 ? tail(x) : ""}`);
       if (!pages.length) pages = [`${t ? `<h2>${esc(t)}</h2>` : ""}${tail(x)}`];
       $("book").innerHTML = pages.map((p, i) => `<div class="leaf" style="z-index:${pages.length - i}">${i === 0 ? washiHtml(x) : ""}<div class="pf"><div class="pgin">${p}</div></div><span class="pn">${i + 1} / ${pages.length}</span><div class="pb"></div></div>`).join("");
       $("bDots").innerHTML = pages.map(() => "<i></i>").join("");
