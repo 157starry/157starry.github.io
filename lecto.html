@@ -456,6 +456,12 @@
     @media (min-width:900px){#posts .deckdoor{grid-column:1/-1;margin:0}}
     @media (max-width:440px){.deckdoor{padding:18px;gap:6px}.deckdoor .dd-fan{width:100px;height:130px;transform:scale(.78);transform-origin:center;margin-right:-8px}}
     @media (prefers-reduced-motion:reduce){.deckdoor h3,.deckdoor .dd-fan i::after{animation:none}.deckdoor,.deckdoor .dd-fan i{transition:none}}
+    /* skeleton while cards load */
+    .sk-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;padding:8px 0;flex:1;width:100%}
+    .sk-wrap i{display:block;height:200px;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.3) 30%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.3) 70%);background-size:300% 100%;animation:skm 1.4s ease-in-out infinite}
+    .sk-wrap i:nth-child(2){height:260px}.sk-wrap i:nth-child(3){height:170px}
+    @keyframes skm{from{background-position:100% 0}to{background-position:0 0}}
+    @media (prefers-reduced-motion:reduce){.sk-wrap i{animation:none}}
   </style>
 </head>
 <body>
@@ -474,11 +480,11 @@
     </div>
     <section id="scriptaView">
       <div class="chips" id="cats"></div>
-      <div id="posts"><div class="empty">Loading…</div></div>
+      <div id="posts"><div class="sk-wrap" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div>
     </section>
     <section id="verbumView" hidden>
       <p class="vlede">Little thoughts, left unpolished.</p>
-      <div class="vwall"><div class="vbg" aria-hidden="true"><span class="blob" style="background:#F2B6C4;left:8%;top:3%;animation-delay:-0s"></span><span class="blob" style="background:#CEC2EE;left:62%;top:6%;animation-delay:-3s"></span><span class="blob" style="background:#BBD5EC;left:95%;top:14%;animation-delay:-6s"></span><span class="blob" style="background:#D2E4C3;left:30%;top:20%;animation-delay:-9s"></span><span class="blob" style="background:#F2B6C4;left:80%;top:30%;animation-delay:-12s"></span><span class="blob" style="background:#CEC2EE;left:5%;top:38%;animation-delay:-15s"></span><span class="blob" style="background:#BBD5EC;left:52%;top:44%;animation-delay:-1s"></span><span class="blob" style="background:#D2E4C3;left:92%;top:55%;animation-delay:-4s"></span><span class="blob" style="background:#F2B6C4;left:22%;top:62%;animation-delay:-7s"></span><span class="blob" style="background:#CEC2EE;left:70%;top:70%;animation-delay:-10s"></span><span class="blob" style="background:#BBD5EC;left:8%;top:82%;animation-delay:-13s"></span><span class="blob" style="background:#D2E4C3;left:48%;top:90%;animation-delay:-16s"></span><span class="blob" style="background:#F2B6C4;left:90%;top:96%;animation-delay:-2s"></span><span class="tw" style="left:6%;top:3%;animation-delay:0.0s">✦</span><span class="tw" style="left:44%;top:2%;animation-delay:0.5s;--twc:#C48A98">✧</span><span class="tw" style="left:91%;top:8%;animation-delay:0.9s">✦</span><span class="tw" style="left:24%;top:14%;animation-delay:1.4s">✧</span><span class="tw" style="left:70%;top:18%;animation-delay:1.8s;--twc:#C48A98">✦</span><span class="tw" style="left:12%;top:27%;animation-delay:2.2s">✧</span><span class="tw" style="left:86%;top:31%;animation-delay:2.7s">✦</span><span class="tw" style="left:38%;top:37%;animation-delay:3.1s;--twc:#C48A98">✧</span><span class="tw" style="left:60%;top:45%;animation-delay:0.4s">✦</span><span class="tw" style="left:8%;top:52%;animation-delay:0.8s">✧</span><span class="tw" style="left:93%;top:58%;animation-delay:1.3s;--twc:#C48A98">✦</span><span class="tw" style="left:30%;top:64%;animation-delay:1.8s">✧</span><span class="tw" style="left:74%;top:69%;animation-delay:2.2s">✦</span><span class="tw" style="left:16%;top:77%;animation-delay:2.7s;--twc:#C48A98">✧</span><span class="tw" style="left:55%;top:82%;animation-delay:3.1s">✦</span><span class="tw" style="left:88%;top:86%;animation-delay:0.3s">✧</span><span class="tw" style="left:36%;top:93%;animation-delay:0.8s;--twc:#C48A98">✦</span><span class="tw" style="left:66%;top:97%;animation-delay:1.2s">✧</span></div><div class="notes" id="notes"><div class="empty">Loading…</div></div></div>
+      <div class="vwall"><div class="vbg" aria-hidden="true"><span class="blob" style="background:#F2B6C4;left:8%;top:3%;animation-delay:-0s"></span><span class="blob" style="background:#CEC2EE;left:62%;top:6%;animation-delay:-3s"></span><span class="blob" style="background:#BBD5EC;left:95%;top:14%;animation-delay:-6s"></span><span class="blob" style="background:#D2E4C3;left:30%;top:20%;animation-delay:-9s"></span><span class="blob" style="background:#F2B6C4;left:80%;top:30%;animation-delay:-12s"></span><span class="blob" style="background:#CEC2EE;left:5%;top:38%;animation-delay:-15s"></span><span class="blob" style="background:#BBD5EC;left:52%;top:44%;animation-delay:-1s"></span><span class="blob" style="background:#D2E4C3;left:92%;top:55%;animation-delay:-4s"></span><span class="blob" style="background:#F2B6C4;left:22%;top:62%;animation-delay:-7s"></span><span class="blob" style="background:#CEC2EE;left:70%;top:70%;animation-delay:-10s"></span><span class="blob" style="background:#BBD5EC;left:8%;top:82%;animation-delay:-13s"></span><span class="blob" style="background:#D2E4C3;left:48%;top:90%;animation-delay:-16s"></span><span class="blob" style="background:#F2B6C4;left:90%;top:96%;animation-delay:-2s"></span><span class="tw" style="left:6%;top:3%;animation-delay:0.0s">✦</span><span class="tw" style="left:44%;top:2%;animation-delay:0.5s;--twc:#C48A98">✧</span><span class="tw" style="left:91%;top:8%;animation-delay:0.9s">✦</span><span class="tw" style="left:24%;top:14%;animation-delay:1.4s">✧</span><span class="tw" style="left:70%;top:18%;animation-delay:1.8s;--twc:#C48A98">✦</span><span class="tw" style="left:12%;top:27%;animation-delay:2.2s">✧</span><span class="tw" style="left:86%;top:31%;animation-delay:2.7s">✦</span><span class="tw" style="left:38%;top:37%;animation-delay:3.1s;--twc:#C48A98">✧</span><span class="tw" style="left:60%;top:45%;animation-delay:0.4s">✦</span><span class="tw" style="left:8%;top:52%;animation-delay:0.8s">✧</span><span class="tw" style="left:93%;top:58%;animation-delay:1.3s;--twc:#C48A98">✦</span><span class="tw" style="left:30%;top:64%;animation-delay:1.8s">✧</span><span class="tw" style="left:74%;top:69%;animation-delay:2.2s">✦</span><span class="tw" style="left:16%;top:77%;animation-delay:2.7s;--twc:#C48A98">✧</span><span class="tw" style="left:55%;top:82%;animation-delay:3.1s">✦</span><span class="tw" style="left:88%;top:86%;animation-delay:0.3s">✧</span><span class="tw" style="left:36%;top:93%;animation-delay:0.8s;--twc:#C48A98">✦</span><span class="tw" style="left:66%;top:97%;animation-delay:1.2s">✧</span></div><div class="notes" id="notes"><div class="sk-wrap" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div></div>
     </section>
     <section id="luminaView" hidden>
       <div class="lm-top">
@@ -491,7 +497,7 @@
       <div id="lmCardsView">
         <div class="chips" id="lmChips"></div>
         <div class="lm-subs" id="lmSubs" hidden></div>
-        <div class="lm-grid" id="lmGrid"><div class="empty">Loading…</div></div>
+        <div class="lm-grid" id="lmGrid"><div class="sk-wrap" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div>
       </div>
       <div id="lmMapView" hidden>
         <div class="lm-sky" id="lmSky"></div>
@@ -544,6 +550,18 @@
   (async function () {
     const { sb, esc, fmtMonth, fmtDate, readMins, md } = SL;
     const slug = new URLSearchParams(location.search).get("p");
+    // tiny cache: show last visit's cards instantly, refresh quietly in the background
+    const CK = "sl_cache_v1:";
+    const cacheGet = (k) => { try { const v = localStorage.getItem(CK + k); return v ? JSON.parse(v) : null; } catch { return null; } };
+    const cacheSet = (k, d) => { try { localStorage.setItem(CK + k, JSON.stringify(d)); } catch {} };
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const fetchVerbum = () => sb.from("star_verbum").select("*").eq("published", true)
+      .order("written_on", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false });
+    const fetchLumina = () => sb.from("star_lumina").select("*").eq("published", true)
+      .order("position", { ascending: true }).order("created_at", { ascending: true });
+    // start the tab's fetch right away (in parallel with Scrip(Ta)) instead of waiting in line
+    let vPromise = !slug && sb && location.hash === "#verbum" ? fetchVerbum() : null;
+    let lPromise = !slug && sb && location.hash === "#lumina" ? fetchLumina() : null;
 
     if (slug) {
       document.getElementById("postView").hidden = false;
@@ -564,11 +582,23 @@
 
     document.getElementById("listView").hidden = false;
     if (!sb) { document.getElementById("posts").innerHTML = `<div class="empty">Not connected yet.</div>`; return; }
-    const { data, error } = await sb.from("star_posts")
+    const fetchPosts = () => sb.from("star_posts")
       .select("slug,title,dek,category,featured,published_at,body")
       .order("published_at", { ascending: false });
-    if (error) { document.getElementById("posts").innerHTML = `<div class="empty">Couldn't load right now.</div>`; return; }
-    const posts = data || [];
+    let posts = cacheGet("posts");
+    if (posts) {
+      fetchPosts().then(({ data, error }) => {
+        if (error || !data || same(data, posts)) return;
+        posts = data; cacheSet("posts", data);
+        cats.splice(0, cats.length, "All", ...new Set(posts.map((p) => p.category).filter(Boolean)));
+        if (!cats.includes(cat)) cat = "All";
+        renderCats(); renderPosts();
+      }).catch(() => {});
+    } else {
+      const { data, error } = await fetchPosts();
+      if (error) { document.getElementById("posts").innerHTML = `<div class="empty">Couldn't load right now.</div>`; return; }
+      posts = data || []; cacheSet("posts", posts);
+    }
     let cat = "All";
     const cats = ["All", ...new Set(posts.map((p) => p.category).filter(Boolean))];
 
@@ -849,12 +879,22 @@
     }
     let lt; window.addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(() => layout(), 150); });
 
+    let verbumBusy = false;
     async function loadVerbum() {
-      if (verbum) return;
-      const { data, error } = await sb.from("star_verbum").select("*").eq("published", true)
-        .order("written_on", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false });
-      if (error) { $("notes").innerHTML = `<div class="empty">Couldn't load right now.</div>`; return; }
-      verbum = data || [];
+      if (verbum || verbumBusy) return;
+      verbumBusy = true;
+      const cached = cacheGet("verbum");
+      if (cached) showVerbum(cached);
+      let res; try { res = await (vPromise || fetchVerbum()); } catch (e) { res = { error: e }; }
+      vPromise = null;
+      const { data, error } = res;
+      if (error) { if (!cached) { verbumBusy = false; $("notes").innerHTML = `<div class="empty">Couldn't load right now.</div>`; } return; }
+      const fresh = data || [];
+      cacheSet("verbum", fresh);
+      if (!cached || !same(cached, fresh)) showVerbum(fresh);
+    }
+    function showVerbum(rows) {
+      verbum = rows;
       $("notes").innerHTML = verbum.length ? verbum.map((x, i) => noteHtml(x).replace("<article ", `<article data-i="${i}" `).replace(/^(\s*<article[^>]*?class="note)([^"]*")([^>]*?style=")/, (m, a, b, c) => (polkaOf(x).cls ? a + polkaOf(x).cls + b + c + polkaOf(x).css.slice(1) + ";" : m))).join("")
         : `<div class="empty">No little thoughts yet.<br><span class="scribble">soon ✧</span></div>`;
       xfit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(xfit);
@@ -1098,12 +1138,17 @@
 
     async function loadLumina() {
       renderLumina();
-      if (lm.rows) return;
-      const { data, error } = await sb.from("star_lumina").select("*").eq("published", true)
-        .order("position", { ascending: true }).order("created_at", { ascending: true });
-      if (error) { $("lmGrid").innerHTML = `<div class="empty">Couldn't load right now.</div>`; $("lmSky").innerHTML = ""; return; }
-      lm.rows = (data || []).filter((x) => DISC[x.disc]);
-      renderLumina();
+      if (lm.rows || loadLumina.busy) return;
+      loadLumina.busy = true;
+      const cached = cacheGet("lumina");
+      if (cached) { lm.rows = cached.filter((x) => DISC[x.disc]); renderLumina(); }
+      let res; try { res = await (lPromise || fetchLumina()); } catch (e) { res = { error: e }; }
+      lPromise = null;
+      const { data, error } = res;
+      if (error) { if (!cached) { loadLumina.busy = false; $("lmGrid").innerHTML = `<div class="empty">Couldn't load right now.</div>`; $("lmSky").innerHTML = ""; } return; }
+      const fresh = data || [];
+      cacheSet("lumina", fresh);
+      if (!cached || !same(cached, fresh)) { lm.rows = fresh.filter((x) => DISC[x.disc]); renderLumina(); }
     }
 
     const hitTab = async (v) => { try { const key = `page:lecto-${v}`; if (sessionStorage.getItem("sl_v_" + key)) return; sessionStorage.setItem("sl_v_" + key, "1");
@@ -1121,6 +1166,8 @@
     document.querySelectorAll(".ltabs button").forEach((b) => b.onclick = () => setView(b.dataset.v));
     if (location.hash === "#verbum") setView("verbum");
     if (location.hash === "#lumina") setView("lumina");
+    // warm up Verbum Diei quietly so the tab opens instantly
+    setTimeout(() => { if (!verbum && !vPromise && !cacheGet("verbum")) vPromise = fetchVerbum(); }, 1200);
   })();
   </script>
 </body>
