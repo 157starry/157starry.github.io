@@ -215,7 +215,7 @@
     .s-flip:focus-visible,.s-book:focus-visible{outline:2px solid var(--mauve);outline-offset:6px}
     /* booklet cover */
     .s-book{cursor:pointer}
-    .s-book .bcover{position:relative;aspect-ratio:3/4;max-width:240px;margin:0 auto;background:var(--nc);border-radius:3px 8px 8px 3px;padding:30px 22px 22px 40px;
+    .s-book .bcover{position:relative;aspect-ratio:3/4;width:100%;margin:0 auto;background:var(--nc);border-radius:3px 8px 8px 3px;padding:30px 22px 22px 40px;
       display:flex;flex-direction:column;justify-content:center;text-align:center;
       box-shadow:inset 18px 0 0 rgba(58,42,46,.07),inset 20px 0 0 rgba(255,255,255,.5),3px 3px 0 #F3EEE6,5px 5px 0 rgba(58,42,46,.08),0 14px 24px -12px rgba(58,42,46,.4)}
     .s-book .bt{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.05}
@@ -226,8 +226,8 @@
     .bm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
     .bm[hidden]{display:none}
     .bm-back{position:absolute;inset:0;background:rgba(58,42,46,.45)}
-    .bm-box{position:relative;width:min(380px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
-    .breader{position:relative;width:100%;aspect-ratio:3/4;max-height:calc(100vh - 150px);perspective:1800px;touch-action:pan-y;user-select:none}
+    .bm-box{position:relative;width:min(460px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+    .breader{position:relative;width:100%;aspect-ratio:3/4;max-height:calc(100vh - 140px);perspective:1800px;touch-action:pan-y;user-select:none}
     .leaf{position:absolute;inset:0;transform-origin:left center;transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity 0s;transform-style:preserve-3d}
     .leaf.turned{transform:rotateY(-178deg);opacity:0;transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity 0s linear .72s}
     .leaf .pf{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background-color:#FBF7EF;border-radius:2px 8px 8px 2px;
@@ -833,7 +833,7 @@
       $("bm").hidden = false;
       $("book").querySelectorAll(".pf").forEach((pf) => {
         const body = pf.querySelector(".body"); if (!body) return;
-        let fs = 24; while (pf.scrollHeight > pf.clientHeight + 1 && fs > 16) { fs -= 1; body.style.fontSize = fs + "px"; }
+        let fs = 24; while (pf.scrollHeight > pf.clientHeight + 1 && fs > 20) { fs -= 1; body.style.fontSize = fs + "px"; }
       });
       $("bm").hidden = false; document.body.style.overflow = "hidden";
       $("bm").querySelector(".bm-x").focus();
