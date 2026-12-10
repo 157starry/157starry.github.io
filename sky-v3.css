@@ -1,0 +1,44 @@
+/* ---------------- Home: living sky v3 · a turning sky, gold ☆, star previews, diving into a star ---------------- */
+/* a little more room for the constellation on big screens */
+@media (min-width: 900px) and (min-height: 700px) {
+  .sky { width: min(100vw, 600px, calc(100vh * 470 / 780)); aspect-ratio: 470 / 780; min-height: 0; }
+}
+
+/* the turning sky (canvas) takes over from the old far layer */
+.stars-bg.far { display: none; }
+.stars-bg.rot { inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the ☆ is the A · it shines gold like the moon and Venus */
+.sky-title .gstar { color: #f1dcae; text-shadow: 0 0 8px rgba(241,220,174,.55), 0 0 22px rgba(241,220,174,.3); }
+
+/* labels speak the same language as the title */
+.star .l { font-family: var(--serif-display); font-weight: 500; font-size: clamp(15px, 1.6vw, 19px); letter-spacing: .01em; margin-top: 4px; }
+.star.small .l { font-size: clamp(14px, 1.4vw, 17px); }
+.star .d { font-family: var(--serif); font-style: italic; font-size: clamp(12px, 1.2vw, 14px); color: #a9a6c4; transition: color .3s; }
+.star:hover .d, .star:focus-visible .d { color: #d9a7b4; }
+
+/* every star breathes a little */
+.star { animation: sl-bob 6s ease-in-out infinite; }
+.star:nth-child(2) { animation-delay: -1.2s; } .star:nth-child(3) { animation-delay: -2.4s; }
+.star:nth-child(4) { animation-delay: -3.6s; } .star:nth-child(5) { animation-delay: -4.8s; } .star:nth-child(6) { animation-delay: -.6s; }
+@keyframes sl-bob { 50% { translate: 0 -3px; } }
+
+/* hover preview */
+.sky-card { position: fixed; z-index: 31; width: 220px; padding: 12px 15px; border-radius: 14px; background: rgba(24,24,52,.92); border: 1px solid rgba(217,167,180,.35); backdrop-filter: blur(6px); color: #F5E3E2; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
+.sky-card.on { opacity: 1; transform: none; }
+.sky-card b { display: block; font: 500 17px var(--serif-display); }
+.sky-card small { display: block; font: italic 12.5px var(--serif); color: #a9a6c4; margin-top: 1px; }
+.sky-card p { font: 14px/1.45 var(--serif); margin-top: 6px; color: #efe2e8; }
+@media (hover: none) { .sky-card { display: none; } }
+
+/* diving into a star */
+#sky.diving { transition: transform .95s cubic-bezier(.55,0,.85,.35); }
+#sky.undiving { transition: transform .9s cubic-bezier(.15,.65,.35,1); }
+#sky .star, #sky #lines, #sky .tiny, #sky .birth, #sky .cancer, #sky .sky-head, #sky .sky-hint { transition: opacity .45s; }
+#sky.diving .star:not(.dive-target), #sky.diving #lines, #sky.diving .tiny, #sky.diving .birth, #sky.diving .cancer,
+#sky.diving .sky-head, #sky.diving .sky-hint, #sky.diving .whisper, #sky.diving .spark { opacity: 0; }
+.sky-dive { position: fixed; inset: 0; z-index: 40; pointer-events: none; visibility: hidden; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--a) 0%, var(--t) 42%, #12152a 100%); }
+.sky-dive.open { visibility: visible; clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); transition: clip-path .7s cubic-bezier(.5,0,.3,1); }
+.sky-dive.closing { visibility: visible; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .55s cubic-bezier(.6,0,.8,.4); }
+
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }

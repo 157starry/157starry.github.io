@@ -18,9 +18,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:ital,wght@0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Lora:ital@1&family=Playfair+Display:ital,wght@0,500;0,900;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="living-sky.css">
+  <link rel="stylesheet" href="sky-v3.css">
 </head>
 <body class="sky-page">
   <div class="stars-bg" id="bg" aria-hidden="true"></div>
@@ -190,6 +191,9 @@
         return { at: new Date(row[by]).getTime(), when: row[by], ...make(row) };
       });
       const best = all.filter(Boolean).sort((a, b) => b.at - a.at)[0];
+      // newest entry per star, for the hover cards (sky-v3.js)
+      window.SL_LATEST = {};
+      all.forEach((e) => { if (e && (!window.SL_LATEST[e.key] || e.at > window.SL_LATEST[e.key].at)) window.SL_LATEST[e.key] = e; });
       if (best) {
         latest = { ...best, text: `${best.text} · ${short(best.when)}` };
         setTimeout(shoot, 2500); setInterval(shoot, 25000);
@@ -236,5 +240,6 @@
   })();
   </script>
   <script src="living-sky.js"></script>
+  <script src="sky-v3.js"></script>
 </body>
 </html>
