@@ -38,7 +38,7 @@
 #sky.diving .star:not(.dive-target), #sky.diving #lines, #sky.diving .tiny, #sky.diving .birth, #sky.diving .cancer,
 #sky.diving .sky-head, #sky.diving .sky-hint, #sky.diving .whisper, #sky.diving .spark { opacity: 0; }
 .sky-dive { position: fixed; inset: 0; z-index: 40; pointer-events: none; visibility: hidden; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--a) 0%, var(--t) 42%, #12152a 100%); }
-.sky-dive.open { visibility: visible; clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); transition: clip-path .7s cubic-bezier(.5,0,.3,1); }
+.sky-dive.open { visibility: visible; clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); transition: clip-path .6s cubic-bezier(.5,0,.3,1); }
 .sky-dive.closing { visibility: visible; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .55s cubic-bezier(.6,0,.8,.4); }
 
 @media (prefers-reduced-motion: reduce) { .star { animation: none; } }

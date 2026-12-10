@@ -98,8 +98,9 @@
     star.classList.add("dive-target"); sky.classList.remove("undiving"); sky.classList.add("diving");
     sky.style.transform = `translate(${innerWidth / 2 - sx}px, ${innerHeight / 2 - sy}px) scale(7)`;
     Object.entries({ "--x": innerWidth / 2 + "px", "--y": innerHeight / 2 + "px", "--t": t, "--a": a }).forEach(([k, v]) => veil.style.setProperty(k, v));
-    setTimeout(() => { veil.classList.remove("closing"); veil.classList.add("open"); }, 550);
-    setTimeout(() => { location.href = star.href; }, 1200);
+    setTimeout(() => { veil.classList.remove("closing"); veil.classList.add("open"); }, 480);
+    // leave only once the light covers the whole screen (Safari freezes the last frame while the next page loads)
+    setTimeout(() => { location.href = star.href; }, 1250);
   }
   function surface() {
     if (!diving) return;
