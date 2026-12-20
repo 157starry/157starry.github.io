@@ -219,3 +219,35 @@
 .w-acik .acik-line { position: absolute; left: 16px; bottom: 14px; max-width: 28%; font-family: "Playfair Display", var(--serif-display), serif; font-style: italic; font-size: clamp(12px, 1.5vw, 15px); line-height: 1.3; color: #E9C9C4; opacity: .9; pointer-events: none; }
 @media (max-width: 520px) { .w-acik .acik-line { display: none; } .w-tk .k, .w-acik .k { font-size: 9px; } .w-tk .ask, .w-acik .ask { font-size: 10px; right: 10px; bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .w-tk .say.in { animation: none; } }
+
+/* Ppangeul Bakery · the little shop */
+.w-ppg { container-type: size; background: #EEF2D6; align-items: center; justify-content: center; font-family: "Fredoka", var(--sans); color: #3F2622; }
+.w-ppg .blob { position: absolute; border-radius: 50%; filter: blur(18px); pointer-events: none; }
+.w-ppg .b1 { width: 26cqw; aspect-ratio: 1; left: -6cqw; top: 30cqh; background: rgba(170,205,205,.7); }
+.w-ppg .b2 { width: 24cqw; aspect-ratio: 1; right: -5cqw; top: 6cqh; background: rgba(198,226,168,.9); }
+.w-ppg .b3 { width: 30cqw; aspect-ratio: 1; left: 12cqw; bottom: -20cqh; background: rgba(246,208,220,.8); }
+.w-ppg .shop { position: relative; z-index: 1; height: 88cqh; aspect-ratio: 640 / 470; }
+.w-ppg .shop > svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 7px 0 rgba(91,58,54,.2)); }
+.w-ppg .shop .j { font-family: "Jua", "Fredoka", sans-serif; text-anchor: middle; }
+.w-ppg .tape { position: absolute; z-index: 2; left: 12%; top: 9%; width: 16%; height: 5.5%; transform: rotate(-8deg); background: repeating-linear-gradient(90deg, #F8DC8A 0 8px, #FFF1C4 8px 16px); opacity: .92; }
+.w-ppg .lt, .w-ppg .door { cursor: pointer; outline: none; }
+.w-ppg .lt circle { transition: transform .2s cubic-bezier(.3,1.6,.5,1); transform-box: fill-box; transform-origin: center; }
+.w-ppg .lt:hover circle, .w-ppg .lt.on circle { transform: scale(1.14); }
+.w-ppg .lt:focus-visible circle, .w-ppg .door:focus-visible path:first-child { stroke: #B8456A; }
+.w-ppg .door .happy { opacity: 0; }
+.w-ppg .door.hi .eyes { animation: ppg-eyes 1.6s step-end; } .w-ppg .door.hi .happy { animation: ppg-happy 1.6s step-end; }
+@keyframes ppg-eyes { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ppg-happy { 0% { opacity: 1; } 100% { opacity: 0; } }
+.w-ppg .door.hi { animation: ppg-knock .45s ease-in-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ppg-knock { 25% { transform: rotate(-3deg); } 60% { transform: rotate(2.5deg); } }
+.w-ppg .bubble { position: absolute; top: 44%; z-index: 3; transform: translate(-50%, -100%) scale(.6); opacity: 0; pointer-events: none; white-space: nowrap; background: #FFFDF8; border: 2.5px solid #5B3A36; border-radius: 14px; padding: .25em .7em; box-shadow: 0 3px 0 #5B3A36; font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(14px, 2.8cqw, 22px); color: #B8456A; transition: opacity .2s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.w-ppg .bubble b { font-family: "Noto Sans KR", sans-serif; font-weight: 700; color: #3F2622; margin-right: .2em; }
+.w-ppg .bubble.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.w-ppg .stamp { position: absolute; z-index: 2; right: 5cqw; top: 9cqh; width: 12cqw; aspect-ratio: 1; border-radius: 50%; border: 2px solid #B8456A; box-shadow: inset 0 0 0 3px #FBF3E6, inset 0 0 0 4.5px #B8456A; background: rgba(251,243,230,.75); color: #B8456A; transform: rotate(12deg); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.w-ppg .stamp b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 3.2cqw; }
+.w-ppg .stamp span { font-family: ui-monospace, Menlo, monospace; font-size: clamp(7px, 1.2cqw, 10px); letter-spacing: .2em; margin-top: .3em; }
+.w-ppg .hint { position: absolute; z-index: 2; left: 3.5cqw; bottom: 14cqh; font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(13px, 2.4cqw, 19px); line-height: 1.05; color: #B8456A; transform: rotate(-4deg); }
+.w-ppg .ask { position: absolute; z-index: 2; right: 16px; bottom: 12px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; letter-spacing: .04em; color: #8F5864; text-decoration: none; }
+.w-ppg .ask:hover { color: #B8456A; text-decoration: underline; }
+@media (max-width: 520px) { .w-ppg .hint { display: none; } .w-ppg .ask { font-size: 10px; right: 10px; bottom: 8px; } .w-ppg .bubble { border-width: 2px; } }
+@media (prefers-reduced-motion: reduce) { .w-ppg .lt circle, .w-ppg .bubble { transition: none; } .w-ppg .door.hi { animation: none; } }
