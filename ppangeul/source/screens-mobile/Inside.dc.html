@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ppangeul inside the shop, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Jua&amp;family=Caveat:wght@500;700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+input{font:inherit;color:inherit}
+input::placeholder{color:#8a6f66}
+.press{transition:transform .12s ease, box-shadow .12s ease}
+.press:hover{transform:translateY(2px);box-shadow:0 3px 0 #5b3a36 !important}
+.door{transition:background .15s ease}
+.door:hover{background:rgba(255,255,255,0.3)}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:1120px;overflow:hidden;background:radial-gradient(ellipse 60% 22% at 50% 40%,rgba(246,208,220,0.6),transparent 72%),radial-gradient(ellipse 50% 30% at 0% 30%,rgba(170,205,205,0.65),transparent 75%),radial-gradient(ellipse 50% 30% at 100% 20%,rgba(198,226,168,0.85),transparent 76%),radial-gradient(ellipse 60% 22% at 0% 100%,rgba(244,196,196,0.6),transparent 76%),radial-gradient(ellipse 60% 24% at 100% 100%,rgba(200,228,172,0.7),transparent 76%),#eef2d6;font-family:'Fredoka',sans-serif;color:#3f2622">
+  <div aria-hidden="true" style="position:absolute;left:-30px;top:134px;width:110px;height:110px;filter:blur(8px);opacity:0.9;pointer-events:none"><svg width="110" height="110" viewBox="0 0 100 100"><g fill="#f4b48c"><circle cx="50" cy="26" r="19"></circle><circle cx="72.8" cy="42.6" r="19"></circle><circle cx="64.1" cy="69.4" r="19"></circle><circle cx="35.9" cy="69.4" r="19"></circle><circle cx="27.2" cy="42.6" r="19"></circle></g><circle cx="50" cy="50" r="17" fill="#f3efa2"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:340px;top:336px;width:44px;height:44px;filter:blur(3px);opacity:0.9;pointer-events:none"><svg width="44" height="44" viewBox="0 0 100 100" fill="#a9d27f"><circle cx="35" cy="35" r="18"></circle><circle cx="65" cy="35" r="18"></circle><circle cx="35" cy="65" r="18"></circle><circle cx="65" cy="65" r="18"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:300px;top:1000px;width:56px;height:56px;filter:blur(5px);opacity:0.9;pointer-events:none"><svg width="56" height="56" viewBox="0 0 100 100"><path d="M50 88 C8 60 4 30 26 20 C40 14 50 24 50 32 C50 24 60 14 74 20 C96 30 92 60 50 88 Z" fill="#e8a7b0"></path></svg></div>
+
+  <div style="position:absolute;left:0;top:0;width:390px;height:44px;box-sizing:border-box;background:#5b3a36;padding:0 10px 0 0;display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#fbf3e6;z-index:5">
+    <a href="Main.dc.html" aria-label="{{t.back}}" style="display:flex;align-items:center;justify-content:center;width:48px;height:44px;flex:none"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H4"></path><path d="M9 5l-5 5 5 5"></path></svg></a>
+    <div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{counter}}</div>
+    <div role="group" aria-label="Language" style="display:flex;box-sizing:border-box;border:1.5px solid #fbf3e6;border-radius:999px;padding:2px;flex:none">
+      <button onClick="{{ setId }}" aria-pressed="{{ isId }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{idBg}};color:{{idFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">ID</button>
+      <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">EN</button>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:24px;top:54px;width:342px;font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:1.1;color:#b8456a;transform:rotate(-2deg);transform-origin:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{hello}}</div>
+  <h1 style="position:absolute;left:24px;top:84px;width:342px;margin:0;font-size:34px;line-height:1.15;font-family:'Jua',sans-serif;font-weight:400;color:#fbd5dd;-webkit-text-stroke:5px #5b3a36;paint-order:stroke fill;text-shadow:0 4px 0 #5b3a36">{{t.title}}</h1>
+  <div style="position:absolute;left:24px;top:176px;width:342px;display:flex;flex-direction:column;gap:16px">
+    <sc-for list="{{trays}}" as="tr" hint-placeholder-count="5">
+      <a class="press" href="Lesson.dc.html" onClick="{{ tr.pick }}" aria-label="{{ tr.label }}" style="position:relative;box-sizing:border-box;height:108px;background:#fff;border:3px solid #5b3a36;border-radius:20px;box-shadow:0 6px 0 #5b3a36;padding:12px 16px;display:flex;align-items:center;gap:14px">
+        <div style="position:absolute;left:30px;top:-14px;width:70px;height:22px;transform:rotate({{tr.tapeRot}}deg);background:{{tr.tape}}"></div>
+        <div style="width:84px;flex:none">
+          <div style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.1">{{tr.ko}}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.4;letter-spacing:0.1em;color:#b8456a">{{tr.tag}}</div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:6px">
+            <div style="width:34px;height:34px;box-sizing:border-box;border:2.5px solid #5b3a36;border-radius:10px;background:{{tr.c1}};display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:17px;line-height:1">{{tr.a}}</div>
+            <div style="width:34px;height:34px;box-sizing:border-box;border:2.5px solid #5b3a36;border-radius:10px;background:{{tr.c2}};display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:17px;line-height:1">{{tr.b}}</div>
+            <div style="width:34px;height:34px;box-sizing:border-box;border:2.5px solid #5b3a36;border-radius:10px;background:{{tr.c3}};display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:17px;line-height:1">{{tr.c}}</div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;line-height:1.3;letter-spacing:0.06em">{{tr.count}}</div>
+          <div style="height:12px;box-sizing:border-box;border:2.5px solid #5b3a36;border-radius:6px;background:#fff6e8"></div>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:24px;top:808px;width:342px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:24px;box-shadow:0 7px 0 #5b3a36;padding:20px;transform:rotate(-1deg);display:flex;flex-direction:column;gap:12px">
+    <div style="position:absolute;left:120px;top:-14px;width:96px;height:26px;transform:rotate(3deg);background:repeating-linear-gradient(90deg,#f8dc8a 0 14px,#fff1c4 14px 28px)"></div>
+    <div>
+      <div style="font-family:'Jua',sans-serif;font-size:28px;line-height:1.15">{{t.bannerTitle}}</div>
+      <div style="margin-top:4px;font-size:14px;line-height:1.4;font-weight:500">{{t.bannerSub}}</div>
+    </div>
+    <a class="press" href="Quiz.dc.html" style="height:52px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#f4a3b4;display:flex;align-items:center;justify-content:center;font-size:18px">{{t.startQuiz}}</a>
+    <a class="press" href="Reward.dc.html" style="height:52px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px">{{t.rewards}}</a>
+  </div>
+  <div style="position:absolute;left:24px;top:1062px;width:342px;font-family:'Caveat',cursive;font-weight:700;font-size:22px;line-height:1.15;color:#b8456a;text-align:center">{{t.tip}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+const PK = 'ppangeul.';
+function getPref(k, d) {
+  try { const v = window.localStorage.getItem(PK + k); if (v !== null && v !== '') return v; } catch (e) {}
+  return d;
+}
+function setPref(k, v) {
+  try { window.localStorage.setItem(PK + k, String(v)); } catch (e) {}
+}
+function langBits(self) {
+  const lang = (self.state && self.state.lang) || getPref('lang', 'en');
+  const isId = lang === 'id';
+  return {
+    lang, isId, isEn: !isId,
+    setEn: () => { setPref('lang', 'en'); self.setState({ lang: 'en' }); },
+    setId: () => { setPref('lang', 'id'); self.setState({ lang: 'id' }); },
+    enBg: isId ? 'transparent' : '#fbf3e6', enFg: isId ? '#fbf3e6' : '#5b3a36',
+    idBg: isId ? '#fbf3e6' : 'transparent', idFg: isId ? '#5b3a36' : '#fbf3e6'
+  };
+}
+function bakedCount() {
+  let m = {};
+  try { m = JSON.parse(getPref('seen', '{}')) || {}; } catch (e) {}
+  return ((m[0] || []).length) + ((m[1] || []).length);
+}
+const T = {
+  en: {
+    back: '← BACK TO THE STREET',
+    counter: '■ 0 / 40 LETTERS BAKED',
+    title: 'What shall we bake?',
+    tray: 'TRAY',
+    baked: 'BAKED',
+    bannerTitle: 'Ready for the taste test?',
+    bannerSub: '오늘의 퀴즈 · 3 LEVELS · 10 SECONDS EACH',
+    startQuiz: 'Start the quiz',
+    rewards: 'My rewards',
+    tip: 'tip: bake the vowels first, they are the soft center of every syllable ✿'
+  },
+  id: {
+    back: '← KEMBALI KE JALAN',
+    counter: '■ 0 / 40 HURUF DIPANGGANG',
+    title: 'Mau panggang apa?',
+    tray: 'NAMPAN',
+    baked: 'DIPANGGANG',
+    bannerTitle: 'Siap untuk taste test?',
+    bannerSub: '오늘의 퀴즈 · 3 LEVEL · 10 DETIK PER SOAL',
+    startQuiz: 'Mulai kuis',
+    rewards: 'Reward saya',
+    tip: 'tips: panggang vokal dulu, mereka inti lembut dari setiap suku kata ✿'
+  }
+};
+const TRAYS = [
+  { ko: '모음', en: 'VOWELS', id: 'VOKAL', total: 21, s: ['ㅏ', 'ㅗ', 'ㅜ'], cols: ['#f4a3b4', '#f8dc8a', '#d9c8ee'], tape: 'repeating-linear-gradient(90deg,#b9d7a0 0 14px,#e1f0d3 14px 28px)', rot: -2, tapeRot: -4, dy: 8 },
+  { ko: '자음', en: 'CONSONANTS', id: 'KONSONAN', total: 19, s: ['ㄱ', 'ㅁ', 'ㅅ'], cols: ['#f8dc8a', '#b9d7a0', '#fbd5a8'], tape: 'repeating-linear-gradient(90deg,#f8dc8a 0 14px,#fff1c4 14px 28px)', rot: 1.5, tapeRot: 3, dy: 0 },
+  { ko: '글자', en: 'SYLLABLES', id: 'SUKU KATA', total: 14, s: ['가', '나', '다'], cols: ['#f4a3b4', '#b9d7a0', '#f8dc8a'], tape: 'repeating-linear-gradient(90deg,#f4a3b4 0 14px,#fbd5dd 14px 28px)', rot: -1.5, tapeRot: -3, dy: 8 },
+  { ko: '받침', en: 'BATCHIM', id: 'BATCHIM', total: 7, s: ['감', '밥', '빵'], cols: ['#d9c8ee', '#fbd5a8', '#f4a3b4'], tape: 'repeating-linear-gradient(90deg,#d9c8ee 0 14px,#ece3f7 14px 28px)', rot: 2, tapeRot: 4, dy: 0 },
+  { ko: '숫자', en: 'NUMBERS', id: 'ANGKA', total: 20, s: ['일', '이', '삼'], cols: ['#f4a3b4', '#f8dc8a', '#b9d7a0'], tape: 'repeating-linear-gradient(90deg,#b9d7a0 0 14px,#e1f0d3 14px 28px)', rot: -1.2, tapeRot: -2, dy: 8 }
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    const LB = langBits(this);
+    const t = T[LB.lang];
+    const name = getPref('name', '').trim();
+    const hello = LB.isId
+      ? (name ? 'selamat datang, ' + name + '! etalase penuh hari ini' : 'selamat datang! etalase penuh hari ini')
+      : (name ? 'welcome in, ' + name + '! the case is full today' : 'welcome in! the case is full today');
+    let seenMap = {};
+    try { seenMap = JSON.parse(getPref('seen', '{}')) || {}; } catch (e) {}
+    const trays = TRAYS.map((c, i) => {
+      const nm = LB.isId ? c.id : c.en;
+      return {
+        x: 58 + i * 236,
+        y: 262 + c.dy,
+        rot: c.rot,
+        tape: c.tape,
+        tapeRot: c.tapeRot,
+        a: c.s[0], b: c.s[1], c: c.s[2],
+        c1: c.cols[0], c2: c.cols[1], c3: c.cols[2],
+        ko: c.ko,
+        tag: t.tray + ' 0' + (i + 1) + ' · ' + nm,
+        count: (seenMap[i] || []).length + ' / ' + c.total + ' ' + t.baked,
+        label: nm + ' ' + c.ko,
+        pick: () => setPref('cat', i)
+      };
+    });
+    return Object.assign({ t, hello, trays, counter: t.counter.replace('0 /', bakedCount() + ' /') }, LB);
+  }
+}
+</script>
+</body>
+</html>

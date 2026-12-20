@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ppangeul Taste Test</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Jua&amp;family=Caveat:wght@500;700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.press{transition:transform .12s ease, box-shadow .12s ease}
+.press:hover{transform:translateY(2px);box-shadow:0 3px 0 #5b3a36 !important}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:820px;overflow:hidden;background:radial-gradient(ellipse 30% 36% at 50% 46%,rgba(246,208,220,0.6),transparent 72%),radial-gradient(ellipse 28% 46% at 0% 42%,rgba(170,205,205,0.65),transparent 75%),radial-gradient(ellipse 30% 50% at 100% 34%,rgba(198,226,168,0.85),transparent 76%),radial-gradient(ellipse 30% 34% at 0% 100%,rgba(244,196,196,0.6),transparent 76%),radial-gradient(ellipse 34% 36% at 100% 100%,rgba(200,228,172,0.7),transparent 76%),#eef2d6;font-family:'Fredoka',sans-serif;color:#3f2622">
+
+  <div aria-hidden="true" style="position:absolute;left:30px;top:120px;width:170px;height:170px;filter:blur(10px);opacity:0.9;pointer-events:none"><svg width="170" height="170" viewBox="0 0 100 100"><g fill="#f4b48c"><circle cx="50" cy="26" r="19"></circle><circle cx="72.8" cy="42.6" r="19"></circle><circle cx="64.1" cy="69.4" r="19"></circle><circle cx="35.9" cy="69.4" r="19"></circle><circle cx="27.2" cy="42.6" r="19"></circle></g><circle cx="50" cy="50" r="17" fill="#f3efa2"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:1170px;top:130px;width:60px;height:60px;filter:blur(3px);opacity:0.9;pointer-events:none"><svg width="60" height="60" viewBox="0 0 100 100" fill="#a9d27f"><circle cx="35" cy="35" r="18"></circle><circle cx="65" cy="35" r="18"></circle><circle cx="35" cy="65" r="18"></circle><circle cx="65" cy="65" r="18"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:1120px;top:640px;width:70px;height:70px;filter:blur(5px);opacity:0.9;pointer-events:none"><svg width="70" height="70" viewBox="0 0 100 100"><path d="M50 88 C8 60 4 30 26 20 C40 14 50 24 50 32 C50 24 60 14 74 20 C96 30 92 60 50 88 Z" fill="#e8a7b0"></path></svg></div>
+
+  <!-- top strip -->
+  <div style="position:absolute;left:0;top:0;width:1280px;height:44px;box-sizing:border-box;background:#5b3a36;padding:0 40px;display:flex;align-items:center;justify-content:space-between;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#fbf3e6">
+    <a href="Inside.dc.html">{{t.back}}</a>
+    <div style="display:flex;align-items:center;gap:18px">
+      <div>{{counter}}</div>
+      <div role="group" aria-label="Language" style="display:flex;box-sizing:border-box;border:1.5px solid #fbf3e6;border-radius:999px;padding:2px">
+        <button onClick="{{ setId }}" aria-pressed="{{ isId }}" style="height:26px;padding:0 12px;border:0;border-radius:999px;background:{{idBg}};color:{{idFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">ID</button>
+        <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="height:26px;padding:0 12px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;top:62px;width:1280px;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:30px;line-height:1.1;color:#b8456a;transform:rotate(-2deg)">{{kicker}}</div>
+
+  <!-- setup card -->
+  <sc-if value="{{ isSetup }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:150px;top:112px;width:980px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:32px;box-shadow:0 10px 0 #5b3a36;padding:34px 40px 36px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:absolute;left:432px;top:-16px;width:116px;height:28px;transform:rotate(-3deg);background:repeating-linear-gradient(90deg,#f4a3b4 0 14px,#fbd5dd 14px 28px)"></div>
+      <div style="font-family:'Jua',sans-serif;font-size:42px;line-height:1.1;text-align:center">{{t.setupTitle}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.18em;color:#b8456a">{{t.trayLabel}}</div>
+      <div role="group" aria-label="{{t.trayLabel}}" style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:12px">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="height:60px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:16px;background:{{c.bg}};box-shadow:{{c.shadow}};transform:{{c.lift}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0">
+            <span style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:19px;line-height:1.1">{{c.ko}}</span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;line-height:1;letter-spacing:0.06em">{{c.name}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.18em;color:#b8456a;margin-top:6px">{{t.levelLabel}}</div>
+      <div role="group" aria-label="{{t.levelLabel}}" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px">
+        <sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+          <button onClick="{{ lv.pick }}" aria-pressed="{{ lv.on }}" style="box-sizing:border-box;height:128px;border:3px solid #5b3a36;border-radius:20px;background:{{lv.bg}};box-shadow:{{lv.shadow}};transform:{{lv.lift}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0">
+            <span style="font-family:'Jua',sans-serif;font-size:32px;line-height:1.1">{{lv.name}}</span>
+            <span style="font-family:'DM Mono',monospace;font-size:12px;line-height:1.3;letter-spacing:0.1em">{{lv.ko}}</span>
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;line-height:1.2;color:#b8456a">{{lv.count}}</span>
+            <span style="font-size:14px;line-height:1.2;font-weight:500">{{t.perQ}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px">
+        <div style="font-family:'Caveat',cursive;font-weight:700;font-size:26px;line-height:1.15;color:#b8456a">{{t.passNote}}</div>
+        <button class="press" onClick="{{ start }}" style="height:60px;padding:0 36px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:#f4a3b4;box-shadow:0 6px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#3f2622;cursor:pointer">{{t.start}}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- question card -->
+  <sc-if value="{{ inQuiz }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:210px;top:108px;width:860px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:32px;box-shadow:0 10px 0 #5b3a36;padding:30px 40px 30px;display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div style="position:absolute;left:372px;top:-16px;width:116px;height:28px;transform:rotate(-3deg);background:repeating-linear-gradient(90deg,#f4a3b4 0 14px,#fbd5dd 14px 28px)"></div>
+      <div style="width:100%;display:flex;align-items:center;gap:14px">
+        <div style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.16em;white-space:nowrap">{{progressLabel}}</div>
+        <div style="flex:1;height:16px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:8px;background:#fff6e8;overflow:hidden"><div style="height:100%;width:{{pct}}%;background:#f4a3b4"></div></div>
+      </div>
+      <div style="width:100%;display:flex;align-items:center;gap:14px">
+        <div style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.16em;white-space:nowrap">{{t.time}}</div>
+        <div style="flex:1;height:16px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:8px;background:#fff6e8;overflow:hidden"><div style="height:100%;width:{{timePct}}%;background:{{timeColor}}"></div></div>
+        <div style="min-width:52px;height:30px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:{{timeColor}};display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-weight:500;font-size:14px">{{secs}}s</div>
+      </div>
+      <div style="width:190px;height:150px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:20px;background:#fff6e8;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:{{q.fs}};line-height:1;color:#3f2622">{{q.ch}}</div>
+      <div style="font-family:'Jua',sans-serif;font-size:32px;line-height:1.2;text-align:center">{{t.ask}}</div>
+
+      <div style="width:100%;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{ o.pick }}" style="height:60px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:18px;background:{{o.bg}};box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:#3f2622;cursor:pointer">{{o.text}}</button>
+        </sc-for>
+      </div>
+
+      <div style="width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;line-height:1.15;color:#b8456a">{{feedback}}</div>
+        <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+          <button class="press" onClick="{{ next }}" style="height:52px;padding:0 28px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:#f4a3b4;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#3f2622;cursor:pointer">{{nextLabel}}</button>
+        </sc-if>
+      </div>
+    </div>
+    <button onClick="{{ skip }}" style="position:absolute;left:210px;top:772px;height:30px;padding:0 14px;box-sizing:border-box;border:2px dashed #5b3a36;border-radius:999px;background:rgba(255,255,255,0.6);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">{{t.skip}}</button>
+  </sc-if>
+
+  <!-- result card -->
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:290px;top:120px;width:700px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:32px;box-shadow:0 10px 0 #5b3a36;padding:40px;display:flex;flex-direction:column;align-items:center;gap:14px;transform:rotate(-1deg)">
+      <div style="position:absolute;left:292px;top:-16px;width:116px;height:28px;transform:rotate(3deg);background:repeating-linear-gradient(90deg,#f8dc8a 0 14px,#fff1c4 14px 28px)"></div>
+      <div style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.2em">{{t.complete}}</div>
+      <div style="font-family:'Jua',sans-serif;font-size:112px;line-height:1.05;color:#fbd5dd;-webkit-text-stroke:8px #5b3a36;paint-order:stroke fill;text-shadow:0 6px 0 #5b3a36">{{scoreLine}}</div>
+      <div style="font-family:'Jua',sans-serif;font-size:34px;line-height:1.2;text-align:center">{{verdict}}</div>
+      <div style="font-family:'Caveat',cursive;font-weight:700;font-size:30px;line-height:1.2;color:#b8456a;text-align:center">{{rewardLine}}</div>
+      <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;justify-content:center">
+        <button class="press" onClick="{{ again }}" style="height:54px;padding:0 28px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:#fff;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#3f2622;cursor:pointer">{{t.again}}</button>
+        <a class="press" href="Lesson.dc.html" style="height:54px;padding:0 28px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:#fff;box-shadow:0 5px 0 #5b3a36;display:flex;align-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#3f2622">{{t.backTray}}</a>
+        <a class="press" href="Reward.dc.html" style="height:54px;padding:0 28px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;background:#f4a3b4;box-shadow:0 5px 0 #5b3a36;display:flex;align-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#3f2622">{{t.seeReward}}</a>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+const PK = 'ppangeul.';
+function getPref(k, d) {
+  try { const v = window.localStorage.getItem(PK + k); if (v !== null && v !== '') return v; } catch (e) {}
+  return d;
+}
+function setPref(k, v) {
+  try { window.localStorage.setItem(PK + k, String(v)); } catch (e) {}
+}
+function langBits(self) {
+  const lang = (self.state && self.state.lang) || getPref('lang', 'en');
+  const isId = lang === 'id';
+  return {
+    lang, isId, isEn: !isId,
+    setEn: () => { setPref('lang', 'en'); self.setState({ lang: 'en' }); },
+    setId: () => { setPref('lang', 'id'); self.setState({ lang: 'id' }); },
+    enBg: isId ? 'transparent' : '#fbf3e6', enFg: isId ? '#fbf3e6' : '#5b3a36',
+    idBg: isId ? '#fbf3e6' : 'transparent', idFg: isId ? '#5b3a36' : '#fbf3e6'
+  };
+}
+
+const CATS = [
+  { ko: '모음', en: 'Vowels', id: 'Vokal' },
+  { ko: '자음', en: 'Consonants', id: 'Konsonan' },
+  { ko: '글자', en: 'Syllables', id: 'Suku kata' },
+  { ko: '받침', en: 'Batchim', id: 'Batchim' },
+  { ko: '숫자', en: 'Numbers', id: 'Angka' }
+];
+const LEVELS = [
+  { n: 20, ko: '쉬움', en: 'Easy', id: 'Mudah' },
+  { n: 50, ko: '보통', en: 'Medium', id: 'Sedang' },
+  { n: 75, ko: '어려움', en: 'Hard', id: 'Sulit' }
+];
+const SECONDS = 10;
+const PASS = 0.7;
+const DEFAULT_EARNED = '';
+
+const POOLS = [
+  [['ㅏ', 'a'], ['ㅑ', 'ya'], ['ㅓ', 'eo'], ['ㅕ', 'yeo'], ['ㅗ', 'o'], ['ㅛ', 'yo'], ['ㅜ', 'u'], ['ㅠ', 'yu'], ['ㅡ', 'eu'], ['ㅣ', 'i'],
+   ['ㅐ', 'ae'], ['ㅒ', 'yae'], ['ㅔ', 'e'], ['ㅖ', 'ye'], ['ㅘ', 'wa'], ['ㅙ', 'wae'], ['ㅚ', 'oe'], ['ㅝ', 'wo'], ['ㅞ', 'we'], ['ㅟ', 'wi'], ['ㅢ', 'ui']],
+  [['ㄱ', 'g / k'], ['ㄴ', 'n'], ['ㄷ', 'd / t'], ['ㄹ', 'r / l'], ['ㅁ', 'm'], ['ㅂ', 'b / p'], ['ㅅ', 's'], ['ㅇ', 'ng'], ['ㅈ', 'j'], ['ㅎ', 'h'],
+   ['ㅊ', 'ch'], ['ㅋ', 'k'], ['ㅌ', 't'], ['ㅍ', 'p'], ['ㄲ', 'kk'], ['ㄸ', 'tt'], ['ㅃ', 'pp'], ['ㅆ', 'ss'], ['ㅉ', 'jj']],
+  [['가', 'ga'], ['나', 'na'], ['도', 'do'], ['레', 're'], ['미', 'mi'], ['보', 'bo'], ['수', 'su'], ['아', 'a'], ['지', 'ji'], ['초', 'cho'], ['크', 'keu'], ['티', 'ti'], ['푸', 'pu'], ['하', 'ha']],
+  [['각', 'gak'], ['간', 'gan'], ['갇', 'gat'], ['갈', 'gal'], ['감', 'gam'], ['갑', 'gap'], ['강', 'gang']],
+  [['일', 'il'], ['이', 'i'], ['삼', 'sam'], ['사', 'sa'], ['오', 'o'], ['육', 'yuk'], ['칠', 'chil'], ['팔', 'pal'], ['구', 'gu'], ['십', 'sip'],
+   ['하나', 'hana'], ['둘', 'dul'], ['셋', 'set'], ['넷', 'net'], ['다섯', 'daseot'], ['여섯', 'yeoseot'], ['일곱', 'ilgop'], ['여덟', 'yeodeol'], ['아홉', 'ahop'], ['열', 'yeol']]
+];
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const x = r[i]; r[i] = r[j]; r[j] = x;
+  }
+  return r;
+}
+function makeQs(cat, n) {
+  const pool = POOLS[cat];
+  let order = [];
+  while (order.length < n) order = order.concat(shuffle(pool));
+  order = order.slice(0, n);
+  return order.map((p) => {
+    const ans = p[1];
+    let ds = shuffle(pool.filter((x) => x[1].indexOf(ans) < 0 && ans.indexOf(x[1]) < 0)).map((x) => x[1]);
+    if (ds.length < 3) ds = ds.concat(shuffle(pool.filter((x) => x[1] !== ans && ds.indexOf(x[1]) < 0)).map((x) => x[1]));
+    const options = shuffle(ds.slice(0, 3).concat([ans]));
+    return { ch: p[0], answer: ans, options, fs: p[0].length > 1 ? '64px' : '100px' };
+  });
+}
+function markEarned(idx) {
+  const list = getPref('earned', DEFAULT_EARNED).split(',').filter((x) => x !== '');
+  if (list.indexOf(String(idx)) < 0) list.push(String(idx));
+  setPref('earned', list.join(','));
+  setPref('last', idx);
+  let dates = {};
+  try { dates = JSON.parse(getPref('earnedAt', '{}')) || {}; } catch (e) {}
+  const d = new Date();
+  const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (!dates[idx]) dates[idx] = iso;
+  setPref('earnedAt', JSON.stringify(dates));
+}
+
+const T = {
+  en: {
+    back: '← BACK TO THE CASE',
+    kickerSetup: 'the taste test · pick your challenge',
+    kickerPlay: 'the taste test · 10 seconds each',
+    kickerDone: 'the taste test · all done',
+    scoreWord: 'SCORE',
+    setupTitle: 'What shall we taste today?',
+    trayLabel: 'TRAY',
+    levelLabel: 'LEVEL',
+    perQ: '10 seconds per question',
+    questions: 'questions',
+    passNote: 'Score 70% or more to take the cake home.',
+    start: 'Start baking',
+    question: 'QUESTION',
+    time: 'TIME',
+    ask: 'How do we read this pastry?',
+    ok: 'Yummy, correct!',
+    wrong: 'Not quite. It is ',
+    late: 'Time is up! It is ',
+    next: 'Next pastry',
+    finish: 'See the result',
+    skip: 'SKIP TO RESULT (MOCKUP ONLY)',
+    complete: 'TASTE TEST COMPLETE',
+    verdicts: ['Perfectly baked!', 'Golden and tasty.', 'Still a little doughy.', 'Back in the oven you go.'],
+    unlocked: 'Reward unlocked: ',
+    notUnlocked: 'You need 70% to unlock the reward. Try again!',
+    again: 'Bake again',
+    backTray: 'Back to the tray',
+    seeReward: 'See my reward',
+    levelWord: ''
+  },
+  id: {
+    back: '← KEMBALI KE ETALASE',
+    kickerSetup: 'uji rasa · pilih tantanganmu',
+    kickerPlay: 'uji rasa · 10 detik per soal',
+    kickerDone: 'uji rasa · selesai',
+    scoreWord: 'SKOR',
+    setupTitle: 'Mau mencicipi apa hari ini?',
+    trayLabel: 'NAMPAN',
+    levelLabel: 'LEVEL',
+    perQ: '10 detik per soal',
+    questions: 'soal',
+    passNote: 'Skor minimal 70% untuk membawa pulang kuenya.',
+    start: 'Mulai memanggang',
+    question: 'SOAL',
+    time: 'WAKTU',
+    ask: 'Bagaimana cara membaca roti ini?',
+    ok: 'Enak, benar!',
+    wrong: 'Belum tepat. Jawabannya ',
+    late: 'Waktu habis! Jawabannya ',
+    next: 'Roti berikutnya',
+    finish: 'Lihat hasil',
+    skip: 'LONCAT KE HASIL (HANYA MOCKUP)',
+    complete: 'UJI RASA SELESAI',
+    verdicts: ['Matang sempurna!', 'Cokelat keemasan dan enak.', 'Masih agak mentah.', 'Kembali ke oven dulu ya.'],
+    unlocked: 'Reward terbuka: ',
+    notUnlocked: 'Butuh skor 70% untuk membuka reward. Coba lagi ya!',
+    again: 'Panggang lagi',
+    backTray: 'Kembali ke nampan',
+    seeReward: 'Lihat rewardku',
+    levelWord: 'level '
+  }
+};
+
+class Component extends DCLogic {
+  stopTimer() {
+    if (this._iv) { clearInterval(this._iv); this._iv = null; }
+  }
+  componentWillUnmount() { this.stopTimer(); }
+  runTimer() {
+    this.stopTimer();
+    this._iv = setInterval(() => {
+      const st = this.state || {};
+      const answered = st.picked !== null && st.picked !== undefined;
+      if (st.phase !== 'play' || answered) { this.stopTimer(); return; }
+      if (Date.now() >= st.deadline) {
+        this.stopTimer();
+        this.setState({ picked: '__late', left: 0 });
+      } else {
+        this.setState({ now: Date.now() });
+      }
+    }, 200);
+  }
+  finish(score) {
+    const st = this.state || {};
+    const cat = this.curCat();
+    const level = st.level !== undefined ? st.level : 0;
+    const total = (st.qs || []).length || LEVELS[level].n;
+    const pass = score / total >= PASS;
+    if (pass) markEarned(level * 5 + cat);
+    this.stopTimer();
+    this.setState({ phase: 'done', score, pass });
+  }
+  curCat() {
+    const st = this.state || {};
+    return st.cat !== undefined ? st.cat : Math.min(4, Math.max(0, parseInt(getPref('cat', '0'), 10) || 0));
+  }
+  renderVals() {
+    const LB = langBits(this);
+    const t = T[LB.lang];
+    const s = this.state || {};
+    const phase = s.phase || 'setup';
+    const cat = this.curCat();
+    const level = s.level !== undefined ? s.level : 0;
+    const L = LEVELS[level];
+    const qs = s.qs || [];
+    const i = s.i || 0;
+    const q = qs[i] || { ch: '', answer: '', options: [], fs: '84px' };
+    const answered = s.picked !== null && s.picked !== undefined;
+    const score = s.score || 0;
+    const total = qs.length || L.n;
+
+    const chips = CATS.map((c, idx) => {
+      const on = idx === cat;
+      return {
+        ko: c.ko, name: c[LB.lang], on,
+        bg: on ? '#fbd5dd' : '#fff',
+        lift: on ? 'translateY(-3px)' : 'none',
+        shadow: on ? '0 7px 0 #5b3a36' : '0 4px 0 #5b3a36',
+        pick: () => { setPref('cat', idx); this.setState({ cat: idx }); }
+      };
+    });
+    const levels = LEVELS.map((lv, idx) => {
+      const on = idx === level;
+      return {
+        name: lv[LB.lang], ko: lv.ko, on,
+        count: lv.n + ' ' + t.questions,
+        bg: on ? '#fbd5dd' : '#fff',
+        lift: on ? 'translateY(-4px)' : 'none',
+        shadow: on ? '0 9px 0 #5b3a36' : '0 5px 0 #5b3a36',
+        pick: () => this.setState({ level: idx })
+      };
+    });
+
+    let remaining = SECONDS * 1000;
+    if (phase === 'play') {
+      remaining = answered ? (s.left !== undefined ? s.left : 0) : Math.max(0, (s.deadline || 0) - Date.now());
+    }
+    const opts = q.options.map((o) => {
+      let bg = '#fff';
+      if (answered) {
+        if (o === q.answer) bg = '#b9d7a0';
+        else if (o === s.picked) bg = '#f5b5b5';
+      }
+      return {
+        text: o, bg,
+        pick: () => {
+          const st = this.state || {};
+          if (st.picked !== null && st.picked !== undefined) return;
+          this.stopTimer();
+          const left = Math.max(0, (st.deadline || 0) - Date.now());
+          this.setState({ picked: o, left, score: (st.score || 0) + (o === q.answer ? 1 : 0) });
+        }
+      };
+    });
+    let feedback = '';
+    if (answered) {
+      feedback = s.picked === q.answer ? t.ok : (s.picked === '__late' ? t.late : t.wrong) + q.answer + '.';
+    }
+    const last = i + 1 >= total;
+    const pct = Math.round(score / total * 100);
+    const catName = CATS[cat][LB.lang];
+    const passed = !!s.pass;
+    const vIdx = pct >= 90 ? 0 : pct >= 70 ? 1 : pct >= 40 ? 2 : 3;
+    const timeColor = remaining <= 3000 ? '#e98a9c' : '#b9d7a0';
+
+    return Object.assign({
+      t,
+      isSetup: phase === 'setup',
+      inQuiz: phase === 'play',
+      done: phase === 'done',
+      answered,
+      kicker: phase === 'setup' ? t.kickerSetup : phase === 'play' ? t.kickerPlay : t.kickerDone,
+      counter: '■ ' + t.scoreWord + ' ' + (phase === 'setup' ? 0 : score),
+      chips, levels, opts, q,
+      progressLabel: t.question + ' ' + (i + 1) + ' / ' + total,
+      pct: Math.round(i / total * 100 + (answered ? 100 / total : 0)),
+      timePct: Math.round(remaining / (SECONDS * 1000) * 100),
+      timeColor,
+      secs: Math.ceil(remaining / 1000),
+      feedback,
+      nextLabel: last ? t.finish : t.next,
+      scoreLine: score + ' / ' + total,
+      verdict: t.verdicts[vIdx],
+      rewardLine: passed ? t.unlocked + catName + ' · ' + t.levelWord + L[LB.lang] : t.notUnlocked,
+      start: () => {
+        const qsNew = makeQs(cat, LEVELS[level].n);
+        this.setState({ phase: 'play', qs: qsNew, i: 0, picked: null, score: 0, pass: false, deadline: Date.now() + SECONDS * 1000 });
+        this.runTimer();
+      },
+      next: () => {
+        const st = this.state || {};
+        const n = (st.qs || []).length;
+        if ((st.i || 0) + 1 >= n) { this.finish(st.score || 0); return; }
+        this.setState({ i: (st.i || 0) + 1, picked: null, deadline: Date.now() + SECONDS * 1000 });
+        this.runTimer();
+      },
+      skip: () => {
+        const st = this.state || {};
+        const n = (st.qs || []).length || L.n;
+        this.finish(Math.round(n * 0.9));
+      },
+      again: () => {
+        this.stopTimer();
+        this.setState({ phase: 'setup', picked: null, qs: [], i: 0, score: 0, pass: false });
+      }
+    }, LB);
+  }
+}
+</script>
+</body>
+</html>

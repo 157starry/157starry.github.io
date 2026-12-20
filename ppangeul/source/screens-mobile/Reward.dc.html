@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ppangeul reward room, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Jua&amp;family=Caveat:wght@500;700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+input{font:inherit;color:inherit}
+input::placeholder{color:#8a6f66}
+.press{transition:transform .12s ease, box-shadow .12s ease}
+.press:hover{transform:translateY(2px);box-shadow:0 3px 0 #5b3a36 !important}
+.door{transition:background .15s ease}
+.door:hover{background:rgba(255,255,255,0.3)}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:1560px;overflow:hidden;background:radial-gradient(ellipse 60% 22% at 50% 40%,rgba(246,208,220,0.6),transparent 72%),radial-gradient(ellipse 50% 30% at 0% 30%,rgba(170,205,205,0.65),transparent 75%),radial-gradient(ellipse 50% 30% at 100% 20%,rgba(198,226,168,0.85),transparent 76%),radial-gradient(ellipse 60% 22% at 0% 100%,rgba(244,196,196,0.6),transparent 76%),radial-gradient(ellipse 60% 24% at 100% 100%,rgba(200,228,172,0.7),transparent 76%),#eef2d6;font-family:'Fredoka',sans-serif;color:#3f2622">
+  <div aria-hidden="true" style="position:absolute;left:-30px;top:187px;width:110px;height:110px;filter:blur(8px);opacity:0.9;pointer-events:none"><svg width="110" height="110" viewBox="0 0 100 100"><g fill="#f4b48c"><circle cx="50" cy="26" r="19"></circle><circle cx="72.8" cy="42.6" r="19"></circle><circle cx="64.1" cy="69.4" r="19"></circle><circle cx="35.9" cy="69.4" r="19"></circle><circle cx="27.2" cy="42.6" r="19"></circle></g><circle cx="50" cy="50" r="17" fill="#f3efa2"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:340px;top:468px;width:44px;height:44px;filter:blur(3px);opacity:0.9;pointer-events:none"><svg width="44" height="44" viewBox="0 0 100 100" fill="#a9d27f"><circle cx="35" cy="35" r="18"></circle><circle cx="65" cy="35" r="18"></circle><circle cx="35" cy="65" r="18"></circle><circle cx="65" cy="65" r="18"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:300px;top:1440px;width:56px;height:56px;filter:blur(5px);opacity:0.9;pointer-events:none"><svg width="56" height="56" viewBox="0 0 100 100"><path d="M50 88 C8 60 4 30 26 20 C40 14 50 24 50 32 C50 24 60 14 74 20 C96 30 92 60 50 88 Z" fill="#e8a7b0"></path></svg></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="c-cookie" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="50" cy="52" r="36" fill="#e8b27a"></circle>
+        <circle cx="37" cy="40" r="5" fill="#7a4a3c"></circle><circle cx="62" cy="38" r="4.5" fill="#7a4a3c"></circle><circle cx="58" cy="62" r="5.5" fill="#7a4a3c"></circle><circle cx="36" cy="64" r="4" fill="#7a4a3c"></circle><circle cx="71" cy="53" r="3.5" fill="#7a4a3c"></circle><circle cx="48" cy="51" r="3.5" fill="#7a4a3c"></circle>
+      </g></symbol>
+      <symbol id="c-croissant" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 66 Q12 34 50 30 Q88 34 90 66 Q72 58 50 60 Q28 58 10 66Z" fill="#f0b868"></path>
+        <path d="M33 34 Q40 46 32 60" fill="none"></path><path d="M50 30 L50 60" fill="none"></path><path d="M67 34 Q60 46 68 60" fill="none"></path>
+      </g></symbol>
+      <symbol id="c-cinnamon" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="50" cy="52" r="36" fill="#f3d1a3"></circle>
+        <path d="M50 52 a5 5 0 0 1 10 0 a10 10 0 0 1 -20 0 a16 16 0 0 1 32 0 a22 22 0 0 1 -44 0" fill="none" stroke="#b8774a"></path>
+        <path d="M24 40 L40 32 L34 48 L52 36 L46 56 L66 42 L60 62 L76 52" fill="none" stroke="#fff6e8" stroke-width="5"></path>
+      </g></symbol>
+      <symbol id="c-donut" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill-rule="evenodd" d="M50 14 a36 36 0 1 0 0.01 0 Z M50 39 a11 11 0 1 1 -0.01 0 Z" fill="#f4a3b4"></path>
+        <path d="M28 40 L35 35" stroke="#f8dc8a" fill="none"></path><path d="M62 28 L69 32" stroke="#fff6e8" fill="none"></path><path d="M72 58 L78 53" stroke="#b9d7a0" fill="none"></path><path d="M26 62 L33 66" stroke="#d9c8ee" fill="none"></path><path d="M50 78 L57 76" stroke="#f8dc8a" fill="none"></path><path d="M70 40 L75 45" stroke="#d9c8ee" fill="none"></path>
+      </g></symbol>
+      <symbol id="c-cupcake" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M26 56 L74 56 L68 88 L32 88Z" fill="#f7d2da"></path>
+        <path d="M38 56 L40 88 M50 56 L50 88 M62 56 L60 88" fill="none" stroke-width="2.5"></path>
+        <path d="M20 58 Q14 42 32 38 Q30 22 50 22 Q70 22 68 38 Q86 42 80 58Z" fill="#f4a3b4"></path>
+        <circle cx="50" cy="15" r="7" fill="#d9526a"></circle>
+      </g></symbol>
+      <symbol id="c-macaron" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M16 46 Q16 24 50 24 Q84 24 84 46Z" fill="#f4a3b4"></path>
+        <rect x="12" y="46" width="76" height="12" rx="6" fill="#fff6e8"></rect>
+        <path d="M16 58 Q16 80 50 80 Q84 80 84 58Z" fill="#f4a3b4"></path>
+      </g></symbol>
+      <symbol id="c-tiramisu" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="14" y="30" width="72" height="14" fill="#8a5a44"></rect>
+        <rect x="14" y="44" width="72" height="12" fill="#fff6e8"></rect>
+        <rect x="14" y="56" width="72" height="12" fill="#e8b27a"></rect>
+        <rect x="14" y="68" width="72" height="14" fill="#fff6e8"></rect>
+        <rect x="14" y="30" width="72" height="52" rx="4" fill="none"></rect>
+      </g></symbol>
+      <symbol id="c-cheesecake" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 82 L86 82 L86 58 Q50 30 14 58Z" fill="#f6dca0"></path>
+        <path d="M14 82 L86 82 L86 74 L14 74Z" fill="#e8b27a"></path>
+        <path d="M14 58 Q50 30 86 58 L86 68 Q50 40 14 68Z" fill="#9a6040"></path>
+      </g></symbol>
+      <symbol id="c-crepe" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="16" y="32" width="68" height="10" fill="#f6dca0"></rect>
+        <rect x="16" y="42" width="68" height="8" fill="#fff6e8"></rect>
+        <rect x="16" y="50" width="68" height="10" fill="#f6dca0"></rect>
+        <rect x="16" y="60" width="68" height="8" fill="#fff6e8"></rect>
+        <rect x="16" y="68" width="68" height="10" fill="#f6dca0"></rect>
+        <rect x="16" y="78" width="68" height="8" fill="#fff6e8"></rect>
+        <rect x="16" y="32" width="68" height="54" rx="4" fill="none"></rect>
+        <circle cx="34" cy="26" r="8" fill="#d9526a"></circle><circle cx="60" cy="26" r="8" fill="#d9526a"></circle>
+      </g></symbol>
+      <symbol id="c-redvelvet" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="16" y="28" width="68" height="10" fill="#fff6e8"></rect>
+        <rect x="16" y="38" width="68" height="14" fill="#d9526a"></rect>
+        <rect x="16" y="52" width="68" height="8" fill="#fff6e8"></rect>
+        <rect x="16" y="60" width="68" height="14" fill="#d9526a"></rect>
+        <rect x="16" y="74" width="68" height="10" fill="#fff6e8"></rect>
+        <rect x="16" y="28" width="68" height="56" rx="4" fill="none"></rect>
+        <circle cx="32" cy="21" r="4" fill="#d9526a"></circle><circle cx="46" cy="19" r="3" fill="#d9526a"></circle><circle cx="60" cy="21" r="3.5" fill="#d9526a"></circle>
+      </g></symbol>
+      <symbol id="c-shortcake" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="50" cy="88" rx="40" ry="6" fill="#f7d2da"></ellipse>
+        <rect x="18" y="48" width="64" height="38" rx="8" fill="#fff6e8"></rect>
+        <rect x="18" y="62" width="64" height="8" fill="#f6dca0"></rect>
+        <circle cx="34" cy="40" r="9" fill="#e0556f"></circle><circle cx="50" cy="35" r="9" fill="#e0556f"></circle><circle cx="66" cy="40" r="9" fill="#e0556f"></circle>
+        <path d="M30 32 L34 28 L38 32 M46 27 L50 23 L54 27 M62 32 L66 28 L70 32" fill="none" stroke="#6fa05a"></path>
+      </g></symbol>
+      <symbol id="c-blackforest" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="50" cy="88" rx="40" ry="6" fill="#f7d2da"></ellipse>
+        <rect x="18" y="48" width="64" height="38" rx="8" fill="#6b4338"></rect>
+        <rect x="18" y="60" width="64" height="8" fill="#fff6e8"></rect>
+        <ellipse cx="50" cy="48" rx="32" ry="10" fill="#fff6e8"></ellipse>
+        <path d="M26 76 L32 72 M44 80 L50 76 M64 76 L70 80" fill="none" stroke="#fff6e8" stroke-width="3"></path>
+        <circle cx="37" cy="41" r="7" fill="#c8324f"></circle><circle cx="54" cy="37" r="7" fill="#c8324f"></circle><circle cx="66" cy="46" r="6" fill="#c8324f"></circle>
+      </g></symbol>
+      <symbol id="c-opera" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="14" y="34" width="72" height="10" fill="#7a4a3c"></rect>
+        <rect x="14" y="44" width="72" height="10" fill="#e8c88a"></rect>
+        <rect x="14" y="54" width="72" height="8" fill="#fff6e8"></rect>
+        <rect x="14" y="62" width="72" height="8" fill="#8a5a44"></rect>
+        <rect x="14" y="70" width="72" height="8" fill="#e8c88a"></rect>
+        <rect x="14" y="78" width="72" height="8" fill="#fff6e8"></rect>
+        <rect x="14" y="34" width="72" height="52" rx="3" fill="none"></rect>
+        <rect x="58" y="26" width="12" height="9" fill="#f8dc8a"></rect>
+      </g></symbol>
+      <symbol id="c-croquembouche" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="50" cy="92" rx="40" ry="5" fill="#f7d2da"></ellipse>
+        <circle cx="28" cy="80" r="12" fill="#f3c987"></circle><circle cx="50" cy="80" r="12" fill="#f3c987"></circle><circle cx="72" cy="80" r="12" fill="#f3c987"></circle>
+        <circle cx="39" cy="60" r="12" fill="#f3c987"></circle><circle cx="61" cy="60" r="12" fill="#f3c987"></circle>
+        <circle cx="50" cy="40" r="12" fill="#f3c987"></circle>
+        <path d="M22 72 L36 86 M44 72 L58 86 M33 52 L47 66" fill="none" stroke="#e0a83a" stroke-width="3"></path>
+        <path d="M50 9 L52.5 15 L59 15.5 L54 19.5 L55.5 26 L50 22.5 L44.5 26 L46 19.5 L41 15.5 L47.5 15Z" fill="#f8dc8a"></path>
+      </g></symbol>
+      <symbol id="c-tiered" viewBox="0 0 100 100"><g stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="50" cy="91" rx="42" ry="5" fill="#f7d2da"></ellipse>
+        <rect x="12" y="62" width="76" height="26" rx="8" fill="#fbd5dd"></rect>
+        <rect x="24" y="42" width="52" height="22" rx="7" fill="#fff6e8"></rect>
+        <rect x="36" y="26" width="28" height="18" rx="6" fill="#f4a3b4"></rect>
+        <path d="M50 24 C42 14 40 8 46 8 C48 8 50 11 50 13 C50 11 52 8 54 8 C60 8 58 14 50 24Z" fill="#d9526a"></path>
+        <circle cx="26" cy="75" r="3" fill="#f8dc8a" stroke="none"></circle><circle cx="50" cy="77" r="3" fill="#f8dc8a" stroke="none"></circle><circle cx="74" cy="75" r="3" fill="#f8dc8a" stroke="none"></circle><circle cx="40" cy="53" r="2.5" fill="#f4a3b4" stroke="none"></circle><circle cx="60" cy="53" r="2.5" fill="#f4a3b4" stroke="none"></circle>
+      </g></symbol>
+    </defs>
+  </svg>
+  <div style="position:absolute;left:0;top:0;width:390px;height:44px;box-sizing:border-box;background:#5b3a36;padding:0 10px 0 0;display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#fbf3e6;z-index:5">
+    <a href="Inside.dc.html" aria-label="{{t.back}}" style="display:flex;align-items:center;justify-content:center;width:48px;height:44px;flex:none"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H4"></path><path d="M9 5l-5 5 5 5"></path></svg></a>
+    <div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.counter}}</div>
+    <div role="group" aria-label="Language" style="display:flex;box-sizing:border-box;border:1.5px solid #fbf3e6;border-radius:999px;padding:2px;flex:none">
+      <button onClick="{{ setId }}" aria-pressed="{{ isId }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{idBg}};color:{{idFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">ID</button>
+      <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">EN</button>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:24px;top:54px;font-family:'Caveat',cursive;font-weight:700;font-size:22px;line-height:1.1;color:#b8456a;transform:rotate(-2deg);transform-origin:left">{{t.kicker}}</div>
+  <h1 style="position:absolute;left:24px;top:80px;width:342px;margin:0;font-size:44px;line-height:1.1;font-family:'Jua',sans-serif;font-weight:400;color:#fbd5dd;-webkit-text-stroke:5px #5b3a36;paint-order:stroke fill;text-shadow:0 4px 0 #5b3a36">{{t.title}}</h1>
+  <p style="position:absolute;left:24px;top:140px;width:342px;margin:0;font-size:14px;line-height:1.45;font-weight:500">{{t.intro}}</p>
+  <div style="position:absolute;left:24px;top:214px;width:342px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px;text-align:center">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <div><div style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;line-height:1.2">{{c.ko}}</div><div style="font-family:'DM Mono',monospace;font-size:9px;line-height:1.3;color:#b8456a;letter-spacing:0">{{c.name}}</div></div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px">
+      <div style="font-family:'Jua',sans-serif;font-size:22px;line-height:1.1">{{t.lvEasy}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em">20 {{t.qWord}}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{rowEasy}}" as="tl" hint-placeholder-count="5">
+        <button onClick="{{ tl.pick }}" aria-pressed="{{ tl.on }}" aria-label="{{ tl.label }}" style="position:relative;box-sizing:border-box;height:70px;border:3px {{tl.bs}} #5b3a36;background:{{tl.bg}};border-radius:14px;box-shadow:{{tl.shadow}};transform:{{tl.lift}};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">
+          <svg width="46" height="46" viewBox="0 0 100 100" style="opacity:{{tl.op}};filter:{{tl.filter}}" aria-hidden="true"><use href="{{ tl.href }}"></use></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#5b3a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:4px;top:4px;opacity:{{tl.lockOp}}" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"></rect><path d="M7 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px">
+      <div style="font-family:'Jua',sans-serif;font-size:22px;line-height:1.1">{{t.lvMedium}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em">50 {{t.qWord}}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{rowMedium}}" as="tl" hint-placeholder-count="5">
+        <button onClick="{{ tl.pick }}" aria-pressed="{{ tl.on }}" aria-label="{{ tl.label }}" style="position:relative;box-sizing:border-box;height:70px;border:3px {{tl.bs}} #5b3a36;background:{{tl.bg}};border-radius:14px;box-shadow:{{tl.shadow}};transform:{{tl.lift}};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">
+          <svg width="46" height="46" viewBox="0 0 100 100" style="opacity:{{tl.op}};filter:{{tl.filter}}" aria-hidden="true"><use href="{{ tl.href }}"></use></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#5b3a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:4px;top:4px;opacity:{{tl.lockOp}}" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"></rect><path d="M7 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px">
+      <div style="font-family:'Jua',sans-serif;font-size:22px;line-height:1.1">{{t.lvHard}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em">75 {{t.qWord}}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{rowHard}}" as="tl" hint-placeholder-count="5">
+        <button onClick="{{ tl.pick }}" aria-pressed="{{ tl.on }}" aria-label="{{ tl.label }}" style="position:relative;box-sizing:border-box;height:70px;border:3px {{tl.bs}} #5b3a36;background:{{tl.bg}};border-radius:14px;box-shadow:{{tl.shadow}};transform:{{tl.lift}};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">
+          <svg width="46" height="46" viewBox="0 0 100 100" style="opacity:{{tl.op}};filter:{{tl.filter}}" aria-hidden="true"><use href="{{ tl.href }}"></use></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#5b3a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:4px;top:4px;opacity:{{tl.lockOp}}" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"></rect><path d="M7 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.5;letter-spacing:0.06em;margin-top:4px">{{t.legend}}</div>
+  </div>
+
+  <div style="position:absolute;left:24px;top:720px;width:342px;box-sizing:border-box;background:{{sel.cardBg}};border:3px {{sel.bs}} #5b3a36;border-radius:26px;box-shadow:0 8px 0 #5b3a36;padding:30px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;transform:rotate(0.8deg)">
+    <div style="position:absolute;left:123px;top:-14px;width:96px;height:26px;transform:rotate(-3deg);background:repeating-linear-gradient(90deg,#f8dc8a 0 14px,#fff1c4 14px 28px)"></div>
+    <div style="position:absolute;right:14px;top:14px;width:80px;height:80px;box-sizing:border-box;border-radius:50%;border:3px solid #b8456a;box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 5px #b8456a;transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b8456a;text-align:center">
+      <div style="font-family:'Jua',sans-serif;font-size:14px;line-height:1">{{sel.level}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;line-height:1.4;letter-spacing:0.08em">{{sel.q}} {{t.qShort}}</div>
+    </div>
+    <div style="width:150px;height:150px;box-sizing:border-box;border:4px solid #5b3a36;border-radius:50%;background:{{sel.plate}};box-shadow:0 6px 0 #5b3a36;display:flex;align-items:center;justify-content:center">
+      <svg width="108" height="108" viewBox="0 0 100 100" style="opacity:{{sel.op}};filter:{{sel.filter}}" role="img" aria-label="{{sel.name}}"><use href="{{ sel.href }}"></use></svg>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Jua',sans-serif;font-size:34px;line-height:1.1">{{sel.name}}</div>
+      <div style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:18px;line-height:1.3;color:#b8456a">{{sel.ko}}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.6;letter-spacing:0.12em">{{sel.meta}}</div>
+    </div>
+    <p style="margin:0;text-align:center;font-size:16px;line-height:1.5;font-weight:500">{{sel.message}}</p>
+    <div style="font-family:'Caveat',cursive;font-weight:700;font-size:26px;line-height:1.1;color:#b8456a">{{sel.sign}}</div>
+    <div style="width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;border-top:2px dashed #5b3a36;padding-top:10px;font-family:'DM Mono',monospace;font-size:10px;line-height:1.45;letter-spacing:0.04em">
+      <div><div style="color:#b8456a">{{t.lblShop}}</div><div>{{t.shopName}}</div></div>
+      <div><div style="color:#b8456a">{{t.lblLevel}}</div><div>{{sel.levelInfo}}</div></div>
+      <div><div style="color:#b8456a">{{t.lblDate}}</div><div>{{sel.dateStr}}</div></div>
+    </div>
+    <div style="width:100%;box-sizing:border-box;background:#fff6e8;border:3px dashed #5b3a36;border-radius:14px;padding:8px 12px;text-align:center;font-size:13px;line-height:1.4;font-weight:500">{{t.feedback}}</div>
+    <div style="width:100%;display:flex;gap:10px">
+      <a class="press" href="#quefory" style="flex:1;height:48px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px">{{t.quefory}}</a>
+      <a class="press" href="{{sel.ctaHref}}" style="flex:1;height:48px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#f4a3b4;display:flex;align-items:center;justify-content:center;font-size:14px">{{sel.ctaLabel}}</a>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:24px;top:1410px;width:342px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:10px">
+      <button class="press" onClick="{{ share }}" disabled="{{ locked }}" style="flex:1;height:52px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#f4a3b4;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;opacity:{{shareOp}}">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3"></path><path d="M6 6.5L10 2.5l4 4"></path><path d="M4 10v6h12v-6"></path></svg>{{t.share}}</button>
+      <button class="press" onClick="{{ save }}" disabled="{{ locked }}" style="flex:1;height:52px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;opacity:{{shareOp}}">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10"></path><path d="M6 9.5l4 4 4-4"></path><path d="M4 16.5h12"></path></svg>{{t.save}}</button>
+    </div>
+    <div role="status" style="font-family:'Caveat',cursive;font-weight:700;font-size:22px;line-height:1.1;color:#b8456a;text-align:center">{{statusText}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+const PK = 'ppangeul.';
+function getPref(k, d) {
+  try { const v = window.localStorage.getItem(PK + k); if (v !== null && v !== '') return v; } catch (e) {}
+  return d;
+}
+function setPref(k, v) {
+  try { window.localStorage.setItem(PK + k, String(v)); } catch (e) {}
+}
+function langBits(self) {
+  const lang = (self.state && self.state.lang) || getPref('lang', 'en');
+  const isId = lang === 'id';
+  return {
+    lang, isId, isEn: !isId,
+    setEn: () => { setPref('lang', 'en'); self.setState({ lang: 'en' }); },
+    setId: () => { setPref('lang', 'id'); self.setState({ lang: 'id' }); },
+    enBg: isId ? 'transparent' : '#fbf3e6', enFg: isId ? '#fbf3e6' : '#5b3a36',
+    idBg: isId ? '#fbf3e6' : 'transparent', idFg: isId ? '#5b3a36' : '#fbf3e6'
+  };
+}
+const LEVELS = [
+  { en: 'Easy', id: 'Mudah', q: 20 },
+  { en: 'Medium', id: 'Sedang', q: 50 },
+  { en: 'Hard', id: 'Sulit', q: 75 }
+];
+const CATS = [
+  { ko: '모음', en: 'Vowels', id: 'Vokal' },
+  { ko: '자음', en: 'Consonants', id: 'Konsonan' },
+  { ko: '글자', en: 'Syllables', id: 'Suku kata' },
+  { ko: '받침', en: 'Batchim', id: 'Batchim' },
+  { ko: '숫자', en: 'Numbers', id: 'Angka' }
+];
+const CAKES = [
+  { key: 'cookie', en: 'Choco chip cookie', ko: '쿠키' },
+  { key: 'croissant', en: 'Butter croissant', ko: '크루아상' },
+  { key: 'cinnamon', en: 'Cinnamon roll', ko: '시나몬롤' },
+  { key: 'donut', en: 'Glazed donut', ko: '도넛' },
+  { key: 'cupcake', en: 'Strawberry cupcake', ko: '컵케이크' },
+  { key: 'macaron', en: 'Macaron', ko: '마카롱' },
+  { key: 'tiramisu', en: 'Tiramisu', ko: '티라미수' },
+  { key: 'cheesecake', en: 'Burnt cheesecake', ko: '치즈케이크' },
+  { key: 'crepe', en: 'Mille crêpe', ko: '밀크레이프' },
+  { key: 'redvelvet', en: 'Red velvet', ko: '레드벨벳' },
+  { key: 'shortcake', en: 'Strawberry shortcake', ko: '딸기 케이크' },
+  { key: 'blackforest', en: 'Black forest', ko: '블랙포레스트' },
+  { key: 'opera', en: 'Opera cake', ko: '오페라 케이크' },
+  { key: 'croquembouche', en: 'Croquembouche', ko: '크로캉부슈' },
+  { key: 'tiered', en: 'Three-tier cake', ko: '3단 케이크' }
+];
+const DEFAULT_EARNED = '';
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+};
+function todayIso() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function fmtDate(iso, lang) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return '';
+  return parseInt(m[3], 10) + ' ' + MONTHS[lang][parseInt(m[2], 10) - 1] + ' ' + m[1];
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(' ');
+  const lines = [];
+  let cur = '';
+  words.forEach((w) => {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+async function renderCardPng(d) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  try {
+    await Promise.all(["400 40px Jua", "700 40px Caveat", "500 24px 'DM Mono'", "500 30px Fredoka", "700 40px 'Noto Sans KR'"].map((f) => document.fonts.load(f, 'Aa가')));
+  } catch (e) {}
+  const blob = (cx, cy, rx, ry, col) => {
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  };
+  ctx.fillStyle = '#eef2d6'; ctx.fillRect(0, 0, W, H);
+  blob(540, 640, 620, 560, 'rgba(246,208,220,0.7)');
+  blob(0, 560, 520, 620, 'rgba(170,205,205,0.7)');
+  blob(1080, 420, 520, 640, 'rgba(198,226,168,0.9)');
+  blob(0, 1350, 560, 420, 'rgba(244,196,196,0.7)');
+  blob(1080, 1350, 560, 420, 'rgba(200,228,172,0.8)');
+  // card
+  ctx.save();
+  ctx.translate(540, 660); ctx.rotate(0.017);
+  const cx = -450, cy = -565, cw = 900, ch = 1130;
+  ctx.fillStyle = '#5b3a36'; roundRect(ctx, cx, cy + 16, cw, ch, 56); ctx.fill();
+  ctx.fillStyle = '#ffffff'; roundRect(ctx, cx, cy, cw, ch, 56); ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#5b3a36'; roundRect(ctx, cx, cy, cw, ch, 56); ctx.stroke();
+  // tape
+  ctx.save(); ctx.translate(0, cy); ctx.rotate(-0.05);
+  ctx.beginPath(); ctx.rect(-130, -30, 260, 60); ctx.clip();
+  for (let i = 0; i < 10; i++) { ctx.fillStyle = i % 2 ? '#fff1c4' : '#f8dc8a'; ctx.fillRect(-130 + i * 28, -30, 28, 60); }
+  ctx.restore();
+  // plate
+  ctx.beginPath(); ctx.arc(0, cy + 270, 170, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff6e8'; ctx.fill(); ctx.lineWidth = 7; ctx.stroke();
+  try {
+    const sym = document.getElementById('c-' + d.key);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">' + sym.innerHTML + '</svg>';
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    ctx.drawImage(img, -130, cy + 270 - 130, 260, 260);
+  } catch (e) {}
+  // level stamp
+  ctx.save(); ctx.translate(310, cy + 150); ctx.rotate(0.21);
+  ctx.strokeStyle = '#b8456a'; ctx.fillStyle = '#b8456a'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.font = "400 34px Jua"; ctx.fillText(d.lvN, 0, 4);
+  ctx.font = "500 18px 'DM Mono'"; ctx.fillText(d.q + ' Q', 0, 34);
+  ctx.restore();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#3f2622';
+  ctx.font = "400 72px Jua"; ctx.fillText(d.name, 0, cy + 530);
+  ctx.fillStyle = '#b8456a'; ctx.font = "700 42px 'Noto Sans KR'"; ctx.fillText(d.ko, 0, cy + 592);
+  ctx.fillStyle = '#3f2622'; ctx.font = "500 22px 'DM Mono'"; ctx.fillText(d.meta, 0, cy + 636);
+  ctx.font = "500 33px Fredoka";
+  const lines = wrapLines(ctx, d.message, 740);
+  lines.slice(0, 6).forEach((l, i) => ctx.fillText(l, 0, cy + 706 + i * 48));
+  ctx.fillStyle = '#b8456a'; ctx.font = "700 48px Caveat"; ctx.fillText(d.sign, 0, cy + 706 + Math.min(lines.length, 6) * 48 + 44);
+  // info row
+  const iy = cy + ch - 124;
+  ctx.strokeStyle = '#5b3a36'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
+  ctx.beginPath(); ctx.moveTo(cx + 50, iy); ctx.lineTo(cx + cw - 50, iy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.textAlign = 'left';
+  const cols = [[cx + 60, d.lblShop, d.shopName], [cx + 290, d.lblLevel, d.levelInfo], [cx + 640, d.lblDate, d.dateStr]];
+  cols.forEach((c) => {
+    ctx.fillStyle = '#b8456a'; ctx.font = "500 19px 'DM Mono'"; ctx.fillText(c[1], c[0], iy + 38);
+    ctx.fillStyle = '#3f2622'; ctx.font = "500 23px 'DM Mono'"; ctx.fillText(c[2], c[0], iy + 76);
+  });
+  ctx.restore();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#5b3a36'; ctx.font = "500 24px 'DM Mono'";
+  ctx.fillText('PPANGEUL BAKERY · STARRY LAB', 540, 1300);
+  return await new Promise((res) => cv.toBlob((b) => res(b), 'image/png'));
+}
+
+const T = {
+  en: {
+    back: '← BACK TO THE CASE',
+    kicker: 'fresh from the oven ✿',
+    title: 'Pick your reward',
+    intro: 'One cake for every quiz you finish. The higher the level, the bigger and more unique the cake.',
+    lvEasy: 'Easy', lvMedium: 'Medium', lvHard: 'Hard',
+    qWord: 'QUESTIONS', qShort: 'Q',
+    legend: '■ DASHED = NOT BAKED YET · FINISH THAT QUIZ TO UNLOCK IT',
+    feedback: 'Want to give feedback to the shop owner? Write it on Quefory.',
+    quefory: 'Write on Quefory',
+    signOn: '— Ppang-i ✿',
+    signOff: 'still in the oven…',
+    ctaOn: 'Back to the case',
+    ctaOff: 'Take the taste test',
+    shopName: 'Ppangeul Bakery',
+    lblShop: 'SHOP', lblLevel: 'LEVEL REACHED', lblDate: 'RECEIVED',
+    share: 'Share card', save: 'Save image',
+    shareHint: 'Post it to your story, or keep it in your Gallery.',
+    making: 'Baking your card…',
+    saved: 'Saved! Check your Downloads or Gallery.',
+    shared: 'Shared!',
+    failed: 'Could not export in this preview. Try it on the live site.'
+  },
+  id: {
+    back: '← KEMBALI KE ETALASE',
+    kicker: 'baru keluar dari oven ✿',
+    title: 'Pilih rewardmu',
+    intro: 'Satu kue untuk setiap kuis yang kamu selesaikan. Makin tinggi levelnya, makin besar dan makin unik kuenya.',
+    lvEasy: 'Mudah', lvMedium: 'Sedang', lvHard: 'Sulit',
+    qWord: 'SOAL', qShort: 'SOAL',
+    legend: '■ GARIS PUTUS-PUTUS = BELUM DIPANGGANG · SELESAIKAN KUISNYA UNTUK MEMBUKA',
+    feedback: 'Mau kasih masukan untuk pemilik toko? Tulis di Quefory.',
+    quefory: 'Tulis di Quefory',
+    signOn: '— Ppang-i ✿',
+    signOff: 'masih di dalam oven…',
+    ctaOn: 'Kembali ke etalase',
+    ctaOff: 'Ikut uji rasa',
+    shopName: 'Ppangeul Bakery',
+    lblShop: 'TOKO', lblLevel: 'LEVEL DICAPAI', lblDate: 'DITERIMA',
+    share: 'Bagikan kartu', save: 'Simpan gambar',
+    shareHint: 'Pasang di story, atau simpan ke Galeri.',
+    making: 'Memanggang kartumu…',
+    saved: 'Tersimpan! Cek Unduhan atau Galeri.',
+    shared: 'Terbagikan!',
+    failed: 'Belum bisa diekspor di preview ini. Coba di situs aslinya.'
+  }
+};
+
+class Component extends DCLogic {
+  renderVals() {
+    const LB = langBits(this);
+    const lang = LB.lang;
+    const t0 = T[lang];
+    const name = getPref('name', lang === 'id' ? 'teman' : 'friend');
+    const earnedList = getPref('earned', DEFAULT_EARNED).split(',').filter((x) => x !== '').map((x) => parseInt(x, 10)).filter((x) => x >= 0 && x < 15);
+    const lastPref = parseInt(getPref('last', '0'), 10);
+    const s = Object.assign({ sel: (lastPref >= 0 && lastPref < 15) ? lastPref : 0 }, this.state || {});
+    const row = (lv) => CATS.map((c, ci) => {
+      const idx = lv * 5 + ci;
+      const earned = earnedList.indexOf(idx) >= 0;
+      const on = idx === s.sel;
+      return {
+        href: '#c-' + CAKES[idx].key,
+        label: CAKES[idx].en + ', ' + LEVELS[lv][lang] + ' ' + c[lang] + (earned ? '' : ', locked'),
+        on,
+        bs: earned ? 'solid' : 'dashed',
+        bg: on ? '#fbd5dd' : (earned ? '#fff' : '#fff6e8'),
+        shadow: on ? '0 6px 0 #5b3a36' : (earned ? '0 4px 0 #5b3a36' : 'none'),
+        lift: on ? 'translateY(-3px)' : 'none',
+        op: earned ? 1 : 0.35,
+        filter: earned ? 'none' : 'grayscale(1)',
+        lockOp: earned ? 0 : 1,
+        pick: () => this.setState({ sel: idx, status: '' })
+      };
+    });
+
+    const idx = s.sel;
+    const cake = CAKES[idx];
+    const L = LEVELS[Math.floor(idx / 5)];
+    const C = CATS[idx % 5];
+    const earned = earnedList.indexOf(idx) >= 0;
+    const catN = C[lang];
+    const lvN = L[lang];
+    let message;
+    if (earned) {
+      message = lang === 'id'
+        ? 'Selamat ' + name + ', kamu telah menyelesaikan kuis ' + catN + ' level ' + lvN + '! Ini reward buatmu. Datang lagi besok untuk membuat kue lainnya, sampai jumpa!'
+        : 'Congratulations ' + name + ', you have finished the ' + catN + ' quiz at ' + lvN + ' level! This reward is for you. Come back tomorrow to bake more cakes. See you soon!';
+    } else {
+      message = lang === 'id'
+        ? 'Reward ini belum terbuka. Selesaikan kuis ' + catN + ' level ' + lvN + ' (' + L.q + ' soal) untuk membawanya pulang.'
+        : 'This reward is still in the oven. Finish the ' + catN + ' quiz at ' + lvN + ' level (' + L.q + ' questions) to take it home.';
+    }
+    let dates = {};
+    try { dates = JSON.parse(getPref('earnedAt', '{}')) || {}; } catch (e) {}
+    const dateStr = earned ? fmtDate(dates[idx] || todayIso(), lang) : '—';
+    const levelInfo = earned ? lvN + ' · ' + catN : '—';
+    const sel = {
+      dateStr, levelInfo,
+      href: '#c-' + cake.key,
+      name: cake.en,
+      ko: cake.ko,
+      level: lvN,
+      q: L.q,
+      meta: catN.toUpperCase() + ' · LEVEL ' + lvN.toUpperCase(),
+      bs: earned ? 'solid' : 'dashed',
+      cardBg: earned ? '#fff' : '#fff6e8',
+      plate: earned ? '#fff6e8' : '#f1e8d8',
+      op: earned ? 1 : 0.35,
+      filter: earned ? 'none' : 'grayscale(1)',
+      message,
+      sign: earned ? t0.signOn : t0.signOff,
+      ctaHref: earned ? 'Inside.dc.html' : 'Quiz.dc.html',
+      ctaLabel: earned ? t0.ctaOn : t0.ctaOff
+    };
+    const doExport = async (mode) => {
+      if (!earned) return;
+      this.setState({ status: t0.making });
+      try {
+        const blob = await renderCardPng({
+          key: cake.key, name: cake.en, ko: cake.ko, lvN, q: L.q, meta: sel.meta, message, sign: sel.sign,
+          shopName: t0.shopName, lblShop: t0.lblShop, lblLevel: t0.lblLevel, lblDate: t0.lblDate, levelInfo, dateStr
+        });
+        if (!blob) throw new Error('no blob');
+        const file = new File([blob], 'ppangeul-reward-' + cake.key + '.png', { type: 'image/png' });
+        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'Ppangeul Bakery', text: message });
+          this.setState({ status: t0.shared });
+          return;
+        }
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url; a.download = file.name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        this.setState({ status: t0.saved });
+      } catch (e) {
+        if (e && e.name === 'AbortError') { this.setState({ status: '' }); return; }
+        this.setState({ status: t0.failed });
+      }
+    };
+    const t = Object.assign({}, t0, { counter: '■ ' + earnedList.length + ' / 15 REWARDS' });
+    return Object.assign({
+      t,
+      cats: CATS.map((c) => ({ ko: c.ko, name: c[lang] })),
+      rowEasy: row(0),
+      rowMedium: row(1),
+      rowHard: row(2),
+      sel,
+      locked: !earned,
+      shareOp: earned ? 1 : 0.4,
+      statusText: s.status || (earned ? t0.shareHint : ''),
+      share: () => doExport('share'),
+      save: () => doExport('save')
+    }, LB);
+  }
+}
+</script>
+</body>
+</html>

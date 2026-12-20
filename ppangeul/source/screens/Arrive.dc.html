@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ppangeul Arrival Card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Jua&amp;family=Caveat:wght@500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+input{font:inherit;color:inherit}
+input::placeholder{color:#a58a80}
+.press{transition:transform .12s ease, box-shadow .12s ease}
+.press:hover{transform:translateY(2px);box-shadow:0 3px 0 #5b3a36 !important}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:820px;overflow:hidden;background:radial-gradient(ellipse 30% 36% at 50% 46%,rgba(246,208,220,0.6),transparent 72%),radial-gradient(ellipse 28% 46% at 0% 42%,rgba(170,205,205,0.65),transparent 75%),radial-gradient(ellipse 30% 50% at 100% 34%,rgba(198,226,168,0.85),transparent 76%),radial-gradient(ellipse 30% 34% at 0% 100%,rgba(244,196,196,0.6),transparent 76%),radial-gradient(ellipse 34% 36% at 100% 100%,rgba(200,228,172,0.7),transparent 76%),#eef2d6;font-family:'Fredoka',sans-serif;color:#3f2622">
+
+  <!-- soft blurred stickers -->
+  <div aria-hidden="true" style="position:absolute;left:24px;top:110px;width:170px;height:170px;filter:blur(10px);opacity:0.9;pointer-events:none"><svg width="170" height="170" viewBox="0 0 100 100"><g fill="#f4b48c"><circle cx="50" cy="26" r="19"></circle><circle cx="72.8" cy="42.6" r="19"></circle><circle cx="64.1" cy="69.4" r="19"></circle><circle cx="35.9" cy="69.4" r="19"></circle><circle cx="27.2" cy="42.6" r="19"></circle></g><circle cx="50" cy="50" r="17" fill="#f3efa2"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:1190px;top:110px;width:60px;height:60px;filter:blur(3px);opacity:0.9;pointer-events:none"><svg width="60" height="60" viewBox="0 0 100 100" fill="#a9d27f"><circle cx="35" cy="35" r="18"></circle><circle cx="65" cy="35" r="18"></circle><circle cx="35" cy="65" r="18"></circle><circle cx="65" cy="65" r="18"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:1140px;top:700px;width:70px;height:70px;filter:blur(5px);opacity:0.9;pointer-events:none"><svg width="70" height="70" viewBox="0 0 100 100"><path d="M50 88 C8 60 4 30 26 20 C40 14 50 24 50 32 C50 24 60 14 74 20 C96 30 92 60 50 88 Z" fill="#e8a7b0"></path></svg></div>
+
+  <!-- top strip -->
+  <div style="position:absolute;left:0;top:0;width:1280px;height:44px;box-sizing:border-box;background:#5b3a36;padding:0 40px;display:flex;align-items:center;justify-content:space-between;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#fbf3e6">
+    <a href="Main.dc.html">{{t.back}}</a>
+    <div style="display:flex;align-items:center;gap:18px">
+      <div>{{counter}}</div>
+      <div role="group" aria-label="Language" style="display:flex;box-sizing:border-box;border:1.5px solid #fbf3e6;border-radius:999px;padding:2px">
+        <button onClick="{{ setId }}" aria-pressed="{{ isId }}" style="height:26px;padding:0 12px;border:0;border-radius:999px;background:{{idBg}};color:{{idFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">ID</button>
+        <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="height:26px;padding:0 12px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- heading -->
+  <div style="position:absolute;left:0;top:62px;width:1280px;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:30px;line-height:1.1;color:#b8456a;transform:rotate(-2deg)">{{t.kicker}}</div>
+  <h1 style="position:absolute;left:0;top:94px;width:1280px;margin:0;text-align:center;font-family:'Jua',sans-serif;font-weight:400;font-size:72px;line-height:1.1;color:#fbd5dd;-webkit-text-stroke:7px #5b3a36;paint-order:stroke fill;text-shadow:0 5px 0 #5b3a36">{{t.title}}</h1>
+
+  <!-- mascot greeting -->
+  <div style="position:absolute;left:70px;top:214px;width:400px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:24px;box-shadow:0 6px 0 #5b3a36;padding:18px 22px;transform:rotate(-2deg)">
+    <div style="font-family:'Jua',sans-serif;font-size:34px;line-height:1.2">{{bubbleKo}}</div>
+    <div style="margin-top:6px;font-size:18px;line-height:1.5;font-weight:500">{{t.bubble}}</div>
+    <div style="position:absolute;left:150px;bottom:-14px;width:22px;height:22px;box-sizing:border-box;background:#fff;border-right:3px solid #5b3a36;border-bottom:3px solid #5b3a36;transform:rotate(45deg)"></div>
+  </div>
+  <svg width="260" height="260" viewBox="0 0 140 140" style="position:absolute;left:110px;top:400px;transform:rotate(-4deg);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 0 rgba(91,58,54,0.22))" role="img" aria-label="Ppang-i, the bun mascot">
+    <circle cx="22" cy="94" r="11" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></circle>
+    <circle cx="118" cy="94" r="11" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></circle>
+    <ellipse cx="70" cy="82" rx="54" ry="50" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></ellipse>
+    <path d="M34 114 Q70 134 106 114" fill="none" stroke="#e8b27a" stroke-width="4" stroke-linecap="round"></path>
+    <path d="M44 48 Q70 30 96 48" fill="none" stroke="#fff7d8" stroke-width="5" stroke-linecap="round" opacity="0.9"></path>
+    <path d="M70 32 C52 14 40 24 46 38 C52 46 62 40 70 32 Z" fill="#f4a3b4" stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round"></path>
+    <path d="M70 32 C88 14 100 24 94 38 C88 46 78 40 70 32 Z" fill="#f4a3b4" stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round"></path>
+    <circle cx="70" cy="34" r="6.5" fill="#ee8aa0" stroke="#5b3a36" stroke-width="3"></circle>
+    <circle cx="52" cy="80" r="6.5" fill="#3f2622"></circle>
+    <circle cx="88" cy="80" r="6.5" fill="#3f2622"></circle>
+    <circle cx="50" cy="78" r="2.2" fill="#fff"></circle>
+    <circle cx="86" cy="78" r="2.2" fill="#fff"></circle>
+    <ellipse cx="38" cy="94" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <ellipse cx="102" cy="94" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <path d="M62 92 Q70 101 78 92" fill="none" stroke="#3f2622" stroke-width="3.5" stroke-linecap="round"></path>
+  </svg>
+
+  <!-- arrival card -->
+  <div style="position:absolute;left:540px;top:214px;width:650px;box-sizing:border-box;background:#fff;border:3px solid #5b3a36;border-radius:26px;box-shadow:0 8px 0 #5b3a36;transform:rotate(-1.5deg);display:flex">
+    <div style="position:absolute;left:260px;top:-16px;width:116px;height:28px;transform:rotate(3deg);background:repeating-linear-gradient(90deg,#f4a3b4 0 14px,#fbd5dd 14px 28px)"></div>
+    <div style="flex:1;min-width:0;padding:30px 28px 28px;display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:0.2em;color:#b8456a">{{t.cardKicker}}</div>
+        <div style="font-family:'Jua',sans-serif;font-size:44px;line-height:1.1">{{t.cardTitle}}</div>
+      </div>
+      <div>
+        <label for="visitor-name" style="display:block;margin-bottom:6px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.4;letter-spacing:0.16em">{{t.nameLabel}}</label>
+        <input id="visitor-name" type="text" value="{{name}}" onChange="{{ onName }}" maxlength="20" placeholder="{{t.placeholder}}" style="width:100%;box-sizing:border-box;height:58px;border:3px solid #5b3a36;border-radius:14px;background:#fff6e8;padding:0 16px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;color:#3f2622;outline:none">
+      </div>
+      <div style="font-family:'Caveat',cursive;font-weight:700;font-size:24px;line-height:1.2;color:#b8456a">{{hint}}</div>
+      <div style="display:flex;gap:28px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;letter-spacing:0.1em">
+        <div><div style="color:#b8456a">{{t.dateLabel}}</div><div>{{dateStr}}</div></div>
+        <div><div style="color:#b8456a">{{t.shopLabel}}</div><div>PPANGEUL BAKERY</div></div>
+      </div>
+    </div>
+    <div style="width:0;margin:20px 0;border-left:3px dashed #5b3a36"></div>
+    <div style="width:176px;flex:none;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+      <div style="width:104px;height:104px;box-sizing:border-box;border-radius:50%;border:3px solid #b8456a;box-shadow:inset 0 0 0 5px #fff, inset 0 0 0 7px #b8456a;transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b8456a;text-align:center">
+        <div style="font-family:'Jua',sans-serif;font-size:30px;line-height:1">열림</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.4;letter-spacing:0.16em">{{t.stamp}}</div>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:0.16em;text-align:center">{{t.admit}}</div>
+    </div>
+  </div>
+
+  <!-- continue -->
+  <a class="press" href="Inside.dc.html" onClick="{{ go }}" style="position:absolute;left:540px;top:604px;height:60px;padding:0 32px;box-sizing:border-box;background:#f4a3b4;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 6px 0 #5b3a36;display:flex;align-items:center;gap:10px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#3f2622">{{t.cta}}
+    <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13"></path><path d="M11 5l5 5-5 5"></path></svg>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+const PK = 'ppangeul.';
+function getPref(k, d) {
+  try { const v = window.localStorage.getItem(PK + k); if (v !== null && v !== '') return v; } catch (e) {}
+  return d;
+}
+function setPref(k, v) {
+  try { window.localStorage.setItem(PK + k, String(v)); } catch (e) {}
+}
+function langBits(self) {
+  const lang = (self.state && self.state.lang) || getPref('lang', 'en');
+  const isId = lang === 'id';
+  return {
+    lang, isId, isEn: !isId,
+    setEn: () => { setPref('lang', 'en'); self.setState({ lang: 'en' }); },
+    setId: () => { setPref('lang', 'id'); self.setState({ lang: 'id' }); },
+    enBg: isId ? 'transparent' : '#fbf3e6', enFg: isId ? '#fbf3e6' : '#5b3a36',
+    idBg: isId ? '#fbf3e6' : 'transparent', idFg: isId ? '#5b3a36' : '#fbf3e6'
+  };
+}
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function bakedCount() {
+  let m = {};
+  try { m = JSON.parse(getPref('seen', '{}')) || {}; } catch (e) {}
+  return ((m[0] || []).length) + ((m[1] || []).length);
+}
+const T = {
+  en: {
+    back: '← BACK TO THE STREET',
+    counter: '■ 0 / 40 LETTERS BAKED',
+    kicker: 'first, a little paperwork ✿',
+    title: 'Welcome in!',
+    bubble: 'Hi! I am Ppang-i, the bun who keeps this shop. Write your name on the card so I can greet you.',
+    cardKicker: 'ARRIVAL CARD',
+    cardTitle: 'Visitor card',
+    nameLabel: 'YOUR NAME',
+    placeholder: 'your name',
+    hint: 'This name will be written on your reward card.',
+    hintEmpty: 'Please write your name first.',
+    dateLabel: 'DATE',
+    shopLabel: 'SHOP',
+    stamp: 'OPEN',
+    admit: 'ADMIT ONE',
+    cta: 'Stamp my card'
+  },
+  id: {
+    back: '← KEMBALI KE JALAN',
+    counter: '■ 0 / 40 HURUF DIPANGGANG',
+    kicker: 'dulu, sedikit urusan kertas ✿',
+    title: 'Selamat datang!',
+    bubble: 'Halo! Aku Ppang-i, roti penjaga toko ini. Tulis namamu di kartu supaya aku bisa menyapamu.',
+    cardKicker: 'KARTU KEDATANGAN',
+    cardTitle: 'Kartu pengunjung',
+    nameLabel: 'NAMAMU',
+    placeholder: 'namamu',
+    hint: 'Nama ini akan tertulis di kartu rewardmu.',
+    hintEmpty: 'Tulis namamu dulu ya.',
+    dateLabel: 'TANGGAL',
+    shopLabel: 'TOKO',
+    stamp: 'BUKA',
+    admit: '1 PENGUNJUNG',
+    cta: 'Stempel kartuku'
+  }
+};
+
+class Component extends DCLogic {
+  renderVals() {
+    const LB = langBits(this);
+    const t = T[LB.lang];
+    const s = this.state || {};
+    const name = s.name !== undefined ? s.name : getPref('name', '');
+    const trimmed = name.trim();
+    const d = new Date();
+    const dateStr = String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    return Object.assign({
+      t,
+      counter: t.counter.replace('0 /', bakedCount() + ' /'),
+      name,
+      dateStr,
+      bubbleKo: trimmed ? '안녕, ' + trimmed + '!' : '안녕!',
+      hint: s.tried && !trimmed ? t.hintEmpty : t.hint,
+      onName: (e) => this.setState({ name: e.target.value, tried: false }),
+      go: (e) => {
+        const cur = this.state && this.state.name !== undefined ? this.state.name : getPref('name', '');
+        const n = cur.trim();
+        if (!n) {
+          e.preventDefault();
+          this.setState({ tried: true });
+          return;
+        }
+        setPref('name', n);
+      }
+    }, LB);
+  }
+}
+</script>
+</body>
+</html>

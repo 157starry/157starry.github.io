@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ppangeul street, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Jua&amp;family=Caveat:wght@500;700&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+input{font:inherit;color:inherit}
+input::placeholder{color:#8a6f66}
+.press{transition:transform .12s ease, box-shadow .12s ease}
+.press:hover{transform:translateY(2px);box-shadow:0 3px 0 #5b3a36 !important}
+.door{transition:background .15s ease}
+.door:hover{background:rgba(255,255,255,0.3)}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:radial-gradient(ellipse 60% 22% at 50% 40%,rgba(246,208,220,0.6),transparent 72%),radial-gradient(ellipse 50% 30% at 0% 30%,rgba(170,205,205,0.65),transparent 75%),radial-gradient(ellipse 50% 30% at 100% 20%,rgba(198,226,168,0.85),transparent 76%),radial-gradient(ellipse 60% 22% at 0% 100%,rgba(244,196,196,0.6),transparent 76%),radial-gradient(ellipse 60% 24% at 100% 100%,rgba(200,228,172,0.7),transparent 76%),#eef2d6;font-family:'Fredoka',sans-serif;color:#3f2622">
+  <div aria-hidden="true" style="position:absolute;left:-30px;top:101px;width:110px;height:110px;filter:blur(8px);opacity:0.9;pointer-events:none"><svg width="110" height="110" viewBox="0 0 100 100"><g fill="#f4b48c"><circle cx="50" cy="26" r="19"></circle><circle cx="72.8" cy="42.6" r="19"></circle><circle cx="64.1" cy="69.4" r="19"></circle><circle cx="35.9" cy="69.4" r="19"></circle><circle cx="27.2" cy="42.6" r="19"></circle></g><circle cx="50" cy="50" r="17" fill="#f3efa2"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:340px;top:253px;width:44px;height:44px;filter:blur(3px);opacity:0.9;pointer-events:none"><svg width="44" height="44" viewBox="0 0 100 100" fill="#a9d27f"><circle cx="35" cy="35" r="18"></circle><circle cx="65" cy="35" r="18"></circle><circle cx="35" cy="65" r="18"></circle><circle cx="65" cy="65" r="18"></circle></svg></div>
+  <div aria-hidden="true" style="position:absolute;left:300px;top:724px;width:56px;height:56px;filter:blur(5px);opacity:0.9;pointer-events:none"><svg width="56" height="56" viewBox="0 0 100 100"><path d="M50 88 C8 60 4 30 26 20 C40 14 50 24 50 32 C50 24 60 14 74 20 C96 30 92 60 50 88 Z" fill="#e8a7b0"></path></svg></div>
+
+  <div style="position:absolute;left:0;top:0;width:390px;height:44px;box-sizing:border-box;background:#5b3a36;padding:0 10px 0 0;display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#fbf3e6;z-index:5">
+    <a href="#home" style="display:flex;align-items:center;height:44px;padding-left:14px;flex:none">← STARRY LAB</a>
+    <div style="flex:1"></div>
+    <div role="group" aria-label="Language" style="display:flex;box-sizing:border-box;border:1.5px solid #fbf3e6;border-radius:999px;padding:2px;flex:none">
+      <button onClick="{{ setId }}" aria-pressed="{{ isId }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{idBg}};color:{{idFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">ID</button>
+      <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="height:32px;padding:0 11px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer">EN</button>
+    </div>
+  </div>
+
+  <h1 style="position:absolute;left:0;top:54px;width:390px;margin:0;text-align:center;font-size:56px;line-height:1.1;font-family:'Jua',sans-serif;font-weight:400;color:#fbd5dd;-webkit-text-stroke:5px #5b3a36;paint-order:stroke fill;text-shadow:0 4px 0 #5b3a36">Ppangeul</h1>
+  <div style="position:absolute;left:24px;top:124px;width:342px;text-align:center;font-family:'Playfair Display',serif;font-size:15px;line-height:1.35;color:#5b3a36"><b>ppang·eul</b> <i>(n.)</i> · <i>{{t.def}}</i> ✿</div>
+  <div style="position:absolute;left:30px;top:158px;width:330px;text-align:center;font-size:15px;line-height:1.35;font-weight:500">{{t.tagline}}</div>
+  <div style="position:absolute;left:132px;top:198px;width:90px;height:24px;transform:rotate(-8deg);background:repeating-linear-gradient(90deg,#f8dc8a 0 14px,#fff1c4 14px 28px);opacity:0.92;box-shadow:0 2px 0 rgba(91,58,54,0.15);z-index:3"></div>
+  <svg width="370" height="272" viewBox="0 0 640 470" style="position:absolute;left:10px;top:206px;width:370px;height:272px;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 7px 0 rgba(91,58,54,0.22))" role="img" aria-label="Illustration of the Ppangeul bakery storefront">
+    <rect x="40" y="120" width="560" height="330" rx="20" fill="#fff6e8" stroke="#5b3a36" stroke-width="5"></rect>
+    <rect x="46" y="406" width="548" height="38" rx="12" fill="#f7d2da"></rect>
+    <line x1="40" y1="406" x2="600" y2="406" stroke="#5b3a36" stroke-width="4"></line>
+    <line x1="190" y1="122" x2="190" y2="140" stroke="#5b3a36" stroke-width="5"></line>
+    <line x1="450" y1="122" x2="450" y2="140" stroke="#5b3a36" stroke-width="5"></line>
+    <rect x="120" y="18" width="400" height="104" rx="22" fill="#f4a3b4" stroke="#5b3a36" stroke-width="5"></rect>
+    <text x="320" y="80" text-anchor="middle" font-family="Jua, sans-serif" font-size="60" fill="#fff6e8" stroke="#5b3a36" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Ppangeul</text>
+    <text x="320" y="108" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#5b3a36" letter-spacing="6">빵글 베이커리</text>
+
+    <sc-for list="{{awning}}" as="a" hint-placeholder-count="8">
+      <path d="{{a.d}}" fill="{{a.f}}" stroke="#5b3a36" stroke-width="4" stroke-linejoin="round"></path>
+    </sc-for>
+    <rect x="25" y="128" width="590" height="16" rx="6" fill="#ee8aa0" stroke="#5b3a36" stroke-width="4"></rect>
+
+    <rect x="70" y="250" width="170" height="130" rx="14" fill="#e9f4e6" stroke="#5b3a36" stroke-width="5"></rect>
+    <line x1="215" y1="262" x2="190" y2="292" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.85"></line>
+    <text x="155" y="284" text-anchor="middle" font-family="Jua, sans-serif" font-size="22" fill="#5b3a36">모음</text>
+    <text x="155" y="300" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="600" fill="#5b3a36" letter-spacing="2">{{t.vowels}}</text>
+    <circle cx="105" cy="336" r="20" fill="#f4a3b4" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="105" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㅏ</text>
+    <circle cx="155" cy="336" r="20" fill="#f8dc8a" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="155" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㅗ</text>
+    <circle cx="205" cy="336" r="20" fill="#d9c8ee" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="205" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㅜ</text>
+    <line x1="80" y1="360" x2="230" y2="360" stroke="#5b3a36" stroke-width="4" stroke-linecap="round"></line>
+
+    <rect x="400" y="250" width="170" height="130" rx="14" fill="#e9f4e6" stroke="#5b3a36" stroke-width="5"></rect>
+    <line x1="545" y1="262" x2="520" y2="292" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.85"></line>
+    <text x="485" y="284" text-anchor="middle" font-family="Jua, sans-serif" font-size="22" fill="#5b3a36">자음</text>
+    <text x="485" y="300" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="600" fill="#5b3a36" letter-spacing="2">{{t.consonants}}</text>
+    <circle cx="435" cy="336" r="20" fill="#f8dc8a" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="435" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㄱ</text>
+    <circle cx="485" cy="336" r="20" fill="#b9d7a0" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="485" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㅁ</text>
+    <circle cx="535" cy="336" r="20" fill="#fbd5a8" stroke="#5b3a36" stroke-width="3.5"></circle>
+    <text x="535" y="345" text-anchor="middle" font-family="Jua, sans-serif" font-size="24" fill="#3f2622">ㅅ</text>
+    <line x1="410" y1="360" x2="560" y2="360" stroke="#5b3a36" stroke-width="4" stroke-linecap="round"></line>
+
+    <rect x="66" y="382" width="178" height="30" rx="7" fill="#e8b27a" stroke="#5b3a36" stroke-width="4"></rect>
+    <rect x="396" y="382" width="178" height="30" rx="7" fill="#e8b27a" stroke="#5b3a36" stroke-width="4"></rect>
+
+    <path d="M270 450 V292 A50 50 0 0 1 370 292 V450 Z" fill="#f8dc8a" stroke="#5b3a36" stroke-width="5" stroke-linejoin="round"></path>
+    <rect x="288" y="352" width="64" height="80" rx="8" fill="none" stroke="#e8b27a" stroke-width="4"></rect>
+    <circle cx="300" cy="306" r="5.5" fill="#3f2622"></circle>
+    <circle cx="340" cy="306" r="5.5" fill="#3f2622"></circle>
+    <circle cx="298" cy="304" r="1.8" fill="#fff"></circle>
+    <circle cx="338" cy="304" r="1.8" fill="#fff"></circle>
+    <ellipse cx="286" cy="322" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <ellipse cx="354" cy="322" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <path d="M309 320 Q320 334 331 320" fill="none" stroke="#3f2622" stroke-width="3.5" stroke-linecap="round"></path>
+    <circle cx="359" cy="396" r="5.5" fill="#ee8aa0" stroke="#5b3a36" stroke-width="3"></circle>
+
+    <sc-for list="{{blooms}}" as="c" hint-placeholder-count="20">
+      <circle cx="{{c.x}}" cy="{{c.y}}" r="{{c.r}}" fill="{{c.f}}" stroke="#5b3a36" stroke-width="2.5"></circle>
+    </sc-for>
+  </svg>
+  <a class="door" href="Arrive.dc.html" aria-label="{{t.door}}" style="position:absolute;left:182px;top:352px;width:58px;height:122px;border-radius:30px 30px 0 0;z-index:4"></a>
+  <div style="position:absolute;left:292px;top:446px;width:84px;height:84px;box-sizing:border-box;border-radius:50%;border:3px solid #b8456a;box-shadow:inset 0 0 0 4px #fbf3e6, inset 0 0 0 6px #b8456a;transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b8456a;text-align:center;z-index:4">
+    <div style="font-family:'Jua',sans-serif;font-size:22px;line-height:1">열림</div>
+    <div style="font-family:'DM Mono',monospace;font-size:9px;line-height:1.4;letter-spacing:0.12em">{{t.stampOpen}}</div>
+  </div>
+  <svg width="120" height="120" viewBox="0 0 140 140" style="position:absolute;left:22px;top:520px;transform:rotate(-6deg);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 0 rgba(91,58,54,0.22))" role="img" aria-label="Ppang-i, the bun mascot">
+    <circle cx="22" cy="94" r="11" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></circle>
+    <circle cx="118" cy="94" r="11" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></circle>
+    <ellipse cx="70" cy="82" rx="54" ry="50" fill="#f8dc8a" stroke="#5b3a36" stroke-width="4"></ellipse>
+    <path d="M34 114 Q70 134 106 114" fill="none" stroke="#e8b27a" stroke-width="4" stroke-linecap="round"></path>
+    <path d="M44 48 Q70 30 96 48" fill="none" stroke="#fff7d8" stroke-width="5" stroke-linecap="round" opacity="0.9"></path>
+    <path d="M70 32 C52 14 40 24 46 38 C52 46 62 40 70 32 Z" fill="#f4a3b4" stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round"></path>
+    <path d="M70 32 C88 14 100 24 94 38 C88 46 78 40 70 32 Z" fill="#f4a3b4" stroke="#5b3a36" stroke-width="3.5" stroke-linejoin="round"></path>
+    <circle cx="70" cy="34" r="6.5" fill="#ee8aa0" stroke="#5b3a36" stroke-width="3"></circle>
+    <circle cx="52" cy="80" r="6.5" fill="#3f2622"></circle>
+    <circle cx="88" cy="80" r="6.5" fill="#3f2622"></circle>
+    <circle cx="50" cy="78" r="2.2" fill="#fff"></circle>
+    <circle cx="86" cy="78" r="2.2" fill="#fff"></circle>
+    <ellipse cx="38" cy="94" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <ellipse cx="102" cy="94" rx="8" ry="5" fill="#f4a3b4"></ellipse>
+    <path d="M62 92 Q70 101 78 92" fill="none" stroke="#3f2622" stroke-width="3.5" stroke-linecap="round"></path>
+  </svg>
+  <div style="position:absolute;left:132px;top:540px;transform:rotate(-4deg);background:#fff;border:3px solid #5b3a36;border-radius:16px;padding:4px 14px;box-shadow:0 4px 0 #5b3a36;font-family:'Jua',sans-serif;font-size:22px;line-height:1.2">안녕!</div>
+  <div style="position:absolute;left:140px;top:596px;transform:rotate(-4deg);font-family:'Caveat',cursive;font-weight:700;font-size:24px;line-height:1.1;color:#b8456a">{{t.knock1}}<br>{{t.knock2}}</div>
+  <a class="press" href="Arrive.dc.html" style="position:absolute;left:30px;top:716px;width:330px;height:60px;box-sizing:border-box;border:3px solid #5b3a36;border-radius:999px;box-shadow:0 5px 0 #5b3a36;font-family:'Fredoka',sans-serif;font-weight:700;color:#3f2622;cursor:pointer;background:#f4a3b4;display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px">{{t.cta}}
+    <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13"></path><path d="M11 5l5 5-5 5"></path></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PK = 'ppangeul.';
+function getPref(k, d) {
+  try { const v = window.localStorage.getItem(PK + k); if (v !== null && v !== '') return v; } catch (e) {}
+  return d;
+}
+function setPref(k, v) {
+  try { window.localStorage.setItem(PK + k, String(v)); } catch (e) {}
+}
+function langBits(self) {
+  const lang = (self.state && self.state.lang) || getPref('lang', 'en');
+  const isId = lang === 'id';
+  return {
+    lang, isId, isEn: !isId,
+    setEn: () => { setPref('lang', 'en'); self.setState({ lang: 'en' }); },
+    setId: () => { setPref('lang', 'id'); self.setState({ lang: 'id' }); },
+    enBg: isId ? 'transparent' : '#fbf3e6', enFg: isId ? '#fbf3e6' : '#5b3a36',
+    idBg: isId ? '#fbf3e6' : 'transparent', idFg: isId ? '#5b3a36' : '#fbf3e6'
+  };
+}
+function bakedCount() {
+  let m = {};
+  try { m = JSON.parse(getPref('seen', '{}')) || {}; } catch (e) {}
+  return ((m[0] || []).length) + ((m[1] || []).length);
+}
+const T = {
+  en: {
+    counter: '■ 0 / 40 LETTERS BAKED',
+    def: 'hangul, freshly baked',
+    tagline: "Come in! Let's learn to read Hangul again, one pastry at a time.",
+    vowels: 'VOWELS', consonants: 'CONSONANTS',
+    door: 'Open the door', cta: 'Open the door',
+    stampOpen: 'OPEN · 2026',
+    knock1: 'knock knock,', knock2: 'the door is smiling'
+  },
+  id: {
+    counter: '■ 0 / 40 HURUF DIPANGGANG',
+    def: 'hangul, baru keluar dari oven',
+    tagline: 'Ayo masuk! Kita belajar baca Hangul lagi, satu kue demi satu kue.',
+    vowels: 'VOKAL', consonants: 'KONSONAN',
+    door: 'Buka pintunya', cta: 'Buka pintunya',
+    stampOpen: 'BUKA · 2026',
+    knock1: 'tok tok,', knock2: 'pintunya tersenyum'
+  }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const petals = ['#f4a3b4', '#fff6e8', '#f8dc8a', '#f7c9d2', '#d9c8ee', '#fbd5a8'];
+    const leaves = [];
+    const flowers = [];
+    const jit = (i) => Math.sin(i * 12.9898) * 0.5;
+    let n = 0;
+    const add = (cx, cy, r) => {
+      leaves.push({ x: cx - r * 0.95, y: cy + r * 0.75, r: r * 0.5, f: '#b9d7a0' });
+      leaves.push({ x: cx + r * 0.95, y: cy + r * 0.7, r: r * 0.45, f: '#cfe4bb' });
+      const col = petals[n % petals.length];
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
+        flowers.push({ x: cx + Math.cos(a) * r * 0.62, y: cy + Math.sin(a) * r * 0.62, r: r * 0.5, f: col });
+      }
+      flowers.push({ x: cx, y: cy, r: r * 0.3, f: '#f8dc8a' });
+      n++;
+    };
+    for (let x = 134; x <= 506; x += 38) add(x, 18 + jit(n) * 6, 12 + (n % 3));
+    for (let y = 156; y <= 440; y += 42) {
+      add(38 + jit(n) * 3, y, 12 + (n % 3));
+      add(602 + jit(n + 5) * 3, y + 12, 12 + (n % 2) * 2);
+    }
+    for (let x = 88; x <= 222; x += 28) add(x, 384 + jit(n) * 4, 11 + (n % 3));
+    for (let x = 418; x <= 552; x += 28) add(x, 384 + jit(n) * 4, 11 + (n % 3));
+
+    const awning = [];
+    const w = 72.5;
+    for (let i = 0; i < 8; i++) {
+      const x0 = 30 + i * w;
+      awning.push({
+        d: 'M' + x0 + ' 140 L' + (x0 + w) + ' 140 L' + (x0 + w) + ' 190 A' + (w / 2) + ' ' + (w / 2) + ' 0 0 1 ' + x0 + ' 190 Z',
+        f: i % 2 === 0 ? '#f4a3b4' : '#fff6e8'
+      });
+    }
+    const LB = langBits(this);
+    return Object.assign({ blooms: leaves.concat(flowers), awning, t: T[LB.lang], counter: T[LB.lang].counter.replace('0 /', bakedCount() + ' /') }, LB);
+  }
+}
+</script>
+</body>
+</html>
