@@ -86,6 +86,8 @@ var PP = (function () {
       if (w) {
         var v = lookup(scope, w[1]);
         if (v == null) continue;
+        // booleans: false drops the attribute (disabled, hidden…), true leaves it bare; aria-* keeps "true"/"false"
+        if (typeof v === 'boolean' && name.indexOf('aria-') !== 0) { if (!v) continue; v = ''; }
         val = String(v);
       } else if (val.indexOf('{{') >= 0) {
         val = interp(val, scope);
@@ -224,7 +226,29 @@ var PP = (function () {
     go();
   }
 
-  return { start: start, render: render };
+  // a full-screen picture outside the scaled stage, so it can be long-pressed into Photos / Gallery
+  function lightbox(url, hint, closeLabel, fileName) {
+    var box = document.createElement('div');
+    box.className = 'pp-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    var img = document.createElement('img'); img.src = url; img.alt = fileName || 'reward card';
+    var p = document.createElement('p'); p.textContent = hint || '';
+    var row = document.createElement('div'); row.className = 'pp-lb-row';
+    var dl = document.createElement('a'); dl.href = url; dl.download = fileName || 'ppangeul-reward.png'; dl.textContent = '↓ PNG';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = closeLabel || 'Close';
+    row.appendChild(dl); row.appendChild(x);
+    box.appendChild(img); box.appendChild(p); box.appendChild(row);
+    var close = function () { box.remove(); document.removeEventListener('keydown', esc); };
+    var esc = function (e) { if (e.key === 'Escape') close(); };
+    x.onclick = close;
+    box.onclick = function (e) { if (e.target === box) close(); };
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(box);
+    x.focus();
+  }
+
+  return { start: start, render: render, lightbox: lightbox };
 })();
 
 var SCREEN_TITLES = { Main: 'The Street', Arrive: 'Arrival Card', Inside: 'Inside the Shop', Lesson: 'Lesson Tray', Quiz: 'Taste Test', Reward: 'Reward Room' };

@@ -295,6 +295,7 @@ const CAKES = [
   { key: 'tiered', en: 'Three-tier cake', ko: '3단 케이크' }
 ];
 const DEFAULT_EARNED = '';
+const CARD = { sig: '', busy: '', file: null, url: '' };
 const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
@@ -424,7 +425,9 @@ const T = {
     making: 'Baking your card…',
     saved: 'Saved! Check your Downloads or Gallery.',
     shared: 'Shared!',
-    failed: 'Could not export in this preview. Try it on the live site.'
+    failed: 'Could not bake the card. Please try again.',
+    holdHint: 'Press and hold the picture, then choose Save to Photos.',
+    close: 'Close'
   },
   id: {
     back: '← KEMBALI KE ETALASE',
@@ -447,7 +450,9 @@ const T = {
     making: 'Memanggang kartumu…',
     saved: 'Tersimpan! Cek Unduhan atau Galeri.',
     shared: 'Terbagikan!',
-    failed: 'Belum bisa diekspor di preview ini. Coba di situs aslinya.'
+    failed: 'Kartunya gagal dibuat. Coba lagi ya.',
+    holdHint: 'Tekan lama gambarnya, lalu pilih Simpan ke Foto.',
+    close: 'Tutup'
   }
 };
 
@@ -518,31 +523,54 @@ class Component extends DCLogic {
       ctaHref: earned ? 'Inside.dc.html' : 'Quiz.dc.html',
       ctaLabel: earned ? t0.ctaOn : t0.ctaOff
     };
-    const doExport = async (mode) => {
+    // The PNG is baked ahead of time, so Share can open the share sheet straight from the tap
+    // (phones refuse a share sheet that opens after a long wait).
+    const sig = earned ? [idx, lang, name, dateStr].join('|') : '';
+    if (earned && CARD.sig !== sig && CARD.busy !== sig) {
+      CARD.busy = sig;
+      const d = {
+        key: cake.key, name: cake.en, ko: cake.ko, lvN, q: L.q, meta: sel.meta, message, sign: sel.sign,
+        shopName: t0.shopName, lblShop: t0.lblShop, lblLevel: t0.lblLevel, lblDate: t0.lblDate, levelInfo, dateStr
+      };
+      setTimeout(() => {
+        renderCardPng(d).then((blob) => {
+          if (!blob || CARD.busy !== sig) return;
+          if (CARD.url) URL.revokeObjectURL(CARD.url);
+          CARD.sig = sig; CARD.busy = '';
+          CARD.file = new File([blob], 'ppangeul-reward-' + cake.key + '.png', { type: 'image/png' });
+          CARD.url = URL.createObjectURL(blob);
+          this.setState({ ready: sig });
+        }).catch(() => { CARD.busy = ''; this.setState({ status: t0.failed }); });
+      }, 0);
+    }
+    const ready = earned && CARD.sig === sig;
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const download = () => {
+      const a = document.createElement('a');
+      a.href = CARD.url; a.download = CARD.file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      this.setState({ status: t0.saved });
+    };
+    const keep = () => {
+      // phones: show the picture so it can be long-pressed into Photos / Gallery
+      if (touch && window.PP && PP.lightbox) { PP.lightbox(CARD.url, t0.holdHint, t0.close, CARD.file.name); this.setState({ status: '' }); }
+      else download();
+    };
+    const doShare = () => {
       if (!earned) return;
-      this.setState({ status: t0.making });
-      try {
-        const blob = await renderCardPng({
-          key: cake.key, name: cake.en, ko: cake.ko, lvN, q: L.q, meta: sel.meta, message, sign: sel.sign,
-          shopName: t0.shopName, lblShop: t0.lblShop, lblLevel: t0.lblLevel, lblDate: t0.lblDate, levelInfo, dateStr
-        });
-        if (!blob) throw new Error('no blob');
-        const file = new File([blob], 'ppangeul-reward-' + cake.key + '.png', { type: 'image/png' });
-        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'Ppangeul Bakery', text: message });
-          this.setState({ status: t0.shared });
-          return;
-        }
-        const url = URL.createObjectURL(file);
-        const a = document.createElement('a');
-        a.href = url; a.download = file.name;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        this.setState({ status: t0.saved });
-      } catch (e) {
-        if (e && e.name === 'AbortError') { this.setState({ status: '' }); return; }
-        this.setState({ status: t0.failed });
+      if (!ready) { this.setState({ status: t0.making }); return; }
+      if (navigator.canShare && navigator.canShare({ files: [CARD.file] })) {
+        navigator.share({ files: [CARD.file], title: 'Ppangeul Bakery' })
+          .then(() => this.setState({ status: t0.shared }))
+          .catch((e) => { if (!e || e.name !== 'AbortError') keep(); });
+        return;
       }
+      keep();
+    };
+    const doSave = () => {
+      if (!earned) return;
+      if (!ready) { this.setState({ status: t0.making }); return; }
+      keep();
     };
     const t = Object.assign({}, t0, { counter: '■ ' + earnedList.length + ' / 15 REWARDS' });
     return Object.assign({
@@ -554,9 +582,9 @@ class Component extends DCLogic {
       sel,
       locked: !earned,
       shareOp: earned ? 1 : 0.4,
-      statusText: s.status || (earned ? t0.shareHint : ''),
-      share: () => doExport('share'),
-      save: () => doExport('save')
+      statusText: (earned && !ready) ? t0.making : (s.status || (earned ? t0.shareHint : '')),
+      share: doShare,
+      save: doSave
     }, LB);
   }
 }

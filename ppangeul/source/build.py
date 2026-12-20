@@ -73,6 +73,12 @@ body{min-height:100%%;display:flex;overflow-x:hidden}
 body.mobile #scaler{margin:0 auto}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+.pp-lightbox{position:fixed;inset:0;z-index:50;background:rgba(63,38,34,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box}
+.pp-lightbox img{max-width:min(92vw,520px);max-height:72vh;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-touch-callout:default;user-select:auto}
+.pp-lightbox p{margin:0;max-width:340px;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;line-height:1.35;color:#fbf3e6}
+.pp-lb-row{display:flex;gap:10px}
+.pp-lb-row a,.pp-lb-row button{font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;color:#3f2622;background:#fbf3e6;border:3px solid #5b3a36;border-radius:999px;padding:8px 18px;cursor:pointer;text-decoration:none}
+.pp-lb-row button{background:#f4a3b4}
 </style>
 </head>
 <body>

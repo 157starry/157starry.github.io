@@ -30,6 +30,12 @@ body{min-height:100%;display:flex;overflow-x:hidden}
 body.mobile #scaler{margin:0 auto}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+.pp-lightbox{position:fixed;inset:0;z-index:50;background:rgba(63,38,34,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box}
+.pp-lightbox img{max-width:min(92vw,520px);max-height:72vh;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-touch-callout:default;user-select:auto}
+.pp-lightbox p{margin:0;max-width:340px;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;line-height:1.35;color:#fbf3e6}
+.pp-lb-row{display:flex;gap:10px}
+.pp-lb-row a,.pp-lb-row button{font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;color:#3f2622;background:#fbf3e6;border:3px solid #5b3a36;border-radius:999px;padding:8px 18px;cursor:pointer;text-decoration:none}
+.pp-lb-row button{background:#f4a3b4}
 </style>
 </head>
 <body>
@@ -2171,6 +2177,7 @@ const CAKES = [
   { key: 'tiered', en: 'Three-tier cake', ko: '3단 케이크' }
 ];
 const DEFAULT_EARNED = '';
+const CARD = { sig: '', busy: '', file: null, url: '' };
 const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
@@ -2300,7 +2307,9 @@ const T = {
     making: 'Baking your card…',
     saved: 'Saved! Check your Downloads or Gallery.',
     shared: 'Shared!',
-    failed: 'Could not export in this preview. Try it on the live site.'
+    failed: 'Could not bake the card. Please try again.',
+    holdHint: 'Press and hold the picture, then choose Save to Photos.',
+    close: 'Close'
   },
   id: {
     back: '← KEMBALI KE ETALASE',
@@ -2323,7 +2332,9 @@ const T = {
     making: 'Memanggang kartumu…',
     saved: 'Tersimpan! Cek Unduhan atau Galeri.',
     shared: 'Terbagikan!',
-    failed: 'Belum bisa diekspor di preview ini. Coba di situs aslinya.'
+    failed: 'Kartunya gagal dibuat. Coba lagi ya.',
+    holdHint: 'Tekan lama gambarnya, lalu pilih Simpan ke Foto.',
+    close: 'Tutup'
   }
 };
 
@@ -2394,31 +2405,54 @@ class Component extends DCLogic {
       ctaHref: earned ? 'Inside.dc.html' : 'Quiz.dc.html',
       ctaLabel: earned ? t0.ctaOn : t0.ctaOff
     };
-    const doExport = async (mode) => {
+    // The PNG is baked ahead of time, so Share can open the share sheet straight from the tap
+    // (phones refuse a share sheet that opens after a long wait).
+    const sig = earned ? [idx, lang, name, dateStr].join('|') : '';
+    if (earned && CARD.sig !== sig && CARD.busy !== sig) {
+      CARD.busy = sig;
+      const d = {
+        key: cake.key, name: cake.en, ko: cake.ko, lvN, q: L.q, meta: sel.meta, message, sign: sel.sign,
+        shopName: t0.shopName, lblShop: t0.lblShop, lblLevel: t0.lblLevel, lblDate: t0.lblDate, levelInfo, dateStr
+      };
+      setTimeout(() => {
+        renderCardPng(d).then((blob) => {
+          if (!blob || CARD.busy !== sig) return;
+          if (CARD.url) URL.revokeObjectURL(CARD.url);
+          CARD.sig = sig; CARD.busy = '';
+          CARD.file = new File([blob], 'ppangeul-reward-' + cake.key + '.png', { type: 'image/png' });
+          CARD.url = URL.createObjectURL(blob);
+          this.setState({ ready: sig });
+        }).catch(() => { CARD.busy = ''; this.setState({ status: t0.failed }); });
+      }, 0);
+    }
+    const ready = earned && CARD.sig === sig;
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const download = () => {
+      const a = document.createElement('a');
+      a.href = CARD.url; a.download = CARD.file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      this.setState({ status: t0.saved });
+    };
+    const keep = () => {
+      // phones: show the picture so it can be long-pressed into Photos / Gallery
+      if (touch && window.PP && PP.lightbox) { PP.lightbox(CARD.url, t0.holdHint, t0.close, CARD.file.name); this.setState({ status: '' }); }
+      else download();
+    };
+    const doShare = () => {
       if (!earned) return;
-      this.setState({ status: t0.making });
-      try {
-        const blob = await renderCardPng({
-          key: cake.key, name: cake.en, ko: cake.ko, lvN, q: L.q, meta: sel.meta, message, sign: sel.sign,
-          shopName: t0.shopName, lblShop: t0.lblShop, lblLevel: t0.lblLevel, lblDate: t0.lblDate, levelInfo, dateStr
-        });
-        if (!blob) throw new Error('no blob');
-        const file = new File([blob], 'ppangeul-reward-' + cake.key + '.png', { type: 'image/png' });
-        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'Ppangeul Bakery', text: message });
-          this.setState({ status: t0.shared });
-          return;
-        }
-        const url = URL.createObjectURL(file);
-        const a = document.createElement('a');
-        a.href = url; a.download = file.name;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        this.setState({ status: t0.saved });
-      } catch (e) {
-        if (e && e.name === 'AbortError') { this.setState({ status: '' }); return; }
-        this.setState({ status: t0.failed });
+      if (!ready) { this.setState({ status: t0.making }); return; }
+      if (navigator.canShare && navigator.canShare({ files: [CARD.file] })) {
+        navigator.share({ files: [CARD.file], title: 'Ppangeul Bakery' })
+          .then(() => this.setState({ status: t0.shared }))
+          .catch((e) => { if (!e || e.name !== 'AbortError') keep(); });
+        return;
       }
+      keep();
+    };
+    const doSave = () => {
+      if (!earned) return;
+      if (!ready) { this.setState({ status: t0.making }); return; }
+      keep();
     };
     const t = Object.assign({}, t0, { counter: '■ ' + earnedList.length + ' / 15 REWARDS' });
     return Object.assign({
@@ -2430,9 +2464,9 @@ class Component extends DCLogic {
       sel,
       locked: !earned,
       shareOp: earned ? 1 : 0.4,
-      statusText: s.status || (earned ? t0.shareHint : ''),
-      share: () => doExport('share'),
-      save: () => doExport('save')
+      statusText: (earned && !ready) ? t0.making : (s.status || (earned ? t0.shareHint : '')),
+      share: doShare,
+      save: doSave
     }, LB);
   }
 }
@@ -2528,6 +2562,8 @@ var PP = (function () {
       if (w) {
         var v = lookup(scope, w[1]);
         if (v == null) continue;
+        // booleans: false drops the attribute (disabled, hidden…), true leaves it bare; aria-* keeps "true"/"false"
+        if (typeof v === 'boolean' && name.indexOf('aria-') !== 0) { if (!v) continue; v = ''; }
         val = String(v);
       } else if (val.indexOf('{{') >= 0) {
         val = interp(val, scope);
@@ -2666,7 +2702,29 @@ var PP = (function () {
     go();
   }
 
-  return { start: start, render: render };
+  // a full-screen picture outside the scaled stage, so it can be long-pressed into Photos / Gallery
+  function lightbox(url, hint, closeLabel, fileName) {
+    var box = document.createElement('div');
+    box.className = 'pp-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    var img = document.createElement('img'); img.src = url; img.alt = fileName || 'reward card';
+    var p = document.createElement('p'); p.textContent = hint || '';
+    var row = document.createElement('div'); row.className = 'pp-lb-row';
+    var dl = document.createElement('a'); dl.href = url; dl.download = fileName || 'ppangeul-reward.png'; dl.textContent = '↓ PNG';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = closeLabel || 'Close';
+    row.appendChild(dl); row.appendChild(x);
+    box.appendChild(img); box.appendChild(p); box.appendChild(row);
+    var close = function () { box.remove(); document.removeEventListener('keydown', esc); };
+    var esc = function (e) { if (e.key === 'Escape') close(); };
+    x.onclick = close;
+    box.onclick = function (e) { if (e.target === box) close(); };
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(box);
+    x.focus();
+  }
+
+  return { start: start, render: render, lightbox: lightbox };
 })();
 
 var SCREEN_TITLES = { Main: 'The Street', Arrive: 'Arrival Card', Inside: 'Inside the Shop', Lesson: 'Lesson Tray', Quiz: 'Taste Test', Reward: 'Reward Room' };
