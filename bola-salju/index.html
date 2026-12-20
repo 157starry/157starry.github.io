@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bola Salju — Starry Lab</title>
-<meta name="description" content="Bola salju Natal 3D dari Starry Lab. Ketuk bolanya, kocok saljunya, dan terima ucapan Natal dari Starry & Santa.">
+<title>Bola Salju · Snow Globe — Starry Lab</title>
+<meta name="description" content="Bola salju Natal 3D dari Starry Lab. Ketuk bolanya dan terima ucapan Natal dari Starry & Santa. A 3D Christmas snow globe: tap the glass and catch a wish from Starry & Santa.">
 <meta name="theme-color" content="#0c1233">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bola Salju · Starry Lab">
-<meta property="og:description" content="Ketuk bolanya, terima ucapan Natal dari Starry & Santa ✦">
+<meta property="og:title" content="Bola Salju · Snow Globe · Starry Lab">
+<meta property="og:description" content="Ketuk bolanya · tap the globe, and catch a Christmas wish from Starry & Santa ✦">
 <meta property="og:image" content="https://starrylight.me/bola-salju/og-image.png">
 <meta property="og:url" content="https://starrylight.me/bola-salju/">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,6 +37,7 @@ html,body{margin:0;height:100%;background:linear-gradient(180deg,#05081a 0%,#0c1
 #bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .bub{position:absolute;left:0;top:0;max-width:min(250px,60vw);padding:12px 20px;border-radius:26px;font-style:italic;font-size:clamp(15px,2.2vw,18px);line-height:1.35;text-align:center;color:#fffaf0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-wrap:balance;animation:float var(--d,7s) ease-out forwards;will-change:transform,opacity}
 .bub::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;left:calc(50% + var(--tx,0px));bottom:-16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.bub .en{display:block;margin-top:4px;font-size:.8em;opacity:.78}
 .bub.gold{background:rgba(246,216,138,.18);border-color:rgba(246,216,138,.45)}
 @keyframes float{0%{opacity:0;transform:translate(var(--x),var(--y)) translateX(-50%) scale(.6)}12%{opacity:1;transform:translate(var(--x),calc(var(--y) - 30px)) translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) - var(--rise))) translateX(-50%) scale(1.04)}}
 #hint{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);font-style:italic;font-size:15px;color:rgba(246,239,226,.55);transition:opacity .8s;pointer-events:none;white-space:nowrap}
@@ -44,24 +45,16 @@ html,body{margin:0;height:100%;background:linear-gradient(180deg,#05081a 0%,#0c1
 .back{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,3vh,32px);z-index:5;font:italic 15px Fraunces,Georgia,serif;color:rgba(246,239,226,.6);text-decoration:none;padding:10px 4px}
 .back:hover,.back:focus-visible{color:#f6d88a;text-decoration:underline;text-underline-offset:3px;outline:none}
 </style>
-<div id="stage" tabindex="0" role="button" aria-label="Bola salju 3D. Ketuk bolanya atau tekan Enter untuk memunculkan ucapan Natal, seret untuk memutar."></div>
+<div id="stage" tabindex="0" role="button" aria-label="3D snow globe. Tap the globe or press Enter for a Christmas wish, drag to turn it."></div>
 <div id="bubbles" aria-live="polite"></div>
 <a class="back" href="../lab.html">← Starry Lab</a>
-<p id="hint">ketuk bolanya ✦</p>
+<p id="hint">ketuk bolanya · tap the globe ✦</p>
 
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script>
 {
-const MESSAGES=[
-  "Starry & Santa mengucapkan Selamat Natal ✦",
-  "Semoga Natal tahun ini membawa sukacita dalam hatimu",
-  "Damai Natal menyertaimu dan keluarga",
-  "Semoga harapanmu bersinar seperti bintang di puncak pohon",
-  "Selamat Natal, semoga hangatnya sampai ke rumahmu",
-  "Terima kasih sudah mampir ke Starry Lab",
-  "Selamat Natal dan Tahun Baru ✦"
-];
+const MESSAGES=[["Starry & Santa mengucapkan Selamat Natal ✦", "Starry & Santa wish you a Merry Christmas ✦"], ["Semoga Natal tahun ini membawa sukacita dalam hatimu", "May this Christmas fill your heart with joy"], ["Damai Natal menyertaimu dan keluarga", "Christmas peace to you and your family"], ["Semoga harapanmu bersinar seperti bintang di puncak pohon", "May your hopes shine like the star on top of the tree"], ["Selamat Natal, semoga hangatnya sampai ke rumahmu", "Merry Christmas, may its warmth reach your home"], ["Terima kasih sudah mampir ke Starry Lab", "Thank you for stopping by Starry Lab"], ["Selamat Natal dan Tahun Baru ✦", "Merry Christmas and Happy New Year ✦"]];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.getElementById('stage');
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){document.getElementById('hint').textContent='browser ini belum bisa menampilkan 3D';throw e}
@@ -194,7 +187,7 @@ stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)
 stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
 function tap(){agit=1;shakeT=reduce?0:0.5;hint.classList.add('off');
  const top=new THREE.Vector3(0,1.05,0).project(camera);const sx=(top.x*.5+.5)*innerWidth,sy=(-top.y*.5+.5)*innerHeight;
- const b=document.createElement('div');b.className='bub'+(mi%3===0?' gold':'');b.textContent=MESSAGES[mi%MESSAGES.length];mi++;
+ const b=document.createElement('div');b.className='bub'+(mi%3===0?' gold':'');const [id,en]=MESSAGES[mi%MESSAGES.length];const bi=document.createElement('span');bi.textContent=id;const be=document.createElement('span');be.className='en';be.lang='en';be.textContent=en;b.lang='id';b.append(bi,be);mi++;
  const lane=[0,-1,1][(mi-1)%3],spread=Math.min(innerWidth*.3,270);const dx=lane*spread*0.25+(Math.random()-.5)*30;
  b.style.setProperty('--x',(sx+lane*spread)+'px');b.style.setProperty('--y',(sy-10+Math.abs(lane)*90)+'px');b.style.setProperty('--dx',dx+'px');
  b.style.setProperty('--rise',(sy*0.75+40)+'px');b.style.setProperty('--d',(6+Math.random()*2)+'s');b.style.setProperty('--tx',(-dx*.08)+'px');

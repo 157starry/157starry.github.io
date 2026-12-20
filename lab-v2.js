@@ -400,6 +400,88 @@ window.LAB_WORLDS = (function () {
     },
   });
 
+  // Bola Salju — a little snow globe on a snowy hill; tap the glass to shake it and catch a wish
+  const SG_WISH = [["Starry & Santa mengucapkan Selamat Natal ✦", "Starry & Santa wish you a Merry Christmas ✦"], ["Semoga Natal tahun ini membawa sukacita dalam hatimu", "May this Christmas fill your heart with joy"], ["Damai Natal menyertaimu dan keluarga", "Christmas peace to you and your family"], ["Semoga harapanmu bersinar seperti bintang di puncak pohon", "May your hopes shine like the star on top of the tree"], ["Selamat Natal, semoga hangatnya sampai ke rumahmu", "Merry Christmas, may its warmth reach your home"], ["Selamat Natal dan Tahun Baru ✦", "Merry Christmas and Happy New Year ✦"]];
+  const SG_TREE = (x) => `<g transform="translate(${x} 0)"><rect x="-4" y="222" width="8" height="8" fill="#6b4423"/><path d="M0 168 L-20 196 L20 196 Z M0 182 L-25 212 L25 212 Z M0 196 L-30 228 L30 228 Z" fill="#2f7a4e"/><path d="M0 196 L-30 228 L30 228 Z" fill="#256340"/><path d="M0 157 l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7-5.5-4.5 7-.5z" fill="#f3c24f" class="sg-star"/><circle cx="-8" cy="190" r="2.6" fill="#c8312b"/><circle cx="9" cy="205" r="2.6" fill="#e7b649"/><circle cx="-12" cy="219" r="2.6" fill="#3c67c9"/><circle cx="12" cy="222" r="2.2" fill="#ffd36b" class="sg-tw"/><circle cx="4" cy="186" r="2.2" fill="#ffd36b" class="sg-tw"/><circle cx="-4" cy="210" r="2.2" fill="#ffd36b" class="sg-tw"/></g>`;
+  const SG_GIFT = (x, w, h, c) => `<g><rect x="${x - w / 2}" y="${236 - h}" width="${w}" height="${h}" rx="1.5" fill="${c}"/><rect x="${x - 2}" y="${236 - h}" width="4" height="${h}" fill="#e7b649"/><path d="M${x} ${236 - h} q-7 -7 -8 0 q4 3 8 0 q7 -7 8 0 q-4 3 -8 0" fill="none" stroke="#e7b649" stroke-width="2"/></g>`;
+  const SG_SVG = `<defs><clipPath id="sgclip"><circle cx="300" cy="148" r="104"/></clipPath><radialGradient id="sgglass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9e3ff" stop-opacity=".22"/><stop offset=".7" stop-color="#8ea2e0" stop-opacity=".1"/><stop offset="1" stop-color="#c9d6ff" stop-opacity=".28"/></radialGradient></defs>
+    <ellipse cx="300" cy="328" rx="118" ry="9" fill="#8e9ac4" opacity=".45"/>
+    <g class="sg-globe" tabindex="0" role="button" aria-label="shake the snow globe">
+      <circle cx="300" cy="148" r="105" fill="#1e2858"/>
+      <g clip-path="url(#sgclip)">
+        ${SG_TREE(232)}${SG_TREE(368)}
+        <ellipse cx="300" cy="244" rx="112" ry="22" fill="#eef1f8"/>
+        ${SG_GIFT(262, 18, 16, "#c8312b")}${SG_GIFT(210, 14, 12, "#d8342c")}${SG_GIFT(338, 18, 16, "#c8312b")}${SG_GIFT(390, 14, 17, "#d8342c")}
+        <g class="sg-santa">
+          <ellipse cx="290" cy="236" rx="8" ry="5" fill="#1d1a1c"/><ellipse cx="310" cy="236" rx="8" ry="5" fill="#1d1a1c"/>
+          <rect x="283" y="218" width="13" height="16" fill="#d8342c"/><rect x="304" y="218" width="13" height="16" fill="#d8342c"/>
+          <g class="sg-arm l"><rect x="257" y="166" width="12" height="30" rx="6" fill="#d8342c" transform="rotate(-38 270 196)"/><circle cx="252" cy="170" r="7" fill="#1d1a1c"/></g>
+          <g class="sg-arm r"><rect x="331" y="166" width="12" height="30" rx="6" fill="#d8342c" transform="rotate(38 330 196)"/><circle cx="348" cy="170" r="7" fill="#1d1a1c"/></g>
+          <ellipse cx="300" cy="200" rx="33" ry="30" fill="#d8342c"/>
+          <rect x="296" y="174" width="8" height="40" rx="3" fill="#fff"/>
+          <rect x="267" y="198" width="66" height="9" fill="#1d1a1c"/><rect x="293" y="196" width="14" height="13" rx="2" fill="none" stroke="#e7b649" stroke-width="2.5"/>
+          <ellipse cx="300" cy="226" rx="31" ry="6" fill="#fff"/>
+          <circle cx="300" cy="158" r="21" fill="#f2c9a8"/>
+          <path d="M280 160 q20 38 40 0 q-6 6 -20 6 q-14 0 -20 -6z" fill="#fff"/>
+          <ellipse cx="294" cy="164" rx="7" ry="4" fill="#fff"/><ellipse cx="306" cy="164" rx="7" ry="4" fill="#fff"/>
+          <circle cx="300" cy="160" r="3.2" fill="#f0a890"/>
+          <path d="M290 152 q3 -3 6 0 M304 152 q3 -3 6 0" stroke="#1d1a1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="286" cy="159" rx="3.5" ry="2.2" fill="#f19a8e"/><ellipse cx="314" cy="159" rx="3.5" ry="2.2" fill="#f19a8e"/>
+          <path d="M281 142 Q300 108 326 124 L318 142 Z" fill="#d8342c"/><rect x="278" y="138" width="44" height="9" rx="4.5" fill="#fff"/><circle cx="327" cy="123" r="5.5" fill="#fff"/>
+        </g>
+      </g>
+      <circle cx="300" cy="148" r="105" fill="url(#sgglass)" stroke="#dbe4ff" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M222 108 A88 88 0 0 1 282 62" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".35"/>
+      <g class="sg-sack">
+        <path d="M218 262 Q200 274 199 292 Q198 318 236 326 Q300 336 364 326 Q402 318 401 292 Q400 274 382 262 Z" fill="#c8312b"/>
+        <path d="M214 264 Q300 284 386 264" stroke="#d9a441" stroke-width="5" fill="none" stroke-linecap="round"/>
+        ${Array.from({ length: 11 }, (_, i) => `<circle cx="${210 + i * 18}" cy="${252 + Math.abs(5 - i) * .6}" r="11" fill="#a82620"/>`).join("")}
+        <ellipse cx="287" cy="276" rx="12" ry="6" fill="none" stroke="#e1ad49" stroke-width="4" transform="rotate(-15 287 276)"/><ellipse cx="313" cy="276" rx="12" ry="6" fill="none" stroke="#e1ad49" stroke-width="4" transform="rotate(15 313 276)"/><circle cx="300" cy="278" r="4.5" fill="#e7b649"/>
+        <path d="M297 282 l-5 24 M303 282 l6 24" stroke="#d9a441" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="232" cy="300" r="3.5" fill="#fff"/><circle cx="372" cy="298" r="3.5" fill="#fff"/><circle cx="258" cy="318" r="3" fill="#fff"/><circle cx="346" cy="318" r="3" fill="#fff"/>
+      </g>
+    </g>`;
+  W.push({
+    test: (p) => /bola.?salju|snow.?globe/i.test(p.name + " " + p.url), cls: "w-snow", sticker: ["merry ✧", "pink"],
+    html: (p) => `<div class="sg-hill"></div><canvas aria-hidden="true"></canvas>
+      <div class="sg-wrap">${svg("0 0 600 340", SG_SVG)}</div>
+      <span class="sg-bub" aria-live="polite"></span>
+      <div class="sg-hint">tap the glass ✧</div>
+      ${p.url ? `<a class="ask" href="${p.url}" target="_blank" rel="noopener">shake it in 3D ↗</a>` : ""}`,
+    init(el) {
+      const g = el.querySelector(".sg-globe"), bub = el.querySelector(".sg-bub"), hint = el.querySelector(".sg-hint");
+      let agit = 0, k = 0, S = 1, ox = 0, oy = 0, t;
+      const IN = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.28, r: Math.sqrt(Math.random()) * 92, y: Math.random(), v: .03 + Math.random() * .05, s: .8 + Math.random() * 1.4, gold: Math.random() < .2 }));
+      const OUT = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), v: .02 + Math.random() * .04, s: .6 + Math.random() * 1.2 }));
+      cardCanvas(el, {
+        resize(w, h) { S = Math.min(w / 600, h / 340); ox = (w - 600 * S) / 2; oy = (h - 340 * S) / 2; },
+        frame(c, w, h, dt, ts) {
+          c.clearRect(0, 0, w, h); agit *= Math.pow(.3, dt);
+          c.fillStyle = "rgba(255,255,255,.75)";
+          OUT.forEach((f) => { f.y += dt * f.v; f.x += Math.sin(ts + f.s * 9) * dt * .004; if (f.y > 1) { f.y = 0; f.x = Math.random(); } c.beginPath(); c.arc(f.x * w, f.y * h, f.s, 0, 7); c.fill(); });
+          const cx = ox + 300 * S, cy = oy + 148 * S;
+          IN.forEach((f) => {
+            f.a += dt * (.25 + agit * 4) * (f.s * .4); f.y += dt * f.v * (1 - agit * .7) - dt * agit * Math.sin(f.a * 2) * .5;
+            if (f.y > 1 || f.y < 0) { f.y = agit > .2 ? Math.random() : 0; }
+            const yy = -88 + f.y * 172, lim = Math.sqrt(Math.max(0, 92 * 92 - yy * yy)), rr = Math.min(f.r, lim);
+            c.fillStyle = f.gold ? "rgba(255,221,140,.95)" : "rgba(255,255,255,.95)";
+            c.beginPath(); c.arc(cx + Math.cos(f.a) * rr * S, cy + yy * S, f.s * S * 1.4, 0, 7); c.fill();
+          });
+        },
+      });
+      const shake = () => {
+        agit = 1; hint.classList.add("off");
+        g.classList.remove("shake"); void g.getBBox(); g.classList.add("shake");
+        const [id, en] = SG_WISH[k++ % SG_WISH.length]; bub.textContent = id; const e2 = document.createElement("span"); e2.className = "en"; e2.lang = "en"; e2.textContent = en; bub.lang = "id"; bub.appendChild(e2);
+        bub.classList.remove("on"); void bub.offsetWidth; bub.classList.add("on");
+        clearTimeout(t); t = setTimeout(() => bub.classList.remove("on"), 3400);
+      };
+      g.addEventListener("click", shake);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shake(); } });
+    },
+  });
+
+const SANTAHAT = svg("0 0 60 50", `<path d="M8 38 Q22 2 50 14 L44 38 Z" fill="#D8342C" stroke="#3A2A2E" stroke-width="1.8" stroke-linejoin="round"/><rect x="4" y="34" width="46" height="12" rx="6" fill="#fff" stroke="#3A2A2E" stroke-width="1.8"/><circle cx="51" cy="13" r="6" fill="#fff" stroke="#3A2A2E" stroke-width="1.8"/>`);
   // where each character sits: [world test, svg, css position]
   const PEEKS = [
     [/tabula|gardenia/i, BUNNY, "right:22px;top:-26px;width:58px;height:58px"],
@@ -409,6 +491,7 @@ window.LAB_WORLDS = (function () {
     [/song.?of.?the.?day|\/song\/?$|starry ?·? ?song/i, STARRY, "right:16px;top:-50px;width:56px;height:76px"],
     [/parallel|paralel|dunia.?paralel/i, PORTAL, "right:20px;top:-26px;width:54px;height:54px"],
     [/ppangeul|ppang.?geul|hangul ?bakery/i, PPANGI, "right:20px;top:-30px;width:60px;height:60px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)"],
+    [/bola.?salju|snow.?globe/i, SANTAHAT, "right:24px;top:-24px;width:54px;height:46px;transform:rotate(12deg)"],
     [/starpal/i, PIXCAT, "right:24px;top:-18px;width:44px;height:34px"],
   ];
   return {
