@@ -497,6 +497,7 @@ const SANTAHAT = svg("0 0 60 50", `<path d="M8 38 Q22 2 50 14 L44 38 Z" fill="#D
   return {
     find: (p) => W.find((w) => w.test(p)),
     wake: (card) => wakers.forEach(([el, start]) => { if (card.contains(el)) start(); }),
+    char: (p) => { const k = PEEKS.find(([re]) => re.test(p.name + " " + p.url)); return k ? k[1] : ""; },
     peek: (p) => { const k = PEEKS.find(([re]) => re.test(p.name + " " + p.url)); return k ? `<span class="peek" style="${k[2]}">${k[1]}</span>` : ""; },
   };
 })();
