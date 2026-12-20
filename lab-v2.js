@@ -19,7 +19,7 @@ window.LAB_WORLDS = (function () {
 
   // Merry Christmas.txt — a terminal that types the tree
   W.push({
-    test: (p) => /christmas/i.test(p.name + p.url), cls: "w-term", sticker: ["seasonal ✧", "pink"],
+    test: (p) => /christmas/i.test(p.name + p.url) && !/snow.?globe|bola.?salju/i.test(p.name + " " + p.url), cls: "w-term", sticker: ["seasonal ✧", "pink"],
     why: "Every December I want to send something to my friends that isn't a sticker. So I typed them a whole sky, one character at a time.",
     html: () => `<div class="bar"><i></i><i></i><i></i><span>merry_christmas.txt</span></div><pre><span class="tree" data-tree></span><span class="msg" data-msg></span></pre><button class="run" type="button">▶ run again</button>`,
     init(el) {
