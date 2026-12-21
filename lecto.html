@@ -30,8 +30,103 @@
 
     /* ===== Verbum Diei ===== */
     .vlede{font-family:var(--hand);font-size:25px;color:var(--mauve);margin:2px 0 6px}
+    /* month folders (Dec 2026): the wall opens as a shelf of month folders; open one to see its notes */
+    .vfolders.shelf{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:40px 28px;padding:34px 8px 16px}
+    .vfolders.shelf ~ .notes{display:none}
+    .vshelf-hint{flex-basis:100%;text-align:center;font-family:var(--hand);font-size:22px;color:var(--mauve);margin:-14px 0 -6px}
+    .vfold{--fc:#F6D3DC;position:relative;flex:none;width:224px;height:178px;padding:0;text-align:left;color:var(--ink);transform:rotate(var(--r,0deg));
+      transition:transform .35s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 14px 16px rgba(58,42,46,.16)) drop-shadow(0 2px 2px rgba(58,42,46,.10))}
+    .vfold > span{position:absolute}
+    /* back panel + its tab */
+    .vfold .fback{inset:16px 0 0 0;border-radius:4px 14px 14px 14px;background:var(--fc);filter:brightness(.92) saturate(1.1)}
+    .vfold .ftab{position:absolute;left:0;top:-16px;height:18px;padding:3px 16px 0 12px;border-radius:9px 14px 0 0;background:var(--fc);
+      font-family:var(--sans);font-size:9px;letter-spacing:.2em;color:var(--mauve-d);white-space:nowrap}
+    /* plain sheets peeking out */
+    .vfold .fpaper{left:16px;right:20px;top:26px;height:96px;border-radius:3px;background:#FFFCF7;box-shadow:0 1px 3px rgba(58,42,46,.14);
+      transform:rotate(var(--pr,2deg));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+    .vfold .fpaper.p2{left:26px;right:12px;top:32px;background:#FBF1F3;transform:rotate(calc(var(--pr,2deg) * -1.3))}
+    .vfold .fpaper.p1::after{content:"✧";position:absolute;right:9px;top:5px;font-size:11px;color:#D9B26A}
+    /* front panel: soft polka, a little lip of light on its top edge */
+    .vfold .ffront{left:0;right:0;bottom:0;height:118px;border-radius:6px 6px 14px 14px;background-color:var(--fc);
+      background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(58,42,46,.04)),radial-gradient(circle,rgba(255,255,255,.55) 1.8px,transparent 2.3px),radial-gradient(circle,rgba(255,255,255,.55) 1.8px,transparent 2.3px);
+      background-size:100% 100%,16px 16px,16px 16px;background-position:0 0,0 0,8px 8px;
+      box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 -8px 14px -10px rgba(58,42,46,.35);
+      transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+    .vfold .ffront::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(176,122,134,.4);border-radius:3px 3px 10px 10px;pointer-events:none}
+    /* paper label with a bit of washi */
+    .vfold .flabel{position:absolute;left:14px;right:58px;top:16px;padding:9px 11px 8px;background:#FFFCF6;border-radius:2px;transform:rotate(-1.2deg);
+      box-shadow:0 1px 2px rgba(58,42,46,.14),0 4px 8px -4px rgba(58,42,46,.2)}
+    .vfold .flabel::before{content:"";position:absolute;left:-8px;top:-7px;width:34px;height:13px;transform:rotate(-28deg);opacity:.9;
+      background:repeating-linear-gradient(45deg,#E4C1C7 0 5px,#F4E2E4 5px 10px)}
+    .vfold .fn{display:block;font-family:var(--serif-display);font-style:italic;font-size:19px;line-height:1.1;overflow-wrap:anywhere}
+    .vfold .fg{display:block;font-family:var(--hand);font-size:16px;line-height:1.05;color:var(--muted);margin-top:4px}
+    /* wax seal with the month's first letter */
+    .vfold .fseal{position:absolute;right:12px;bottom:14px;width:38px;height:38px;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;transform:rotate(-8deg);
+      background:radial-gradient(circle at 35% 30%,#D28A9A,#A9566B 55%,#8A3F53);box-shadow:0 2px 4px rgba(58,42,46,.35),inset 0 -3px 6px rgba(0,0,0,.18);
+      display:flex;align-items:center;justify-content:center;font-family:var(--serif-display);font-weight:700;font-size:17px;color:#FBE6EA;text-shadow:0 -1px 0 rgba(0,0,0,.25)}
+    .vfold .fseal::before{content:"";position:absolute;inset:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,236,240,.35)}
+    .vfold.all .fseal{background:radial-gradient(circle at 35% 30%,#E9CC8E,#C9A45C 55%,#9C7A3A);color:#FFF6E0}
+    /* note count, a rubber stamp on the back panel */
+    .vfold .fct{right:14px;top:22px;z-index:1;width:40px;height:40px;border:1.5px solid var(--mauve);border-radius:50%;background:rgba(255,252,247,.85);color:var(--mauve);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);font-family:var(--sans);font-size:7px;letter-spacing:.12em;text-transform:uppercase;line-height:1.1;
+      transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+    .vfold .fct b{font-family:var(--serif-display);font-size:14px;letter-spacing:0}
+    .vfold .fpaper{z-index:1}.vfold .ffront{z-index:2}.vfold .fct{z-index:3}
+    @media (hover:hover){
+      .vfold:hover{transform:rotate(0) translateY(-6px)}
+      .vfold:hover .ffront{transform:perspective(500px) rotateX(-14deg)}
+      .vfold:hover .fpaper.p1{transform:translateY(-12px) rotate(var(--pr,2deg))}
+      .vfold:hover .fpaper.p2{transform:translateY(-7px) rotate(calc(var(--pr,2deg) * -1.3))}
+      .vfold:hover .fct{transform:translateY(-6px) rotate(4deg)}
+    }
+    .vfold:focus-visible{outline:none}.vfold:focus-visible .ffront{outline:2px solid var(--mauve);outline-offset:3px}
+    .vtab:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+    /* motion: a glint that passes over each seal now and then; opening a folder lifts the seal, opens the flap, slides the papers out */
+    .vfold .fseal{transition:transform .45s ease,opacity .4s ease}
+    .vfold .fseal::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:160% 0;
+      animation:vGlint 8s ease-in-out infinite;animation-delay:var(--gd,0s)}
+    @keyframes vGlint{0%,84%{background-position:160% 0}100%{background-position:-60% 0}}
+    .vfold.opening{transform:rotate(0) translateY(-8px) scale(1.04)}
+    .vfold.opening .fseal{transform:translateY(-30px) rotate(28deg) scale(.6);opacity:0}
+    .vfold.opening .ffront{transform:perspective(500px) rotateX(-60deg);transition-duration:.5s}
+    .vfold.opening .fpaper{opacity:0;transition:transform .5s ease .08s,opacity .35s ease .22s}
+    .vfold.opening .fpaper.p1{transform:translateY(-64px) rotate(-4deg)}
+    .vfold.opening .fpaper.p2{transform:translateY(-46px) rotate(6deg)}
+    .vfold.opening .fct{transform:translateY(-14px) rotate(-6deg);opacity:0;transition:transform .4s,opacity .3s}
+    .vfolders.leaving .vfold:not(.opening),.vfolders.leaving .vshelf-hint{opacity:0;transform:translateY(12px) scale(.95);transition:opacity .35s ease,transform .35s ease}
+    .vfolders.leaving .vfold.opening{opacity:0;transition:transform .35s ease,opacity .25s ease .38s}
+    .notes.vin .note{animation:vIn .55s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--k,0) * 45ms)}
+    .vmonth.vin{animation:vIn .5s ease both}
+    @keyframes vIn{from{opacity:0;translate:0 18px}}
+    /* Athena's little owl: sits on the last folder, blinks, looks at the folder you point at */
+    .vowl{position:absolute;left:84px;top:-39px;width:50px;height:54px;z-index:4;pointer-events:none;overflow:visible}
+    .vowl .oh{transform-box:fill-box;transform-origin:50% 95%;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+    .vowl .op{transition:transform .35s ease}
+    .vowl.l .oh{transform:rotate(-13deg)}.vowl.l .op{transform:translateX(-1.6px)}
+    .vowl.r .oh{transform:rotate(13deg)}.vowl.r .op{transform:translateX(1.6px)}
+    .vowl .ol{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:owlBlink 5.5s infinite}
+    @keyframes owlBlink{0%,90%,100%{transform:scaleY(0)}93%,95%{transform:scaleY(1)}}
+    @media (prefers-reduced-motion:reduce){.vfold .fseal::after,.vowl .ol{animation:none}.notes.vin .note,.vmonth.vin{animation:none}}
+    .vfold.all{width:190px}
+    @media (prefers-reduced-motion:reduce){.vfold,.vfold *{transition:none!important}}
+    /* open: the folders fold into a strip of tabs that stays at the top while you scroll the month */
+    .vfolders.strip{position:sticky;top:10px;z-index:30;display:flex;gap:6px;align-items:center;margin:-22px 0 30px;padding:6px;overflow-x:auto;scrollbar-width:none;
+      background:rgba(251,244,243,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 1px 2px rgba(58,42,46,.08),0 10px 22px -12px rgba(58,42,46,.35)}
+    .vfolders.strip::-webkit-scrollbar{display:none}
+    .vtab{flex:none;display:inline-flex;align-items:baseline;gap:7px;border-radius:999px;padding:9px 14px;min-height:40px;color:var(--ink);white-space:nowrap;transition:background .2s}
+    .vtab .fn{font-family:var(--serif-display);font-style:italic;font-size:16px}
+    .vtab .fy{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:var(--mauve)}
+    .vtab .n{font-family:var(--sans);font-size:10px;color:var(--muted)}
+    @media (hover:hover){.vtab:hover{background:rgba(235,207,212,.55)}}
+    .vtab[aria-pressed="true"]{background:var(--fc,#EBCFD4);box-shadow:inset 0 0 0 1.5px rgba(176,122,134,.5)}
+    .vtab.close{font-family:var(--hand);font-size:19px;color:var(--mauve);padding:6px 14px;margin-right:2px;border-right:1px dashed rgba(176,122,134,.45);border-radius:999px 0 0 999px}
+    .vmonth{text-align:center;margin:-8px 0 28px}
+    .vmonth .fn{display:block;font-family:var(--serif-display);font-style:italic;font-size:clamp(30px,4vw,42px);line-height:1.05;color:var(--ink)}
+    .vmonth .fg{display:block;font-family:var(--hand);font-size:20px;color:var(--mauve);margin-top:4px}
+    @media (max-width:560px){.vfolders.shelf{gap:30px 12px}.vfold,.vfold.all{width:calc(50% - 8px);height:164px}.vfold .flabel{right:12px;top:12px}.vfold .fn{font-size:16px}.vfold .fg{font-size:14px}.vfold .fseal{width:32px;height:32px;font-size:14px;right:8px;bottom:9px}.vfold .ffront{height:112px}}
     .vwall{position:relative;isolation:isolate;padding:40px 20px 54px}
-    .vwall{background:linear-gradient(180deg,#F8E3E9 0%,#F2E5F2 50%,#E9EEF5 100%);border-radius:26px;overflow:hidden}
+    .vwall{background:linear-gradient(180deg,#F8E3E9 0%,#F2E5F2 50%,#E9EEF5 100%);border-radius:26px;overflow:hidden;overflow:clip}
     .vwall .note{filter:drop-shadow(0 10px 16px rgba(58,42,46,.10))}
     .vwall::before{content:"";position:absolute;inset:-20px;z-index:-1;opacity:.2;pointer-events:none;animation:vSway 9s ease-in-out infinite alternate;
       background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><g fill='none' stroke-width='2.2' stroke-linecap='round'><path d='M15 0q8 22.5 0 45t0 45t0 45t0 45' stroke='%23E6A3B2'/><path d='M50 0q-8 22.5 0 45t0 45t0 45t0 45' stroke='%23B07A86'/><path d='M85 0q8 22.5 0 45t0 45t0 45t0 45' stroke='%2399B48A'/><path d='M120 0q-8 22.5 0 45t0 45t0 45t0 45' stroke='%2396B6D6'/></g></svg>") 0 0/140px 180px}
@@ -543,7 +638,7 @@
     </section>
     <section id="verbumView" hidden>
       <p class="vlede">Little thoughts, left unpolished.</p>
-      <div class="vwall"><div class="vbg" aria-hidden="true"><span class="blob" style="background:#F2B6C4;left:8%;top:3%;animation-delay:-0s"></span><span class="blob" style="background:#CEC2EE;left:62%;top:6%;animation-delay:-3s"></span><span class="blob" style="background:#BBD5EC;left:95%;top:14%;animation-delay:-6s"></span><span class="blob" style="background:#D2E4C3;left:30%;top:20%;animation-delay:-9s"></span><span class="blob" style="background:#F2B6C4;left:80%;top:30%;animation-delay:-12s"></span><span class="blob" style="background:#CEC2EE;left:5%;top:38%;animation-delay:-15s"></span><span class="blob" style="background:#BBD5EC;left:52%;top:44%;animation-delay:-1s"></span><span class="blob" style="background:#D2E4C3;left:92%;top:55%;animation-delay:-4s"></span><span class="blob" style="background:#F2B6C4;left:22%;top:62%;animation-delay:-7s"></span><span class="blob" style="background:#CEC2EE;left:70%;top:70%;animation-delay:-10s"></span><span class="blob" style="background:#BBD5EC;left:8%;top:82%;animation-delay:-13s"></span><span class="blob" style="background:#D2E4C3;left:48%;top:90%;animation-delay:-16s"></span><span class="blob" style="background:#F2B6C4;left:90%;top:96%;animation-delay:-2s"></span><span class="tw" style="left:6%;top:3%;animation-delay:0.0s">✦</span><span class="tw" style="left:44%;top:2%;animation-delay:0.5s;--twc:#C48A98">✧</span><span class="tw" style="left:91%;top:8%;animation-delay:0.9s">✦</span><span class="tw" style="left:24%;top:14%;animation-delay:1.4s">✧</span><span class="tw" style="left:70%;top:18%;animation-delay:1.8s;--twc:#C48A98">✦</span><span class="tw" style="left:12%;top:27%;animation-delay:2.2s">✧</span><span class="tw" style="left:86%;top:31%;animation-delay:2.7s">✦</span><span class="tw" style="left:38%;top:37%;animation-delay:3.1s;--twc:#C48A98">✧</span><span class="tw" style="left:60%;top:45%;animation-delay:0.4s">✦</span><span class="tw" style="left:8%;top:52%;animation-delay:0.8s">✧</span><span class="tw" style="left:93%;top:58%;animation-delay:1.3s;--twc:#C48A98">✦</span><span class="tw" style="left:30%;top:64%;animation-delay:1.8s">✧</span><span class="tw" style="left:74%;top:69%;animation-delay:2.2s">✦</span><span class="tw" style="left:16%;top:77%;animation-delay:2.7s;--twc:#C48A98">✧</span><span class="tw" style="left:55%;top:82%;animation-delay:3.1s">✦</span><span class="tw" style="left:88%;top:86%;animation-delay:0.3s">✧</span><span class="tw" style="left:36%;top:93%;animation-delay:0.8s;--twc:#C48A98">✦</span><span class="tw" style="left:66%;top:97%;animation-delay:1.2s">✧</span></div><div class="notes" id="notes"><div class="sk-wrap" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div></div>
+      <div class="vwall"><div class="vbg" aria-hidden="true"><span class="blob" style="background:#F2B6C4;left:8%;top:3%;animation-delay:-0s"></span><span class="blob" style="background:#CEC2EE;left:62%;top:6%;animation-delay:-3s"></span><span class="blob" style="background:#BBD5EC;left:95%;top:14%;animation-delay:-6s"></span><span class="blob" style="background:#D2E4C3;left:30%;top:20%;animation-delay:-9s"></span><span class="blob" style="background:#F2B6C4;left:80%;top:30%;animation-delay:-12s"></span><span class="blob" style="background:#CEC2EE;left:5%;top:38%;animation-delay:-15s"></span><span class="blob" style="background:#BBD5EC;left:52%;top:44%;animation-delay:-1s"></span><span class="blob" style="background:#D2E4C3;left:92%;top:55%;animation-delay:-4s"></span><span class="blob" style="background:#F2B6C4;left:22%;top:62%;animation-delay:-7s"></span><span class="blob" style="background:#CEC2EE;left:70%;top:70%;animation-delay:-10s"></span><span class="blob" style="background:#BBD5EC;left:8%;top:82%;animation-delay:-13s"></span><span class="blob" style="background:#D2E4C3;left:48%;top:90%;animation-delay:-16s"></span><span class="blob" style="background:#F2B6C4;left:90%;top:96%;animation-delay:-2s"></span><span class="tw" style="left:6%;top:3%;animation-delay:0.0s">✦</span><span class="tw" style="left:44%;top:2%;animation-delay:0.5s;--twc:#C48A98">✧</span><span class="tw" style="left:91%;top:8%;animation-delay:0.9s">✦</span><span class="tw" style="left:24%;top:14%;animation-delay:1.4s">✧</span><span class="tw" style="left:70%;top:18%;animation-delay:1.8s;--twc:#C48A98">✦</span><span class="tw" style="left:12%;top:27%;animation-delay:2.2s">✧</span><span class="tw" style="left:86%;top:31%;animation-delay:2.7s">✦</span><span class="tw" style="left:38%;top:37%;animation-delay:3.1s;--twc:#C48A98">✧</span><span class="tw" style="left:60%;top:45%;animation-delay:0.4s">✦</span><span class="tw" style="left:8%;top:52%;animation-delay:0.8s">✧</span><span class="tw" style="left:93%;top:58%;animation-delay:1.3s;--twc:#C48A98">✦</span><span class="tw" style="left:30%;top:64%;animation-delay:1.8s">✧</span><span class="tw" style="left:74%;top:69%;animation-delay:2.2s">✦</span><span class="tw" style="left:16%;top:77%;animation-delay:2.7s;--twc:#C48A98">✧</span><span class="tw" style="left:55%;top:82%;animation-delay:3.1s">✦</span><span class="tw" style="left:88%;top:86%;animation-delay:0.3s">✧</span><span class="tw" style="left:36%;top:93%;animation-delay:0.8s;--twc:#C48A98">✦</span><span class="tw" style="left:66%;top:97%;animation-delay:1.2s">✧</span></div><div class="vfolders" id="vfolders" role="group" aria-label="Notes by month" hidden></div><div class="vmonth" id="vmonth" hidden></div><div class="notes" id="notes"><div class="sk-wrap" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div></div>
     </section>
     <section id="luminaView" hidden>
       <div class="lm-top">
@@ -950,6 +1045,87 @@
     }
     let lt; window.addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(() => layout(), 150); });
 
+    // ---------- month folders ----------
+    // Folder names: pick a set here. "athens" (Attic Greek months, lunar, matched to the nearest month), "oldenglish" (Bede's Anglo-Saxon months), "latin" (old Roman), or "planets".
+    const VD_NAMING = "athens";
+    const VD_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const VD_MONTHS = {
+      athens: [["Gamēliōn","month of weddings"],["Anthestēriōn","month of flowers"],["Elaphēboliōn","the deer hunt"],["Mounichiōn","Artemis of Mounichia"],["Thargēliōn","first fruits"],["Skirophoriōn","the parasol feast"],
+        ["Hekatombaiōn","the great offering"],["Metageitniōn","changing neighbours"],["Boēdromiōn","running to help"],["Pyanepsiōn","the bean feast"],["Maimaktēriōn","Zeus of storms"],["Poseideōn","Poseidon's month"]],
+      oldenglish: [["Æfterra Gēola","after Yule"],["Solmōnaþ","month of cakes"],["Hrēþmōnaþ","Hretha's month"],["Ēosturmōnaþ","Eostre's month"],["Þrimilcemōnaþ","three-milkings month"],["Ærra Līþa","before midsummer"],
+        ["Æfterra Līþa","after midsummer"],["Wēodmōnaþ","weed month"],["Hāligmōnaþ","holy month"],["Winterfylleþ","winter full moon"],["Blōtmōnaþ","month of offerings"],["Ærra Gēola","before Yule"]],
+      latin: [["Ianuarius"],["Februarius"],["Martius"],["Aprilis"],["Maius"],["Iunius"],["Quintilis","the fifth"],["Sextilis","the sixth"],["September"],["October"],["November"],["December"]],
+      planets: [["Sol","the sun"],["Mercurius"],["Venus"],["Tellus","the earth"],["Luna","the moon"],["Mars"],["Ceres"],["Iuppiter"],["Saturnus"],["Uranus"],["Neptunus"],["Pluto"]]
+    };
+    const VD_OWL = true;                                                  // the little owl on the shelf; false = no owl
+    const OWL = `<svg class="vowl" viewBox="0 0 60 64" aria-hidden="true">
+      <g><ellipse cx="13.5" cy="44" rx="5" ry="11" fill="#A98FAB" transform="rotate(12 13.5 44)"/><ellipse cx="46.5" cy="44" rx="5" ry="11" fill="#A98FAB" transform="rotate(-12 46.5 44)"/>
+      <ellipse cx="30" cy="43" rx="17" ry="18.5" fill="#BFA8C1"/><ellipse cx="30" cy="47" rx="11" ry="12.5" fill="#F7EEE6"/>
+      <path d="M24 43q2 2 4 0M32 43q2 2 4 0M28 49q2 2 4 0M24 54q2 2 4 0M32 54q2 2 4 0" stroke="#D9C3D0" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M22 60.5q1.5-3 3 0q1.5-3 3 0M32 60.5q1.5-3 3 0q1.5-3 3 0" stroke="#C9A45C" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <g class="oh"><path d="M11 24 L9 8 L20 15 Q30 11 40 15 L51 8 L49 24 Q50 36 30 37 Q10 36 11 24Z" fill="#B49AB6"/>
+      <circle cx="22" cy="24" r="8.2" fill="#FBF5EF"/><circle cx="38" cy="24" r="8.2" fill="#FBF5EF"/>
+      <g class="op"><circle cx="22" cy="24.5" r="4.2" fill="#3A2A2E"/><circle cx="38" cy="24.5" r="4.2" fill="#3A2A2E"/><circle cx="23.4" cy="23" r="1.4" fill="#fff"/><circle cx="39.4" cy="23" r="1.4" fill="#fff"/></g>
+      <ellipse class="ol" cx="22" cy="24" rx="8.4" ry="8.4" fill="#B49AB6"/><ellipse class="ol" cx="38" cy="24" rx="8.4" ry="8.4" fill="#B49AB6"/>
+      <path d="M28 29 L32 29 L30 33 Z" fill="#D9B26A"/><ellipse cx="15" cy="31" rx="2.6" ry="1.5" fill="#F2AFC0" opacity=".7"/><ellipse cx="45" cy="31" rx="2.6" ry="1.5" fill="#F2AFC0" opacity=".7"/></g></svg>`;
+    let vAnim = false;
+    const VD_SEAL = { athens: ["Γ","Α","Ε","Μ","Θ","Σ","Ε","Μ","Β","Π","Μ","Π"] };   // first letter of each Attic month, in Greek
+    const VD_FC = ["#F6D3DC","#E4DCF4","#D7E6F2","#E1ECD5"];               // the wall's pink, lilac, blue, sage, softened
+    const roman = (n) => [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((o,[v,r]) => { while (n >= v) { o += r; n -= v; } return o; }, "");
+    const monthKey = (x) => { const d = dateOf(x); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+    let vMonth = null;                                                    // null = shelf (all folders closed), "YYYY-MM" or "all" = open
+    function buildFolders() {
+      const box = $("vfolders"), names = VD_MONTHS[VD_NAMING] || VD_MONTHS.oldenglish;
+      const keys = [...new Set(verbum.map(monthKey))].sort().reverse();   // newest month first
+      if (vTarget) { const t = verbum.find((x) => String(x.id).startsWith(vTarget)); if (t) vMonth = monthKey(t); }
+      if (vMonth && vMonth !== "all" && !keys.includes(vMonth)) vMonth = null;
+      box.hidden = !keys.length;
+      const n = (k) => verbum.filter((x) => k === "all" || monthKey(x) === k).length;
+      const notes = (c) => `${c} note${c === 1 ? "" : "s"}`;
+      const info = (k) => {
+        if (k === "all") return { nm: "Omnia", y: "OMNIA", gl: "every note", fc: "#F3E6CC", seal: "Ω" };
+        const [y, m] = k.split("-").map(Number), [nm, gl] = names[m - 1];
+        return { nm, y: roman(y), gl: [nm === VD_EN[m - 1] ? "" : VD_EN[m - 1] + " " + y, gl || ""].filter(Boolean).join(" · "), fc: VD_FC[(m - 1) % 4], seal: (VD_SEAL[VD_NAMING] || [])[m - 1] || nm[0] };
+      };
+      const all = keys.length > 1 ? [...keys, "all"] : keys;
+      if (!vMonth) {
+        box.className = "vfolders shelf";
+        box.innerHTML = all.map((k, j) => { const f = info(k), c = n(k);
+          return `<button type="button" class="vfold${k === "all" ? " all" : ""}" data-m="${k}" aria-label="Open ${esc(f.nm)}, ${esc(f.gl)}, ${notes(c)}" style="--fc:${f.fc};--r:${[-1.4, 1.2, -.6, 1.6][j % 4]}deg;--pr:${[2.5, -2, 3, -3][j % 4]}deg;--gd:${(j * 2.3).toFixed(1)}s">${VD_OWL && j === all.length - 1 ? OWL : ""}
+            <span class="fback" aria-hidden="true"><span class="ftab">${f.y}</span></span>
+            <span class="fct" aria-hidden="true"><b>${c}</b>${c === 1 ? "note" : "notes"}</span>
+            <span class="fpaper p1" aria-hidden="true"></span><span class="fpaper p2" aria-hidden="true"></span>
+            <span class="ffront"><span class="flabel"><span class="fn">${esc(f.nm)}</span><span class="fg">${esc(f.gl)}</span></span><span class="fseal" aria-hidden="true">${esc(f.seal)}</span></span></button>`;
+        }).join("") + `<p class="vshelf-hint">pick a month to open ✧</p>`;
+      } else {
+        box.className = "vfolders strip";
+        box.innerHTML = `<button type="button" class="vtab close" data-m="" aria-label="Close folder, back to all months">↩ shelf</button>` +
+          all.map((k) => { const f = info(k), on = k === vMonth;
+            return `<button type="button" class="vtab" data-m="${k}" aria-pressed="${on}" style="--fc:${f.fc}"><span class="fn">${esc(f.nm)}</span><span class="fy">${f.y}</span><span class="n">${n(k)}</span></button>`;
+          }).join("");
+      }
+      const head = $("vmonth"), hf = vMonth && info(vMonth);
+      head.hidden = !vMonth;
+      head.innerHTML = vMonth ? `<span class="fn">${esc(hf.nm)}</span><span class="fg">${esc(hf.gl)} · ${notes(n(vMonth))}</span>` : "";
+      const owl = box.querySelector(".vowl");
+      if (owl) box.querySelectorAll(".vfold").forEach((b) => {
+        const look = () => { const o = owl.getBoundingClientRect(), r = b.getBoundingClientRect(), dx = (r.left + r.width / 2) - (o.left + o.width / 2);
+          owl.classList.toggle("l", dx < -30); owl.classList.toggle("r", dx > 30); };
+        const rest = () => owl.classList.remove("l", "r");
+        b.addEventListener("mouseenter", look); b.addEventListener("focus", look); b.addEventListener("mouseleave", rest); b.addEventListener("blur", rest);
+      });
+      box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
+        const m = b.dataset.m || null; if (m === vMonth || box.classList.contains("leaving")) return;
+        const go = () => { vMonth = m; vAnim = true; showVerbum(verbum); };
+        if (box.classList.contains("shelf") && !reduceMotion()) { b.classList.add("opening"); box.classList.add("leaving"); setTimeout(go, 620); }
+        else go();
+        const wall = box.closest(".vwall"); if (wall && wall.getBoundingClientRect().top < 0) wall.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+        const on = box.querySelector('[aria-pressed="true"]'); if (on) box.scrollLeft = on.offsetLeft - 60;
+      });
+      const on = box.querySelector('[aria-pressed="true"]'); if (on) box.scrollLeft = on.offsetLeft - 60;
+    }
+    const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let verbumBusy = false;
     async function loadVerbum() {
       if (verbum || verbumBusy) return;
@@ -966,7 +1142,9 @@
     }
     function showVerbum(rows) {
       verbum = rows;
-      $("notes").innerHTML = verbum.length ? verbum.map((x, i) => noteHtml(x).replace("<article ", `<article data-i="${i}" `).replace(/^(\s*<article[^>]*?class="note)([^"]*")([^>]*?style=")/, (m, a, b, c) => (polkaOf(x).cls ? a + polkaOf(x).cls + b + c + polkaOf(x).css.slice(1) + ";" : m))).join("")
+      buildFolders();
+      const shown = !vMonth ? [] : verbum.map((x, i) => [x, i]).filter(([x]) => vMonth === "all" || monthKey(x) === vMonth);
+      $("notes").innerHTML = verbum.length ? shown.map(([x, i]) => noteHtml(x).replace("<article ", `<article data-i="${i}" `).replace(/^(\s*<article[^>]*?class="note)([^"]*")([^>]*?style=")/, (m, a, b, c) => (polkaOf(x).cls ? a + polkaOf(x).cls + b + c + polkaOf(x).css.slice(1) + ";" : m))).join("")
         : `<div class="empty">No little thoughts yet.<br><span class="scribble">soon ✧</span></div>`;
       xfit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(xfit);
       $("notes").querySelectorAll("[data-flip]").forEach((el) => {
@@ -982,6 +1160,13 @@
       });
       layout(true);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(true));
+      if (vAnim && vMonth) {
+        vAnim = false;
+        const nb = $("notes"), hd = $("vmonth");
+        [...nb.querySelectorAll(".note")].sort((a, b) => a.dataset.i - b.dataset.i).forEach((el, k) => el.style.setProperty("--k", Math.min(k, 12)));
+        nb.classList.remove("vin"); hd.classList.remove("vin"); void nb.offsetWidth; nb.classList.add("vin"); hd.classList.add("vin");
+        clearTimeout(nb._vt); nb._vt = setTimeout(() => { nb.classList.remove("vin"); hd.classList.remove("vin"); }, 1400);
+      } else vAnim = false;
       $("notes").querySelectorAll("[data-open]").forEach((el) => {
         const go = () => { closeLetter.from = el; openLetter(verbum.find((x) => x.id === el.dataset.open)); };
         el.onclick = go;
