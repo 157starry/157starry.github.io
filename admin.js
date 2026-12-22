@@ -110,6 +110,7 @@
         { k: "genre", label: "Genre", type: "text", max: 40, suggest: true, upper: true, options: ["PHILOSOPHY", "PSYCHOLOGY", "SELF-GROWTH", "SCIENCE", "HISTORY", "SOCIETY", "FICTION", "ROMANCE"], hint: "Up to 2, separated by commas: PHILOSOPHY, PSYCHOLOGY, SELF-GROWTH, SCIENCE, HISTORY, SOCIETY, FICTION, ROMANCE" },
         { k: "note", label: "Your little note (shows in handwriting)", type: "text", max: 300,
           labelIf: (v) => v.kind === "quote" ? "Source / edition (small footnote under the quote)" : "Your little note (shows in handwriting)" },
+        { k: "stayed", label: "What stayed with me (one honest line, optional)", type: "text", max: 300, showIf: (v) => v.kind === "book" },
         { k: "url", label: "Link", type: "url", hint: "Needed for reads. Optional for books.",
           labelIf: (v) => v.kind === "quote" ? "Link to the source (optional, makes the footnote clickable)" : "Link" },
         { k: "image_url", label: "Book cover (optional)", type: "image", folder: "covers", showIf: (v) => v.kind === "book" },
@@ -624,6 +625,8 @@
       if (f.req && !val) { $("formErr").textContent = `Please fill in “${f.label}”.`; return; }
       if (f.type === "url" && val && !/^https?:\/\//i.test(val)) { $("formErr").textContent = "Links must start with https://"; return; }
       if (f.type === "date") { out[f.k] = val ? (f.k === "published_at" ? new Date(val + "T12:00:00").toISOString() : val) : (f.k === "published_at" ? new Date().toISOString() : null); continue; }
+      // star_flori.stayed comes from flori-stayed.sql: leave it out while empty, so saving still works before that file is run
+      if (f.k === "stayed" && !val && !(editing && "stayed" in editing)) continue;
       out[f.k] = val === "" ? null : val;
     }
     if (cur === "lumina") {

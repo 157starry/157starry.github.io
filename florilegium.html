@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261110b">
   <link rel="stylesheet" href="flori-v2.css">
+  <link rel="stylesheet" href="flori-arbor.css?v=20261222">
   <style>
     .link .gen,.quote .gen{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--matcha);margin:3px 0 2px}
     .chip{text-transform:uppercase;letter-spacing:.06em}
@@ -28,9 +29,9 @@
     <h1 class="h1">Flori<i>legium</i></h1>
     <p class="lede">A gathering of flowers: words I found, and words that found me.</p>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-t="all">All</button>
+      <button role="tab" aria-selected="false" data-t="all">All</button>
       <button role="tab" aria-selected="false" data-t="quote">Quotes</button>
-      <button role="tab" aria-selected="false" data-t="book">Shelf</button>
+      <button role="tab" aria-selected="true" data-t="book">Shelf</button>
       <button role="tab" aria-selected="false" data-t="read">Reads</button>
     </div>
     <div class="chips" id="genres" style="display:none"></div>
@@ -41,10 +42,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="common.js"></script>
   <script src="flori-v2.js"></script>
+  <script src="flori-arbor.js?v=20261222"></script>
   <script>
   (async function () {
     const { sb, esc, safeUrl, platform, tint } = SL;
-    let items = [], tab = "all";
+    let items = [], tab = "book"; // the tree and shelf greet you first
     if (sb) {
       const { data } = await sb.from("star_flori").select("*")
         .order("position", { ascending: true }).order("created_at", { ascending: false });
@@ -132,7 +134,7 @@
         if (r.length) html += `<div class="sec">Good reads <span class="hand">worth your time</span></div>${readsHtml(r, 5)}`;
         if (r.length > 5) html += `<button class="seeall" data-go="read">See all ${r.length} reads →</button>`;
       } else if (tab === "quote") html = quotesHtml(q);
-      else if (tab === "book") html = b.length ? `<div class="shelf">${b.map(bookHtml).join("")}</div>` : "";
+      else if (tab === "book") html = ""; // drawn by flori-arbor.js below
       else html = genre === "All" ? readsHtml(r) : (r.length ? `<div class="presses">${r.map(readHtml).join("")}</div>` : "");
 
       const gEl = document.getElementById("genres");
@@ -140,7 +142,10 @@
       gEl.innerHTML = chips.map((g) => `<button class="chip" aria-pressed="${g === genre}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
       gEl.querySelectorAll(".chip").forEach((c) => c.onclick = () => { genre = c.dataset.g; render(); });
 
-      document.getElementById("out").innerHTML = html || none;
+      const out = document.getElementById("out");
+      const books = ofKind("book");
+      if (tab === "book" && books.length) window.FLORI_ARBOR.render(out, books, genre, genresOf, (g) => { genre = g; render(); });
+      else out.innerHTML = html || none;
       document.querySelectorAll("#out [data-go]").forEach((btn) => btn.onclick = () => { genre = "All"; setTab(btn.dataset.go); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       // cards drift in as you scroll
       const cards = document.querySelectorAll("#out .press");
