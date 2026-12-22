@@ -76,6 +76,20 @@ window.FLORI_ARBOR = (function () {
     <rect x="516" y="402" width="80" height="12" rx="4" fill="#8F5864"/>
     <path d="M536 402v-17q10-5 20 2q10-7 20-2v17q-10-4-20 1q-10-5-20-1Z" fill="#FFF9F8" stroke="#B07A86" stroke-width="1.5"/><path d="M556 387v15" stroke="#B07A86" stroke-width="1.5"/></g>`;
 
+  // Starry sits left of the trunk and points visitors to the blossoms
+  const starry = () => `<g class="starry" tabindex="0" role="button" aria-label="Starry, your guide"><g class="hop">
+    <ellipse cx="274" cy="444" rx="108" ry="8" fill="#5F7346" opacity=".2"/>
+    <image href="starry-florilegium.png?v=1" x="159" y="274" width="230" height="173"/></g></g>`;
+  const hello = () => {
+    const small = matchMedia("(max-width: 520px)").matches;
+    const lines = small ? ["Hi, I'm Starry!", "Tap a flower", "on the tree."] : ["Hi, I'm Starry!", "Tap a flower on the tree."];
+    const b = small ? { x: 108, y: 340, w: 174, h: 92, lh: 27, tail: "M258 342L297 316L278 352" } : { x: 80, y: 332, w: 202, h: 54, lh: 22, tail: "M279 344L297 320L281 364" };
+    const cx = b.x + b.w / 2;
+    return `<g class="hello" role="status"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="20"/><path d="${b.tail}"/>
+      ${lines.map((t, i) => `<text x="${cx}" y="${b.y + b.lh * (i + 1)}" text-anchor="middle">${t}</text>`).join("")}</g>`;
+  };
+  let hush = 0;
+
   const nice = (g) => g.charAt(0) + g.slice(1).toLowerCase();
   function bud(g, count, active) {
     const [x, y] = SPOTS[g];
@@ -113,8 +127,9 @@ window.FLORI_ARBOR = (function () {
     const count = (g) => books.filter((x) => genresOf(x).includes(g)).length;
     out.innerHTML = `<div class="arbor">
       <svg viewBox="${matchMedia("(max-width: 520px)").matches ? "105 25 690 475" : "0 0 900 500"}" role="group" aria-label="A tree with one blossom for each genre">
-        <g aria-hidden="true">${meadow()}${crown()}${trunk}${nest}</g>${swing}
+        <g aria-hidden="true">${meadow()}${crown()}${trunk}${nest}</g>${swing}${starry()}
         ${Object.keys(SPOTS).map((g) => bud(g, count(g), g === genre)).join("")}
+        ${hello()}
       </svg>
       <div class="rack">${books.map((x, i) => {
         const on = genre === "All" || genresOf(x).includes(genre);
@@ -137,7 +152,11 @@ window.FLORI_ARBOR = (function () {
     // one gust: when the tree first appears, and again each time the swing is pushed
     const field = out.querySelector(".arbor");
     const gust = () => { field.classList.remove("breeze"); field.getBoundingClientRect(); field.classList.add("breeze"); };
-    if (!greeted) { greeted = true; gust(); }
+    // the greeting stays for 10 seconds: once on arrival, and again when Starry is tapped
+    const me = out.querySelector(".starry"), bubble = out.querySelector(".hello");
+    const greet = () => { clearTimeout(hush); bubble.classList.add("show"); hush = setTimeout(() => bubble.classList.remove("show"), 10000); };
+    if (!greeted) { greeted = true; gust(); greet(); }
+    press(me, () => { me.classList.remove("go"); me.getBoundingClientRect(); me.classList.add("go"); greet(); });
     press(sw, () => { sw.classList.remove("go"); sw.getBoundingClientRect(); sw.classList.add("go"); gust(); });
     out.querySelectorAll(".spine").forEach((s) => s.addEventListener("click", () => { const x = books[s.dataset.i]; open(x, s, genresOf(x)); }));
   }

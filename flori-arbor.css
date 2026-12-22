@@ -17,6 +17,15 @@
 .arbor .swing { cursor: pointer; transform-origin: 556px 262px; }
 .arbor .swing.go { animation: flori-swing 1.2s ease-in-out; }
 @keyframes flori-swing { 25% { transform: rotate(8deg); } 55% { transform: rotate(-5deg); } 80% { transform: rotate(2.5deg); } }
+.arbor .starry { cursor: pointer; pointer-events: auto; }
+.arbor .starry.go .hop { animation: flori-hop .5s ease-out; }
+@keyframes flori-hop { 40% { transform: translateY(-9px); } }
+.arbor .hello { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.arbor .hello.show { opacity: 1; }
+.arbor .hello rect, .arbor .hello path { fill: #FFF9F8; stroke: #B07A86; stroke-width: 1.5; }
+.arbor .hello text { font-family: var(--hand); font-size: 19px; fill: var(--ink); }
+@media (max-width: 520px) { .arbor .hello text { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .arbor .starry.go .hop { animation: none; } .arbor .hello { transition: none; } }
 
 .rack { display: flex; flex-wrap: wrap; position: relative; z-index: 1; row-gap: 14px;
   background: repeating-linear-gradient(transparent 0 214px, #9C7266 214px 226px, transparent 226px 240px); }
