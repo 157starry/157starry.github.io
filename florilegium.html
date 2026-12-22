@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261110b">
   <link rel="stylesheet" href="flori-v2.css">
-  <link rel="stylesheet" href="flori-arbor.css?v=20261222">
+  <link rel="stylesheet" href="flori-arbor.css?v=20261222c">
   <style>
     .link .gen,.quote .gen{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--matcha);margin:3px 0 2px}
     .chip{text-transform:uppercase;letter-spacing:.06em}
@@ -29,9 +29,9 @@
     <h1 class="h1">Flori<i>legium</i></h1>
     <p class="lede">A gathering of flowers: words I found, and words that found me.</p>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="false" data-t="all">All</button>
+      <button role="tab" aria-selected="true" data-t="all">All</button>
       <button role="tab" aria-selected="false" data-t="quote">Quotes</button>
-      <button role="tab" aria-selected="true" data-t="book">Shelf</button>
+      <button role="tab" aria-selected="false" data-t="book">Shelf</button>
       <button role="tab" aria-selected="false" data-t="read">Reads</button>
     </div>
     <div class="chips" id="genres" style="display:none"></div>
@@ -42,11 +42,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="common.js"></script>
   <script src="flori-v2.js"></script>
-  <script src="flori-arbor.js?v=20261222"></script>
+  <script src="flori-arbor.js?v=20261222b"></script>
   <script>
   (async function () {
     const { sb, esc, safeUrl, platform, tint } = SL;
-    let items = [], tab = "book"; // the tree and shelf greet you first
+    let items = [], tab = "all";
     if (sb) {
       const { data } = await sb.from("star_flori").select("*")
         .order("position", { ascending: true }).order("created_at", { ascending: false });
@@ -119,22 +119,15 @@
         : `<div class="empty">Nothing under ${esc(genre)} here yet.<br><span class="scribble">try another flower ✧</span></div>`;
       let html = "";
       if (tab === "all" && genre !== "All") {
-        // a genre picked on All: show every match across quotes, shelf and reads
+        // a genre picked on All: its books light up on the shelf, matching quotes and reads follow
         if (q.length) html += quotesHtml(q);
-        if (b.length) html += `<div class="sec">On my shelf</div><div class="shelf">${b.map(bookHtml).join("")}</div>`;
         if (r.length) html += `<div class="sec">Good reads</div><div class="presses">${r.map(readHtml).join("")}</div>`;
       } else if (tab === "all") {
         if (q.length) html += quotesHtml(q.slice(0, 3));
-        if (b.length) {
-          // ♡ books you chose in the admin; if none are chosen yet, the first 6 on your shelf
-          const picks = b.some((x) => x.featured) ? b.filter((x) => x.featured) : b.slice(0, 6);
-          html += `<div class="sec">On my shelf <span class="hand">I'd recommend ♡</span></div><div class="shelf">${picks.map(bookHtml).join("")}</div>`;
-          if (b.length > picks.length) html += `<button class="seeall" data-go="book">See the whole shelf (${b.length} books) →</button>`;
-        }
         if (r.length) html += `<div class="sec">Good reads <span class="hand">worth your time</span></div>${readsHtml(r, 5)}`;
         if (r.length > 5) html += `<button class="seeall" data-go="read">See all ${r.length} reads →</button>`;
       } else if (tab === "quote") html = quotesHtml(q);
-      else if (tab === "book") html = ""; // drawn by flori-arbor.js below
+      else if (tab === "book") html = b.length ? `<div class="shelf">${b.map(bookHtml).join("")}</div>` : "";
       else html = genre === "All" ? readsHtml(r) : (r.length ? `<div class="presses">${r.map(readHtml).join("")}</div>` : "");
 
       const gEl = document.getElementById("genres");
@@ -144,8 +137,11 @@
 
       const out = document.getElementById("out");
       const books = ofKind("book");
-      if (tab === "book" && books.length) window.FLORI_ARBOR.render(out, books, genre, genresOf, (g) => { genre = g; render(); });
-      else out.innerHTML = html || none;
+      // the tree and its shelf open the front page (All); a <section> keeps the quote columns' nth-of-type intact
+      if (tab === "all" && books.length) {
+        out.innerHTML = `<section></section>${html}`;
+        window.FLORI_ARBOR.render(out.firstElementChild, books, genre, genresOf, (g) => { genre = g; render(); });
+      } else out.innerHTML = html || none;
       document.querySelectorAll("#out [data-go]").forEach((btn) => btn.onclick = () => { genre = "All"; setTab(btn.dataset.go); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       // cards drift in as you scroll
       const cards = document.querySelectorAll("#out .press");

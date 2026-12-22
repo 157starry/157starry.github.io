@@ -101,7 +101,7 @@ window.FLORI_ARBOR = (function () {
     out.querySelectorAll(".bud[data-g]").forEach((b) => press(b, () => {
       const g = b.dataset.g;
       pick(g === genre ? "All" : g);
-      const again = out.querySelector(`.bud[data-g="${g}"]`);
+      const again = document.querySelector(`.bud[data-g="${g}"]`);
       if (again) again.focus({ preventScroll: true });
     }));
     const sw = out.querySelector(".swing");
