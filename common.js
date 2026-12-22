@@ -109,7 +109,7 @@
       const p = document.createElement("p");
       p.className = "sl-copy";
       const y = new Date().getFullYear();
-      p.textContent = `© 2026${y > 2026 ? "–" + y : ""} Tarry · s(T☆R)light`;
+      p.textContent = `© 2026${y > 2026 ? "–" + y : ""} STarry · s(T☆R)light`;
       p.style.cssText = "margin:48px auto 28px;text-align:center;font:italic 12px/1.4 Lora,Georgia,serif;letter-spacing:.04em;color:inherit;opacity:.55;position:relative;z-index:1";
       document.body.appendChild(p);
     };
