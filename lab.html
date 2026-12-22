@@ -52,7 +52,20 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){.head .h1{font-size:clamp(64px,6.2vw,92px)}}
 
 /* ---------- the record ---------- */
-.deck{position:relative;align-self:start;display:flex;justify-content:center;padding:28px 0 0}
+.deck{position:relative;align-self:start;display:flex;flex-direction:column;align-items:center;padding:28px 0 0}
+
+/* ---------- Starry, the guide ---------- */
+.guide{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:40px}
+.guide img{height:310px;width:auto;flex:none;filter:drop-shadow(0 10px 10px #8A4A5C2E)}
+.says{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.say{position:relative;background:#FFFCFB;border:1.5px solid #B07A86;border-radius:20px;padding:12px 18px 14px;font-family:Caveat,cursive;font-size:23px;line-height:1.15}
+.say::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;background:inherit;border-left:1.5px solid #B07A86;border-bottom:1.5px solid #B07A86;transform:rotate(45deg)}
+.say p{margin:0 0 9px}
+.say .opts{display:flex;gap:8px;flex-wrap:wrap}
+.say button,.say a{border:0;cursor:pointer;border-radius:999px;padding:4px 22px;min-height:38px;display:inline-flex;align-items:center;font-family:Caveat,cursive;font-size:21px;text-decoration:none;background:var(--ink);color:var(--card)}
+.say .play,.say a{background:#8F5864}
+.say a:hover{color:var(--card)}
+.say.busy{font-size:20px;max-width:270px}
 .stage{position:relative;width:min(600px,100%);aspect-ratio:1/1;flex:none}
 .stage > *{position:absolute;inset:0}
 .shadow{border-radius:50%;box-shadow:0 46px 80px -10px #8A4A5C4D,0 12px 26px #3A2A2D1F}
@@ -165,6 +178,11 @@ button{font:inherit;color:inherit}
 @media (max-width: 1020px){
   .lab{grid-template-columns:1fr;padding:28px 20px 44px}
   .deck{padding:20px 0 8px}
+  .guide{order:-1;margin:0 0 30px;gap:14px;align-self:stretch}
+  .guide img{height:200px}
+  .say{font-size:19px;padding:9px 13px 11px}
+  .say.busy{font-size:17px}
+  .say button,.say a{font-size:18px;padding:3px 16px}
   .stage{width:min(540px,calc(100% - 44px));margin-right:44px}  /* room for the tonearm */
   .panel{padding-top:28px}
   .sides{align-self:stretch}
@@ -174,6 +192,13 @@ button{font:inherit;color:inherit}
   .disc,.stk,.flipper{transition:none}
   .label .ring{animation:none}
   .overlay.open,.card,.card.why .step2{animation:none}
+}
+@media (max-width: 360px){
+  .guide{gap:10px}
+  .guide img{height:164px}
+  .say{font-size:17px}
+  .say.busy{font-size:16px}
+  .say button,.say a{padding:3px 12px}
 }
 </style>
 </head>
@@ -239,6 +264,19 @@ button{font:inherit;color:inherit}
         </g>
       </svg>
     </div>
+    <aside class="guide" aria-label="Starry, your guide">
+      <img src="starry-guide-lab.png?v=1" alt="Starry in a lab coat, waving on her way out" width="374" height="680">
+      <div class="says">
+        <div class="say">
+          <p>Hi! Wanna learn or play?</p>
+          <div class="opts"><button type="button" data-go="A">learn</button><button type="button" class="play" data-go="B">play</button></div>
+        </div>
+        <div class="say busy">
+          <p>I'm kinda busy. If you wanna talk to me, drop by</p>
+          <a href="https://starrylight.me/quefory/">Quefory ↗</a>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <section class="panel" aria-label="Choose a project">
@@ -524,6 +562,14 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   }
 });
+
+/* ----- Starry's two choices: learn = Side A, play = Side B ----- */
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.go;
+  if (!PROJECTS.some(p => p.side === k)) return;
+  setSide(k, k === state.side ? state.idx : 0);
+  $('stage').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+}));
 
 /* ----- controls ----- */
 $('openBtn').addEventListener('click', openCard);
