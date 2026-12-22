@@ -100,7 +100,7 @@
     flori: {
       label: "Florilegium", table: "star_flori", reorder: true, hint: "Drag ⠿ to change the order. ♡ = shown on the front of Florilegium.",
       title: (r) => r.title,
-      badge: (r) => (r.kind === "book" && r.featured ? "♡ recommended" : ""),
+      badge: (r) => (r.kind === "read" && r.featured ? "♡ recommended" : ""),
       sub: (r) => ({ quote: "Quote", book: "Book", read: "Read" }[r.kind] || "") + (r.author ? " · " + r.author : "") + (r.genre ? " · " + r.genre : ""),
       thumb: (r) => r.image_url,
       fields: [
@@ -114,7 +114,7 @@
         { k: "url", label: "Link", type: "url", hint: "Needed for reads. Optional for books.",
           labelIf: (v) => v.kind === "quote" ? "Link to the source (optional, makes the footnote clickable)" : "Link" },
         { k: "image_url", label: "Book cover (optional)", type: "image", folder: "covers", showIf: (v) => v.kind === "book" },
-        { k: "featured", label: "♡ Recommend: show this book on the front (All tab)", type: "check", def: false, showIf: (v) => v.kind === "book" },
+        { k: "featured", label: "♡ Recommend: show this read first in Good reads (All tab)", type: "check", def: false, showIf: (v) => v.kind === "read" },
         { k: "published", label: "Visible", type: "check", def: true },
       ],
     },
