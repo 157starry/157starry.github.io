@@ -54,18 +54,43 @@ button{font:inherit;color:inherit}
 /* ---------- the record ---------- */
 .deck{position:relative;align-self:start;display:flex;flex-direction:column;align-items:center;padding:28px 0 0}
 
-/* ---------- Starry, the guide ---------- */
-.guide{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:40px}
-.guide img{height:310px;width:auto;flex:none;filter:drop-shadow(0 10px 10px #8A4A5C2E)}
-.says{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
-.say{position:relative;background:#FFFCFB;border:1.5px solid #B07A86;border-radius:20px;padding:12px 18px 14px;font-family:Caveat,cursive;font-size:23px;line-height:1.15}
-.say::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;background:inherit;border-left:1.5px solid #B07A86;border-bottom:1.5px solid #B07A86;transform:rotate(45deg)}
-.say p{margin:0 0 9px}
-.say .opts{display:flex;gap:8px;flex-wrap:wrap}
-.say button,.say a{border:0;cursor:pointer;border-radius:999px;padding:4px 22px;min-height:38px;display:inline-flex;align-items:center;font-family:Caveat,cursive;font-size:21px;text-decoration:none;background:var(--ink);color:var(--card)}
-.say .play,.say a{background:#8F5864}
-.say a:hover{color:var(--card)}
-.say.busy{font-size:20px;max-width:270px}
+/* ---------- the Lab computer ---------- */
+.labpc{position:relative;flex:none;transform-origin:0 0;width:min(480px,100%)}
+.labpc .case{position:relative;background:#F0E0D2;border:4px solid #6E4F55;border-radius:30px;padding:22px 22px 46px;box-shadow:0 14px 0 -6px #D8C2B4,0 26px 44px #8A4A5C33}
+.labpc .screen{background:#2E2227;border:4px solid #6E4F55;border-radius:20px;padding:18px 20px 20px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.labpc .face{display:flex;gap:70px;align-items:center;height:52px;flex:none;position:relative}
+.labpc .eye{width:30px;height:42px;border-radius:50%;background:#F7C9D4;transition:height .18s,border-radius .18s}
+.labpc.shut .eye{height:6px;border-radius:6px}
+.labpc .mouth{position:absolute;left:50%;top:38px;width:26px;height:13px;margin-left:-13px;border:4px solid #F7C9D4;border-top:0;border-radius:0 0 26px 26px}
+.labpc .txt{width:100%;margin:28px 0 0;color:#F9E7EB;font:clamp(13px,3.6vw,17px)/1.5 "Courier Prime",ui-monospace,Menlo,monospace}
+.labpc .txt a{color:#F2D58C;text-decoration:underline;text-underline-offset:3px}
+.labpc .rest{visibility:hidden}
+.labpc .cur{display:inline-block;width:.55em;height:1.05em;background:#F7C9D4;vertical-align:-.18em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.labpc .led,.labpc .slot{position:absolute;bottom:18px;height:8px;border-radius:4px}
+.labpc .led{left:34px;width:40px;background:#B07A86}
+.labpc .slot{right:34px;width:90px;background:#6E4F55}
+.labpc .neck{display:block;width:46%;height:40px;margin:-4px auto 0;position:relative;background:#E3D0C2;border:4px solid #6E4F55;border-radius:10px 10px 18px 18px}
+.labpc .wake,.labpc .quef{display:none}
+.pc-skip{margin-top:26px;border:0;cursor:pointer;background:var(--ink);color:var(--card);border-radius:999px;padding:8px 20px;min-height:44px;font:14px "Courier Prime",ui-monospace,monospace}
+.deck.talk .stage{display:none}
+.deck:not(.talk) .pc-skip{display:none}
+
+/* asleep: small, next to the record */
+.labpc.mini{width:118px;margin-top:34px}
+.labpc.mini .case{border-width:3px;border-radius:16px;padding:8px 8px 17px;box-shadow:0 6px 0 -3px #D8C2B4,0 12px 20px #8A4A5C2E}
+.labpc.mini .screen{border-width:2px;border-radius:9px;min-height:66px;padding:0}
+.labpc.mini .face{gap:22px;height:24px}
+.labpc.mini .eye{width:11px;height:15px}
+.labpc.mini.shut .eye{height:3px}
+.labpc.mini .mouth{top:16px;width:10px;height:5px;margin-left:-5px;border-width:2px}
+.labpc.mini .txt{display:none}
+.labpc.mini .led,.labpc.mini .slot{bottom:6px;height:3px}
+.labpc.mini .led{left:13px;width:12px}
+.labpc.mini .slot{right:13px;width:28px}
+.labpc.mini .neck{height:11px;border-width:2px;margin-top:-2px}
+.labpc.mini .wake{display:block;position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:16px}
+.labpc.mini .quef{display:inline-flex;position:absolute;left:calc(100% + 16px);bottom:14px;white-space:nowrap;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#8F5864;color:var(--card);text-decoration:none;font:14px "Courier Prime",ui-monospace,monospace}
 .stage{position:relative;width:min(600px,100%);aspect-ratio:1/1;flex:none}
 .stage > *{position:absolute;inset:0}
 .shadow{border-radius:50%;box-shadow:0 46px 80px -10px #8A4A5C4D,0 12px 26px #3A2A2D1F}
@@ -178,11 +203,8 @@ button{font:inherit;color:inherit}
 @media (max-width: 1020px){
   .lab{grid-template-columns:1fr;padding:28px 20px 44px}
   .deck{padding:20px 0 8px}
-  .guide{order:-1;margin:0 0 30px;gap:14px;align-self:stretch}
-  .guide img{height:200px}
-  .say{font-size:19px;padding:9px 13px 11px}
-  .say.busy{font-size:17px}
-  .say button,.say a{font-size:18px;padding:3px 16px}
+  .labpc.mini{order:-1;margin:0 0 18px;align-self:flex-start}
+  .deck.talk .labpc{margin-bottom:0}
   .stage{width:min(540px,calc(100% - 44px));margin-right:44px}  /* room for the tonearm */
   .panel{padding-top:28px}
   .sides{align-self:stretch}
@@ -191,14 +213,9 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion: reduce){
   .disc,.stk,.flipper{transition:none}
   .label .ring{animation:none}
+  .labpc .eye{transition:none}
+  .labpc .cur{animation:none}
   .overlay.open,.card,.card.why .step2{animation:none}
-}
-@media (max-width: 360px){
-  .guide{gap:10px}
-  .guide img{height:164px}
-  .say{font-size:17px}
-  .say.busy{font-size:16px}
-  .say button,.say a{padding:3px 12px}
 }
 </style>
 </head>
@@ -264,19 +281,19 @@ button{font:inherit;color:inherit}
         </g>
       </svg>
     </div>
-    <aside class="guide" aria-label="Starry, your guide">
-      <img src="starry-guide-lab.png?v=1" alt="Starry in a lab coat, waving on her way out" width="374" height="680">
-      <div class="says">
-        <div class="say">
-          <p>Hi! Wanna learn or play?</p>
-          <div class="opts"><button type="button" data-go="A">learn</button><button type="button" class="play" data-go="B">play</button></div>
+    <div class="labpc mini shut" id="labPc">
+      <div class="case">
+        <div class="screen">
+          <div class="face" aria-hidden="true"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
+          <div class="txt" id="pcTxt"></div>
         </div>
-        <div class="say busy">
-          <p>I'm kinda busy. If you wanna talk to me, drop by</p>
-          <a href="https://starrylight.me/quefory/">Quefory ↗</a>
-        </div>
+        <span class="led"></span><span class="slot"></span>
       </div>
-    </aside>
+      <span class="neck"></span>
+      <button class="wake" id="pcWake" type="button" aria-label="Wake the Lab computer to hear the welcome again"></button>
+      <a class="quef" href="https://starrylight.me/quefory/">Quefory ↗</a>
+    </div>
+    <button class="pc-skip" id="pcSkip" type="button">skip ▸▸</button>
   </div>
 
   <section class="panel" aria-label="Choose a project">
@@ -563,13 +580,53 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ----- Starry's two choices: learn = Side A, play = Side B ----- */
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-  const k = b.dataset.go;
-  if (!PROJECTS.some(p => p.side === k)) return;
-  setSide(k, k === state.side ? state.idx : 0);
-  $('stage').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
-}));
+/* ----- the Lab computer: grows where the record sits, types its welcome, goes back to sleep ----- */
+const MSG = "> Welcome, you're in the Lab now.\n> Please stay quiet while you explore, because every little project has a different persona.\n> Starry is kinda busy. If you wanna talk to her, drop by the Quefory room.";
+const LINK = [MSG.indexOf('Quefory'), MSG.indexOf('Quefory') + 7];
+const pc = $('labPc'), deck = document.querySelector('.deck');
+let pcTimers = [];
+const later = (f, ms) => pcTimers.push(setTimeout(f, ms));
+const stopPc = () => { pcTimers.forEach(clearTimeout); pcTimers = []; };
+const esc = s => s.replace(/>/g, '&gt;').replace(/\n/g, '<br><br>');
+function part(a, b){
+  const i = Math.max(a, LINK[0]), j = Math.min(b, LINK[1]);
+  return i < j ? esc(MSG.slice(a, i)) + '<a href="https://starrylight.me/quefory/">' + esc(MSG.slice(i, j)) + '</a>' + esc(MSG.slice(j, b)) : esc(MSG.slice(a, b));
+}
+/* the not-yet-typed part is there but invisible, so the computer never changes size mid-sentence */
+const paint = n => { $('pcTxt').innerHTML = part(0, n) + '<span class="cur"></span><span class="rest" aria-hidden="true">' + part(n, MSG.length) + '</span>'; };
+/* switch between the two sizes and glide from the old spot to the new one */
+function morph(talking){
+  const a = pc.getBoundingClientRect();
+  deck.classList.toggle('talk', talking);
+  pc.classList.toggle('mini', !talking);
+  const b = pc.getBoundingClientRect();
+  if (reduce.matches || !pc.animate || !b.width) return;
+  pc.animate([{ transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transform:'none' }], { duration:800, easing:'cubic-bezier(.6,0,.2,1)' });
+  if (!talking) $('stage').animate([{ opacity:0 }, { opacity:1 }], { duration:800 });
+}
+function sleepPc(){
+  stopPc();
+  if (!deck.classList.contains('talk')) return;
+  pc.classList.add('shut');
+  later(() => morph(false), reduce.matches ? 0 : 350);
+}
+function greet(){
+  stopPc();
+  pc.classList.add('shut');
+  paint(reduce.matches ? MSG.length : 0);
+  morph(true);
+  later(() => {
+    pc.classList.remove('shut');
+    if (reduce.matches){ later(sleepPc, 9000); return; }
+    let n = 0;
+    const type = () => { paint(++n); if (n < MSG.length) later(type, /[.,]/.test(MSG[n-1]) ? 220 : 32); else later(sleepPc, 2500); };
+    later(type, 350);
+  }, reduce.matches ? 0 : 900);
+}
+$('pcWake').addEventListener('click', greet);
+$('pcSkip').addEventListener('click', sleepPc);
+document.querySelector('.panel').addEventListener('click', sleepPc);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') sleepPc(); });
 
 /* ----- controls ----- */
 $('openBtn').addEventListener('click', openCard);
@@ -611,6 +668,11 @@ $('stage').addEventListener('keydown', e => {
   state.idx = fromHash ? items().indexOf(fromHash) : 0;
   $('disc').style.transition = 'none'; update(); $('disc').offsetWidth; $('disc').style.transition = '';
   if (fromHash) openCard();
+  else {                                        // greet once per visit
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('labHello'); sessionStorage.setItem('labHello', '1'); } catch (e) {}
+    if (!seen) later(greet, 600);
+  }
 })();
 </script>
 </body>
