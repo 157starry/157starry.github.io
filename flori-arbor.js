@@ -6,7 +6,7 @@ window.FLORI_ARBOR = (function () {
     PHILOSOPHY: [450, 62], PSYCHOLOGY: [300, 98], SCIENCE: [600, 98], "SELF-GROWTH": [192, 178],
     HISTORY: [708, 178], SOCIETY: [352, 196], FICTION: [552, 196], ROMANCE: [210, 282],
   };
-  let dlg = null;
+  let dlg = null, greeted = false;
 
   // same crown every visit
   const rand = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -26,6 +26,35 @@ window.FLORI_ARBOR = (function () {
       }
     });
     return base + leaves;
+  }
+
+  // a soft meadow behind the tree, its grass leaning with the wind; no frame, it fades into the paper
+  function meadow() {
+    const r = rand(1599);
+    const ground = (x) => 408 + Math.sin(x / 130) * 16;
+    let tufts = "";
+    for (let x = -110; x <= 1010; x += 24) {
+      for (let row = 0; row < 3; row++) {
+        const bx = x + r() * 22, by = ground(bx) + 12 + row * 30 + r() * 12;
+        const c = ["#A9BE8C", "#97AD7B", "#B7C99B"][Math.floor(r() * 3)];
+        let blades = "";
+        for (let i = -1; i <= 1; i++) {
+          const h = 17 + r() * 20, lean = 9 + r() * 12;
+          blades += `M${(bx + i * 5).toFixed(1)} ${by.toFixed(1)}q${(i * 2).toFixed(1)} ${(-h * .7).toFixed(1)} ${lean.toFixed(1)} ${(-h).toFixed(1)}`;
+        }
+        const flower = r() < .14 ? `<circle cx="${(bx + 13).toFixed(1)}" cy="${(by - 24).toFixed(1)}" r="4" fill="${r() < .5 ? "#FFF9F8" : "#E8C27A"}"/>` : "";
+        tufts += `<g class="tuft" style="animation-delay:${Math.round((bx + 110) * .45)}ms"><path d="${blades}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>${flower}</g>`;
+      }
+    }
+    return `<defs><linearGradient id="fa-fade" gradientUnits="userSpaceOnUse" x1="-140" x2="1040" y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="fa-mask" maskUnits="userSpaceOnUse" x="-140" y="200" width="1180" height="320"><rect x="-140" y="200" width="1180" height="320" fill="url(#fa-fade)"/></mask></defs>
+      <g mask="url(#fa-mask)">
+        <path d="M-140 390Q80 320 300 372T720 352T1040 368V520H-140Z" fill="#E2E9D5"/>
+        <path d="M-140 432Q120 382 380 420T760 404T1040 420V520H-140Z" fill="#D3DEC0"/>
+        ${tufts}
+        <g fill="none" stroke="#B7C99B" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M60 318q50-14 92 0t70-6"/><path d="M700 306q46-12 86 0t74-8"/></g>
+      </g>`;
   }
 
   const trunk = `
@@ -84,7 +113,7 @@ window.FLORI_ARBOR = (function () {
     const count = (g) => books.filter((x) => genresOf(x).includes(g)).length;
     out.innerHTML = `<div class="arbor">
       <svg viewBox="${matchMedia("(max-width: 520px)").matches ? "105 25 690 475" : "0 0 900 500"}" role="group" aria-label="A tree with one blossom for each genre">
-        <g aria-hidden="true">${crown()}${trunk}${nest}</g>${swing}
+        <g aria-hidden="true">${meadow()}${crown()}${trunk}${nest}</g>${swing}
         ${Object.keys(SPOTS).map((g) => bud(g, count(g), g === genre)).join("")}
       </svg>
       <div class="rack">${books.map((x, i) => {
@@ -105,7 +134,11 @@ window.FLORI_ARBOR = (function () {
       if (again) again.focus({ preventScroll: true });
     }));
     const sw = out.querySelector(".swing");
-    press(sw, () => { sw.classList.remove("go"); sw.getBoundingClientRect(); sw.classList.add("go"); });
+    // one gust: when the tree first appears, and again each time the swing is pushed
+    const field = out.querySelector(".arbor");
+    const gust = () => { field.classList.remove("breeze"); field.getBoundingClientRect(); field.classList.add("breeze"); };
+    if (!greeted) { greeted = true; gust(); }
+    press(sw, () => { sw.classList.remove("go"); sw.getBoundingClientRect(); sw.classList.add("go"); gust(); });
     out.querySelectorAll(".spine").forEach((s) => s.addEventListener("click", () => { const x = books[s.dataset.i]; open(x, s, genresOf(x)); }));
   }
 

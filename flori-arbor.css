@@ -1,5 +1,8 @@
 /* ---------- Florilegium · Arbor: the tree and the spine shelf (Shelf tab) ---------- */
-.arbor { margin: 4px 0 34px; }
+.arbor { margin: 4px 0 34px; overflow-x: clip; }
+.arbor .tuft { transform-box: fill-box; transform-origin: 30% 100%; }
+.arbor.breeze .tuft { animation: flori-gust 1.2s ease-in-out both; }
+@keyframes flori-gust { 35% { transform: skewX(-16deg); } 70% { transform: skewX(6deg); } }
 .arbor > svg { display: block; width: 100%; max-width: 860px; margin: 0 auto -44px; position: relative; z-index: 0; overflow: visible; pointer-events: none; }
 .arbor .bud, .arbor .swing { pointer-events: auto; }
 .arbor .bud { cursor: pointer; }
@@ -46,6 +49,7 @@
   .arbor .bud text { font-size: 19px; }
   .rack { background: repeating-linear-gradient(transparent 0 192px, #9C7266 192px 204px, transparent 204px 218px); }
   .slot { height: 204px; }
+  .arbor { margin-inline: -12px; padding-inline: 12px; }
   .arbor > svg { width: calc(100% + 24px); margin-left: -12px; margin-bottom: -20px; }
   .spine { width: 34px; }
   .pull .inner { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
@@ -53,4 +57,4 @@
   .pull h2 { font-size: 26px; }
   .pull .why { font-size: 23px; }
 }
-@media (prefers-reduced-motion: reduce) { .arbor .swing.go, .pull[open] { animation: none; } .spine, .arbor .bud .head { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .arbor.breeze .tuft, .arbor .swing.go, .pull[open] { animation: none; } .spine, .arbor .bud .head { transition: none; } }
