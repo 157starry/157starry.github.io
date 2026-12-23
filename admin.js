@@ -188,6 +188,10 @@
         { k: "epilogue", label: "Epilogue (the closing letter)", type: "markdown" },
       ],
     },
+    village: {
+      label: "Village Letters", custom: true,
+      hint: "de Muse Village. Tap a name to write your letter, or to remove one that doesn't belong.",
+    },
   };
 
   let cur = "lecto";
@@ -221,7 +225,7 @@
       "page:lecto-verbum": "lect(o) › Verbum Diei", "page:lecto-lumina": "lect(o) › Lumina(Ry)",
       "page:tenses": "Lab · Purrfect Tense", "page:song": "Lab · I Know Your Song of the Day", "page:dunia-paralel": "Lab · Siapa Kamu di Dunia Paralel?",
       "page:terima-kasih": "Lab · Terima Kasih", "page:aku-cinta-kamu": "Lab · Aku Cinta Kamu", "page:grind": "Lab · GRIND.EXE", "page:study-quest": "Lab · Study Quest",
-      "page:fallacy": "Lab · Logical Fallacies Explorer", "page:christmas": "Lab · Merry Christmas", "page:tabula": "Lab · (Ta)bula", "page:gardenia": "Lab · (Ta)bula (gardenia)", "page:novem": "Lab · Novem" };
+      "page:fallacy": "Lab · Logical Fallacies Explorer", "page:christmas": "Lab · Merry Christmas", "page:tabula": "Lab · (Ta)bula", "page:gardenia": "Lab · (Ta)bula (gardenia)", "page:novem": "Lab · Novem", "page:demusevillage": "de Muse Village" };
     const rows = data || [];
     $("viewsTotal").textContent = rows.length ? `· ${rows.reduce((a, r) => a + Number(r.count), 0)} total` : "";
     box.innerHTML = rows.length ? rows.map((r) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid var(--line,#eee)">
@@ -246,15 +250,21 @@
       `<button class="stab" role="tab" data-k="${k}" aria-selected="${k === cur}">${esc(s.label)}</button>`).join("");
     $("stabs").querySelectorAll(".stab").forEach((b) => b.onclick = () => { cur = b.dataset.k; renderTabs(); load(); });
     $("secHint").textContent = SECTIONS[cur].hint;
+    $("newBtn").hidden = !!SECTIONS[cur].custom;
+    $("newBtn").style.display = SECTIONS[cur].custom ? "none" : "";
   }
 
   async function load() {
-    const s = SECTIONS[cur];
+    const s = SECTIONS[cur], tab = cur;
     $("list").innerHTML = `<div class="empty">Loading…</div>`;
+    VillageAdmin.leave();
+    if (sortable) { sortable.destroy(); sortable = null; }
+    if (s.custom) return VillageAdmin.render($("list"));
     let q = sb.from(s.table).select("*");
     const order = s.reorder ? [["position", true], ["created_at", false]] : s.order;
     order.forEach(([c, asc]) => { q = q.order(c, { ascending: asc }); });
     const { data, error } = await q;
+    if (tab !== cur) return; // switched tabs while loading
     if (error) { $("list").innerHTML = `<div class="empty">Couldn't load. ${esc(error.message)}</div>`; return; }
     rows = data || [];
     renderList();
