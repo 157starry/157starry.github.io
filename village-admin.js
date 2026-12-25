@@ -13,19 +13,19 @@ window.VillageAdmin = (function () {
     if (text == null) delete m.draft[id]; else m.draft[id] = text;
     try { localStorage.setItem(STORE, JSON.stringify(m)); } catch {}
   }
-  const WHY = { keeper: "Sign in again first.", empty: "The letter is empty.", gone: "That box is no longer here.", busy: "Busy right now, try again shortly.", tarry: "Sign in again first." };
+  const WHY = { keeper: "Sign in again first.", empty: "The letter is empty.", gone: "That box is no longer here.", long: "Too long, 3000 characters at most.", busy: "Busy right now, try again shortly.", tarry: "Sign in again first." };
   const fail = (error, data) => (error ? error.message : data && data.error ? WHY[data.error] || data.error : "");
 
-  let people = [], mine = {}, letters = {}, shown = new Set(), openId = null, turn = 0;
+  let people = [], mine = {}, letters = {}, shown = new Set(), fixed = {}, fixing = null, openId = null, turn = 0;
 
   async function render(list) {
     const my = ++turn;
     openId = null;
-    const [{ data, error }, vis] = await Promise.all([sb.rpc("kado_board"), sb.rpc("kado_shown")]);
+    const [{ data, error }, vis, txt] = await Promise.all([sb.rpc("kado_board"), sb.rpc("kado_shown"), sb.rpc("kado_shown_text")]);
     if (my !== turn) return;
-    if (!error && vis.error) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(vis.error.message)}</div>`; return; }
+    if (!error && (vis.error || txt.error)) { list.innerHTML = `<div class="empty">Couldn't load. ${esc((vis.error || txt.error).message)}</div>`; return; }
     if (error || !data || !data.mine) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(error ? error.message : "Sign in again first.")}</div>`; return; }
-    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String));
+    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String)); fixed = txt.data || {}; fixing = null;
     const all = await Promise.all(people.map((p) => sb.rpc("kado_read", { p_person: p.id })));
     if (my !== turn) return;
     if (all.some((r) => r.error)) { list.innerHTML = `<div class="empty">Couldn't load the letters. Try again.</div>`; return; }
@@ -38,6 +38,18 @@ window.VillageAdmin = (function () {
   const isOpen = (l) => shown.has(String(l.id));
   const words = (t) => (t.trim().match(/\S+/g) || []).length;
   const toggle = (l) => `<button type="button" class="b line" data-show="${esc(String(l.id))}" aria-pressed="${isOpen(l)}">${isOpen(l) ? "Open to visitors · seal it" : "Sealed · open to visitors"}</button>`;
+
+  // friends' letters: a corrected copy for visitors, the original stays as they wrote it
+  function fixer(l) {
+    const k = String(l.id);
+    if (fixing !== k) return `<button type="button" class="b line" data-fix="${esc(k)}" style="margin-left:8px">${fixed[k] ? "Edit visitor version" : "Fix typos for visitors"}</button>`;
+    return `<div style="margin-top:12px"><label class="lb" for="fx_${esc(k)}">Visitor version</label>
+      <textarea class="field" id="fx_${esc(k)}" maxlength="3000" style="min-height:180px">${esc(fixed[k] ?? l.body)}</textarea>
+      <p class="hint">Only visitors see this. The class village keeps the letter exactly as ${esc(l.sender)} wrote it.</p>
+      <button type="button" class="b pink" data-fixsave="${esc(k)}">Save visitor version</button>
+      ${fixed[k] ? `<button type="button" class="b line" data-fixreset="${esc(k)}" style="margin-left:8px">Use the original</button>` : ""}
+      <button type="button" class="b ghost" data-fixclose>Cancel</button></div>`;
+  }
 
   function draw(list) {
     const done = people.filter((p) => mine[p.id]).length;
@@ -66,14 +78,14 @@ window.VillageAdmin = (function () {
       ${mine[p.id] ? `<button type="button" class="danger" data-del="${esc(String(letters[p.id][0].id))}" style="margin-left:12px">Delete my letter</button>
         <div style="margin-top:12px">${toggle(letters[p.id][0])}</div>` : ""}
       ${others(p.id).map((l) => `<div class="preview" style="margin-top:12px"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif)">${esc(l.body)}</div>
-        <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:10px"><b>${esc(l.sender)}</b><button type="button" class="danger" data-del="${esc(String(l.id))}">Delete</button></p>${toggle(l)}</div>`).join("")}
+        <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:10px"><b>${esc(l.sender)}</b><button type="button" class="danger" data-del="${esc(String(l.id))}">Delete</button></p>${fixed[l.id] ? `<p class="hint">Visitors see your corrected version.</p>` : ""}${toggle(l)}${fixer(l)}</div>`).join("")}
     </div>`;
   }
 
   function bind(list, row) {
     const id = row.dataset.p, p = people.find((x) => x.id === id);
     row.querySelector(".t").onclick = () => {
-      openId = openId === id ? null : id; draw(list);
+      openId = openId === id ? null : id; fixing = null; draw(list);
       if (openId) list.querySelector(`[data-p="${id}"]`).scrollIntoView({ block: "start", behavior: "smooth" });
     };
     const ta = row.querySelector("textarea"); if (!ta) return;
@@ -107,6 +119,20 @@ window.VillageAdmin = (function () {
       on ? shown.add(b.dataset.show) : shown.delete(b.dataset.show);
       toast(on ? "Open to visitors ✧" : "Sealed"); draw(list);
     });
+    const setText = async (k, text, btn, msg) => {
+      btn.disabled = true; err.textContent = ""; const t = turn;
+      const { data, error } = await sb.rpc("kado_set_shown_text", { p_id: Number(k), p_text: text });
+      const why = fail(error, data);
+      if (why) { btn.disabled = false; err.textContent = "Couldn't save: " + why; toast("Couldn't save: " + why); return; }
+      if (t !== turn) return;
+      const l = letters[id].find((x) => String(x.id) === k);
+      if (text && text !== l.body) fixed[k] = text; else delete fixed[k];
+      fixing = null; toast(msg); draw(list);
+    };
+    row.querySelectorAll("[data-fix]").forEach((b) => b.onclick = () => { fixing = b.dataset.fix; draw(list); const f = list.querySelector("#fx_" + fixing); if (f) f.focus(); });
+    row.querySelectorAll("[data-fixclose]").forEach((b) => b.onclick = () => { fixing = null; draw(list); });
+    row.querySelectorAll("[data-fixsave]").forEach((b) => b.onclick = () => setText(b.dataset.fixsave, row.querySelector("#fx_" + b.dataset.fixsave).value.trim(), b, "Visitor version saved ✧"));
+    row.querySelectorAll("[data-fixreset]").forEach((b) => b.onclick = () => setText(b.dataset.fixreset, "", b, "Back to the original"));
     row.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Delete for good?"; return; }
       b.disabled = true;

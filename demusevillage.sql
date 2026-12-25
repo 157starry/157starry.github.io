@@ -73,13 +73,14 @@ notify pgrst, 'reload schema';
 
 -- ===== 25 Des 2026: surat yang boleh dibaca pengunjung di village/ (sudah dijalankan) =====
 alter table public.kado_letters add column if not exists shown boolean not null default false;
+alter table public.kado_letters add column if not exists shown_body text check (char_length(shown_body) between 1 and 3000);
 
 -- hanya surat yang dibuka Keeper; kotak lain datang dengan nama saja, tanpa id
 create or replace function public.kado_show() returns jsonb
 language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('name', p.name, 'letters', coalesce(s.l, '[]'::jsonb)) order by p.position), '[]'::jsonb)
   from public.kado_people p left join lateral (
-    select jsonb_agg(jsonb_build_object('sender', sender, 'body', body) order by by_keeper desc, id) l
+    select jsonb_agg(jsonb_build_object('sender', sender, 'body', coalesce(shown_body, body)) order by by_keeper desc, id) l
     from public.kado_letters where person = p.id and shown) s on true
 $$;
 
@@ -101,4 +102,26 @@ end $$;
 revoke all on function public.kado_show(), public.kado_shown(), public.kado_set_shown(bigint, boolean) from public, anon, authenticated;
 grant execute on function public.kado_show() to anon, authenticated;
 grant execute on function public.kado_shown(), public.kado_set_shown(bigint, boolean) to authenticated;
+notify pgrst, 'reload schema';
+
+-- versi pengunjung untuk surat teman (perbaikan typo); aslinya tidak berubah
+create or replace function public.kado_shown_text() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case when coalesce(public.quefory_is_keeper(), false)
+    then (select coalesce(jsonb_object_agg(id, shown_body), '{}'::jsonb) from public.kado_letters where shown_body is not null) end
+$$;
+
+create or replace function public.kado_set_shown_text(p_id bigint, p_text text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v text := nullif(btrim(coalesce(p_text, '')), '');
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  if char_length(v) > 3000 then return jsonb_build_object('error','long'); end if;
+  update public.kado_letters set shown_body = nullif(v, body) where id = p_id and not by_keeper;
+  if not found then return jsonb_build_object('error','gone'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+revoke all on function public.kado_shown_text(), public.kado_set_shown_text(bigint, text) from public, anon, authenticated;
+grant execute on function public.kado_shown_text(), public.kado_set_shown_text(bigint, text) to authenticated;
 notify pgrst, 'reload schema';
