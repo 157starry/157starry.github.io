@@ -130,3 +130,72 @@ notify pgrst, 'reload schema';
 -- Tabel kado_guests (nama, kode link, surat) dan kado_guest_replies (balasan, hanya terlihat Keeper dan pemilik link).
 -- Fungsi umum: kado_guest(kode), kado_guest_reply(kode, isi). Fungsi Keeper: kado_guest_board(), kado_guest_save(id, nama, surat), kado_guest_delete(id).
 -- Skrip lengkapnya tersimpan di Supabase, Database > Migrations: kado_guest_trees.
+
+-- ===== 25 Des 2026, 22.00: kotak tamu di desa umum village/ (sudah dijalankan, migration kado_guest_public_box) =====
+-- Tamu bisa punya kotak di desa umum (village/), dengan tombol buka/segel dan versi pengunjung seperti 33 warga.
+alter table public.kado_guests add column if not exists listed boolean not null default false, add column if not exists letter_shown boolean not null default false;
+alter table public.kado_guest_replies add column if not exists shown boolean not null default false, add column if not exists shown_body text;
+
+create or replace function public.kado_show() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('name', x.name, 'letters', x.l) order by x.grp, x.pos, x.at), '[]'::jsonb) from (
+    select 0 grp, p.position pos, null::timestamptz at, p.name, coalesce((
+      select jsonb_agg(jsonb_build_object('sender', k.sender, 'body', coalesce(k.shown_body, k.body)) order by k.by_keeper desc, k.id)
+      from public.kado_letters k where k.person = p.id and k.shown), '[]'::jsonb) l
+    from public.kado_people p
+    union all
+    select 1, 0, g.created_at, g.name,
+      case when g.letter_shown and g.letter is not null then jsonb_build_array(jsonb_build_object('sender', 'Tarry', 'body', g.letter)) else '[]'::jsonb end
+      || coalesce((select jsonb_agg(jsonb_build_object('sender', g.name, 'body', coalesce(r.shown_body, r.body)) order by r.id)
+        from public.kado_guest_replies r where r.guest = g.id and r.shown), '[]'::jsonb)
+    from public.kado_guests g where g.listed) x
+$$;
+
+create or replace function public.kado_guest_board() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case when coalesce(public.quefory_is_keeper(), false) then (
+    select coalesce(jsonb_agg(jsonb_build_object('id', g.id, 'name', g.name, 'code', g.code, 'letter', g.letter, 'listed', g.listed, 'shown', g.letter_shown,
+      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'body', r.body, 'at', r.created_at, 'shown', r.shown, 'fixed', r.shown_body) order by r.id), '[]'::jsonb) from public.kado_guest_replies r where r.guest = g.id)) order by g.created_at), '[]'::jsonb)
+    from public.kado_guests g) end
+$$;
+
+create or replace function public.kado_guest_set(p_id uuid, p_listed boolean, p_shown boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  update public.kado_guests set listed = coalesce(p_listed, listed), letter_shown = coalesce(p_shown, letter_shown) where id = p_id;
+  if not found then return jsonb_build_object('error','gone'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+create or replace function public.kado_guest_reply_shown(p_id bigint, p_on boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  update public.kado_guest_replies set shown = coalesce(p_on, false) where id = p_id;
+  if not found then return jsonb_build_object('error','gone'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+create or replace function public.kado_guest_reply_text(p_id bigint, p_text text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v text := nullif(btrim(coalesce(p_text, '')), '');
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  if char_length(v) > 3000 then return jsonb_build_object('error','long'); end if;
+  update public.kado_guest_replies set shown_body = nullif(v, body) where id = p_id;
+  if not found then return jsonb_build_object('error','gone'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+create or replace function public.kado_guest_reply_delete(p_id bigint) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  delete from public.kado_guest_replies where id = p_id;
+  return jsonb_build_object('ok', true);
+end $$;
+
+revoke all on function public.kado_guest_set(uuid, boolean, boolean), public.kado_guest_reply_shown(bigint, boolean), public.kado_guest_reply_text(bigint, text), public.kado_guest_reply_delete(bigint) from public, anon, authenticated;
+grant execute on function public.kado_guest_set(uuid, boolean, boolean), public.kado_guest_reply_shown(bigint, boolean), public.kado_guest_reply_text(bigint, text), public.kado_guest_reply_delete(bigint) to authenticated;
+notify pgrst, 'reload schema';

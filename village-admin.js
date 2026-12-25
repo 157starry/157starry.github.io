@@ -25,7 +25,7 @@ window.VillageAdmin = (function () {
     if (my !== turn) return;
     if (!error && (vis.error || txt.error)) { list.innerHTML = `<div class="empty">Couldn't load. ${esc((vis.error || txt.error).message)}</div>`; return; }
     if (error || !data || !data.mine) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(error ? error.message : "Sign in again first.")}</div>`; return; }
-    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String)); fixed = txt.data || {}; fixing = null; guests = gst.data || []; openG = null;
+    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String)); fixed = txt.data || {}; fixing = null; takeGuests(gst.data); openG = null;
     const all = await Promise.all(people.map((p) => sb.rpc("kado_read", { p_person: p.id })));
     if (my !== turn) return;
     if (all.some((r) => r.error)) { list.innerHTML = `<div class="empty">Couldn't load the letters. Try again.</div>`; return; }
@@ -39,13 +39,25 @@ window.VillageAdmin = (function () {
   const words = (t) => (t.trim().match(/\S+/g) || []).length;
   const toggle = (l) => `<button type="button" class="b line" data-show="${esc(String(l.id))}" aria-pressed="${isOpen(l)}">${isOpen(l) ? "Open to visitors · seal it" : "Sealed · open to visitors"}</button>`;
 
+  // guests share the same buttons; their keys are "g:<guest id>" (my letter) and "r:<reply id>" (their reply)
+  function takeGuests(data) {
+    guests = data || [];
+    [...shown].forEach((k) => { if (/^[gr]:/.test(k)) shown.delete(k); });
+    Object.keys(fixed).forEach((k) => { if (k.startsWith("r:")) delete fixed[k]; });
+    guests.forEach((g) => {
+      if (g.shown && g.letter) shown.add("g:" + g.id);
+      g.replies.forEach((r) => { if (r.shown) shown.add("r:" + r.id); if (r.fixed) fixed["r:" + r.id] = r.fixed; });
+    });
+  }
+  const guestOpen = (g) => (g.listed ? ["g:" + g.id, ...g.replies.map((r) => "r:" + r.id)].filter((k) => shown.has(k)).length : 0);
+
   // friends' letters: a corrected copy for visitors, the original stays as they wrote it
-  function fixer(l) {
+  function fixer(l, where = "The class village") {
     const k = String(l.id);
     if (fixing !== k) return `<button type="button" class="b line" data-fix="${esc(k)}" style="margin-left:8px">${fixed[k] ? "Edit visitor version" : "Fix typos for visitors"}</button>`;
     return `<div style="margin-top:12px"><label class="lb" for="fx_${esc(k)}">Visitor version</label>
       <textarea class="field" id="fx_${esc(k)}" maxlength="3000" style="min-height:180px">${esc(fixed[k] ?? l.body)}</textarea>
-      <p class="hint">Only visitors see this. The class village keeps the letter exactly as ${esc(l.sender)} wrote it.</p>
+      <p class="hint">Only visitors see this. ${where} keeps the letter exactly as ${esc(l.sender)} wrote it.</p>
       <button type="button" class="b pink" data-fixsave="${esc(k)}">Save visitor version</button>
       ${fixed[k] ? `<button type="button" class="b line" data-fixreset="${esc(k)}" style="margin-left:8px">Use the original</button>` : ""}
       <button type="button" class="b ghost" data-fixclose>Cancel</button></div>`;
@@ -53,7 +65,7 @@ window.VillageAdmin = (function () {
 
   function draw(list) {
     const done = people.filter((p) => mine[p.id]).length;
-    list.innerHTML = guestsHtml() + `<div class="top" style="margin:26px 0 12px"><b>${done} of ${people.length} written · ${shown.size} open to visitors</b>
+    list.innerHTML = guestsHtml() + `<div class="top" style="margin:26px 0 12px"><b>${done} of ${people.length} written · ${[...shown].filter((k) => !/^[gr]:/.test(k)).length + guests.reduce((a, g) => a + guestOpen(g), 0)} open to visitors</b>
         <a class="b line" href="village/" target="_blank" rel="noopener">See it as a visitor</a>
         <a class="b line" href="demusevillage/" target="_blank" rel="noopener">Open the class village</a></div>`
       + people.map((p) => {
@@ -76,23 +88,48 @@ window.VillageAdmin = (function () {
       return `<div style="flex-basis:100%">
         <label class="lb" for="g_name">Their name</label><input class="field" id="g_name" maxlength="24" autocomplete="off" value="${esc(g ? g.name : "")}">
         <label class="lb" for="g_letter">Your letter</label><textarea class="field" id="g_letter" maxlength="3000" style="min-height:200px">${esc(d ?? (g && g.letter) ?? "")}</textarea>
-        <p class="hint">Only the person with the link can read this, and only you can read the replies.</p>
+        <p class="hint">${g && g.listed ? "The link opens this for them. Visitors read only what you open below." : "Only the person with the link can read this, and only you can read the replies."}</p>
         <div class="error" id="g_err"></div>
         <button type="button" class="b pink" data-gsave="${esc(k)}">${g ? "Save" : "Make the village"}</button>
         ${g ? `<button type="button" class="b line" data-gcopy="${esc(g.id)}" style="margin-left:8px">Copy the link</button> <a class="b line" href="${esc(linkOf(g))}" target="_blank" rel="noopener">Open it</a>
           <button type="button" class="danger" data-gdel="${esc(g.id)}" style="margin-left:12px">Delete this village</button>
-          ${g.replies.map((x) => `<div class="preview" style="margin-top:12px"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif)">${esc(x.body)}</div><p style="margin:8px 0 0"><b>${esc(g.name)}</b></p></div>`).join("")}` : ""}</div>`;
+          <div style="margin-top:12px"><button type="button" class="b line" data-glist="${esc(g.id)}" aria-pressed="${g.listed}">${g.listed ? "On the public tree · take it down" : "Not on the public tree · hang a box"}</button>
+          ${g.listed && g.letter ? toggle({ id: "g:" + g.id }) : ""}</div>
+          ${g.replies.map((x) => { const l = { id: "r:" + x.id, body: x.body, sender: g.name }; return `<div class="preview" style="margin-top:12px"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif)">${esc(x.body)}</div>
+            <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:10px"><b>${esc(g.name)}</b><button type="button" class="danger" data-rdel="${esc(String(x.id))}">Delete</button></p>${g.listed ? `${fixed[l.id] ? `<p class="hint">Visitors see your corrected version.</p>` : ""}${toggle(l)}${fixer(l, "Their own village")}` : ""}</div>`; }).join("")}` : ""}</div>`;
     };
     return `<div class="top" style="margin-bottom:12px"><b>Personal villages</b><button type="button" class="b line" data-gopen="new" aria-expanded="${openG === "new"}">${openG === "new" ? "Cancel" : "New village"}</button></div>`
       + (openG === "new" ? `<div class="row" style="flex-wrap:wrap">${form(null)}</div>` : "")
-      + (guests.length ? guests.map((g) => `<div class="row" style="flex-wrap:wrap"><button type="button" class="t" data-gopen="${esc(g.id)}" style="text-align:left;background:none" aria-expanded="${openG === g.id}"><b>${esc(g.name)}${g.letter ? `<span class="badge g">written ✓</span>` : `<span class="badge">no letter yet</span>`}</b>
+      + (guests.length ? guests.map((g) => `<div class="row" style="flex-wrap:wrap"><button type="button" class="t" data-gopen="${esc(g.id)}" style="text-align:left;background:none" aria-expanded="${openG === g.id}"><b>${esc(g.name)}${g.letter ? `<span class="badge g">written ✓</span>` : `<span class="badge">no letter yet</span>`}${guestOpen(g) ? `<span class="badge">open${guestOpen(g) > 1 ? " · " + guestOpen(g) : ""}</span>` : ""}</b>
           <span>${g.replies.length ? `${g.replies.length} ${g.replies.length > 1 ? "replies" : "reply"} to you` : "no reply yet"}</span></button>${openG === g.id ? form(g) : ""}</div>`).join("") : openG === "new" ? "" : `<p class="hint">One tree and one private link for each friend outside de Muse.</p>`);
   }
   function bindGuests(list) {
-    list.querySelectorAll("[data-gopen]").forEach((b) => b.onclick = () => { openG = openG === b.dataset.gopen ? null : b.dataset.gopen; draw(list); });
+    list.querySelectorAll("[data-gopen]").forEach((b) => b.onclick = () => { openG = openG === b.dataset.gopen ? null : b.dataset.gopen; fixing = null; draw(list); });
     const save = list.querySelector("[data-gsave]"); if (!save) return;
     const k = save.dataset.gsave, name = list.querySelector("#g_name"), body = list.querySelector("#g_letter"), err = list.querySelector("#g_err");
-    const reload = async () => { const { data, error } = await sb.rpc("kado_guest_board"); if (!error) guests = data || []; };
+    const reload = async () => { const { data, error } = await sb.rpc("kado_guest_board"); if (!error) takeGuests(data); };
+    // one path for every guest button: call, reload, redraw
+    const run = async (btn, fn, args, msg) => {
+      btn.disabled = true; err.textContent = ""; const t = turn;
+      const { data, error } = await sb.rpc(fn, args), why = fail(error, data);
+      if (why) { btn.disabled = false; err.textContent = "Couldn't change it: " + why; toast("Couldn't change it: " + why); return; }
+      await reload(); if (t !== turn) return;
+      fixing = null; toast(msg); draw(list);
+    };
+    const box = save.parentElement, g0 = guests.find((g) => g.id === k), rid = (x) => Number(x.slice(2));
+    box.querySelectorAll("[data-glist]").forEach((b) => b.onclick = () => run(b, "kado_guest_set", { p_id: k, p_listed: !g0.listed, p_shown: null }, g0.listed ? "Taken down" : "On the public tree ✧"));
+    box.querySelectorAll("[data-show]").forEach((b) => b.onclick = () => {
+      const x = b.dataset.show, on = !shown.has(x), msg = on ? "Open to visitors ✧" : "Sealed";
+      return x[0] === "g" ? run(b, "kado_guest_set", { p_id: k, p_listed: null, p_shown: on }, msg) : run(b, "kado_guest_reply_shown", { p_id: rid(x), p_on: on }, msg);
+    });
+    box.querySelectorAll("[data-fix]").forEach((b) => b.onclick = () => { fixing = b.dataset.fix; draw(list); const f = document.getElementById("fx_" + fixing); if (f) f.focus(); });
+    box.querySelectorAll("[data-fixclose]").forEach((b) => b.onclick = () => { fixing = null; draw(list); });
+    box.querySelectorAll("[data-fixsave]").forEach((b) => b.onclick = () => run(b, "kado_guest_reply_text", { p_id: rid(b.dataset.fixsave), p_text: document.getElementById("fx_" + b.dataset.fixsave).value.trim() }, "Visitor version saved ✧"));
+    box.querySelectorAll("[data-fixreset]").forEach((b) => b.onclick = () => run(b, "kado_guest_reply_text", { p_id: rid(b.dataset.fixreset), p_text: "" }, "Back to the original"));
+    box.querySelectorAll("[data-rdel]").forEach((b) => b.onclick = () => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Delete for good?"; return; }
+      return run(b, "kado_guest_reply_delete", { p_id: Number(b.dataset.rdel) }, "Deleted");
+    });
     body.oninput = () => setDraft("g_" + k, body.value);
     save.onclick = async () => {
       err.textContent = ""; if (!name.value.trim()) { err.textContent = WHY.name; return; }

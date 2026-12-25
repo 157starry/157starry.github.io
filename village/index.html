@@ -56,7 +56,7 @@ header span{display:inline-block}
 </style>
 <main id="front">
 <div id="stage" aria-hidden="true"></div>
-<header><h1>de Muse Village</h1><p><span>33 letters for 33 friends.</span> <span id="tag">Sealed with love.</span></p></header>
+<header><h1>de Muse Village</h1><p><span id="cnt">33 letters for 33 friends.</span> <span id="tag">Sealed with love.</span></p></header>
 <a id="lab" href="../lab.html" aria-label="Back to Starry Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <button id="mine" class="rnd" aria-label="Everyone in the village" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z"/></svg></button>
 <div id="dock"><button id="turn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6" width="10" height="14.5" rx="1.6" transform="rotate(-9 9.5 13)"/><rect x="9.5" y="4.5" width="10" height="14.5" rx="1.6" transform="rotate(9 14.5 12)"/></svg>Turn to the oracle</button></div>
@@ -198,7 +198,8 @@ const ROW=[null,-1.75,-.6,.5,1.5];let boxes=[];
 function build(){for(const b of boxes){b.tag.material.map.dispose();b.tag.material.dispose()}hang.clear();boxes=[];
  const cap=[16,14,11,8,5],all=54,n=people.length,cnt=cap.map(c=>Math.floor(c*n/all));let left=n-cnt.reduce((a,b)=>a+b,0);cap.map((c,i)=>[c*n/all-cnt[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)cnt[i]++});
  const slots=[];cnt.forEach((c,t)=>{for(let i=0;i<c;i++)slots.push([t,(i+[0,.5,.1,.6,.2][t])/c*TAU])});
- people.forEach((p,i)=>{const[t,a]=slots[(i*10)%n]||slots[i],si=(i*3+(i>>2))%4,s=SH[si],q=GEO[si],[m1,m2]=wrap(i),g=new THREE.Group(),lid=new THREE.Group();
+ const gcd=(a,b)=>b?gcd(b,a%b):a;let step=10;while(gcd(step,n)>1)step++; /* langkah harus koprima dengan n, supaya kotak tidak bertumpuk */
+ people.forEach((p,i)=>{const[t,a]=slots[(i*step)%n],si=(i*3+(i>>2))%4,s=SH[si],q=GEO[si],[m1,m2]=wrap(i),g=new THREE.Group(),lid=new THREE.Group();
   lid.add(new THREE.Mesh(q.lid,m1),new THREE.Mesh(q.rl,m2));lid.position.y=s.h;g.add(new THREE.Mesh(q.body,m1),new THREE.Mesh(q.rb,m2),lid);if(t)g.add(mesh(gTh,GOLD,0,s.h+(s.r?.55:.42),0));
   const tag=new THREE.Mesh(gTag,new THREE.MeshBasicMaterial({map:tagTex(p.name,p.letters.length),transparent:true,alphaTest:.4,fog:false}));tag.position.set(0,t?-.13:.13,s.d/2+(t?.02:.07));g.add(tag);
   const r=t?rad(ROW[t])+.34:2.72;g.position.set(Math.sin(a)*r,t?ROW[t]-s.h/2:G+.02,Math.cos(a)*r);g.rotation.y=a;g.traverse(o=>o.userData.p=p);hang.add(g);boxes.push({p,g,lid,tag,a,t,h:s.h,ph:rand()*TAU})})}
@@ -261,7 +262,7 @@ const h2=t=>el('h2',{id:'st',textContent:t}),P=t=>el('p',{textContent:t}),go=(t,
 const wait=t=>new Promise(r=>setTimeout(r,still?0:t));let turn=0;
 const open=()=>people.filter(p=>p.letters.length);
 function tapBox(p){read(p)}
-const citizen=n=>{const w=n.toLowerCase().split(/[^\p{L}]+/u);return people.find(x=>x.name!='Tarry'&&w.includes(x.name.toLowerCase()))};
+const citizen=n=>{const w=n.toLowerCase().split(/[^\p{L}]+/u);return people.find(x=>x.name!='Tarry'&&x.name==n)||people.find(x=>x.name!='Tarry'&&w.includes(x.name.toLowerCase()))};
 function replyHead(p,g){if(g.sender=='Tarry')return[];const w=citizen(g.sender);if(p.name!='Tarry'&&w!=p)return[];const i=document.createElement('template');i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 4 11.5 9.5 17M4.5 11.5H14a6 6 0 0 1 6 6v1"/></svg>';
  return[el('div',{className:'re'},i.content.firstChild,el('div',{},el('b',{textContent:`${w?w.name:g.sender} replied to Tarry’s letter`}),w&&w!=p&&w.letters.some(l=>l.sender=='Tarry')?txt('Re: For '+w.name,()=>read(w)):''))]}
 async function read(p){const my=++turn,b=find(p.id),has=p.letters.length;$('sheet').classList.remove('on');document.body.classList.add('busy');if(b){face(b);if(has)setTimeout(()=>{if(my==turn){lidK=b;burst(b,50)}},still?0:450)}
@@ -314,7 +315,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC||!wantMusic)return;if(a
 /* ---------- mulai ---------- */
 $('mine').onclick=names;
 (async()=>{const got=board();try{await Promise.race([document.fonts.load('italic 700 60px Playfair'),new Promise(r=>setTimeout(r,2500))])}catch{}
- const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();$('mine').hidden=false;if(open().length){$('tag').textContent='The gold ones are open to read.';size()}}
+ const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();$('cnt').textContent=`${r.length} letters for ${r.length} friends.`;$('mine').hidden=false;if(open().length){$('tag').textContent='The gold ones are open to read.';size()}}
  if(location.hash=='#oracle')flip(true)})();
 if(LIVE)document.body.append(el('script',{src:'/views.js'}));
 }

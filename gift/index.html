@@ -192,6 +192,7 @@ function build(){for(const b of boxes){b.tag.material.map.dispose();b.tag.materi
   lid.add(new THREE.Mesh(q.lid,m1),new THREE.Mesh(q.rl,m2));lid.position.y=s.h;g.add(new THREE.Mesh(q.body,m1),new THREE.Mesh(q.rb,m2),lid);if(t)g.add(mesh(gTh,GOLD,0,s.h+(s.r?.55:.42),0));
   const tag=new THREE.Mesh(gTag,new THREE.MeshBasicMaterial({map:tagTex(p.name,p.mine),transparent:true,alphaTest:.4,fog:false}));tag.position.set(0,t?-.13:.13,s.d/2+(t?.02:.07));g.add(tag);
   const r=t?rad(ROW[t])+.34:2.72;g.position.set(Math.sin(a)*r,t?ROW[t]-s.h/2:G+.02,Math.cos(a)*r);g.rotation.y=a;if(p.mine)g.scale.setScalar(1.45);g.traverse(o=>o.userData.p=p);hang.add(g);boxes.push({p,g,lid,tag,a,t,h:s.h,ph:rand()*TAU})})}
+const mineBox=()=>boxes.find(b=>b.p.mine);
 const find=id=>boxes.find(b=>b.p.id==id);
 
 /* ---------- Santa ---------- */
@@ -262,7 +263,7 @@ async function read(p){if(!await go2(p,1350))return;
 function invite(){turn++;sheet(h2('Dear '+me.name+','),el('div',{className:'shut'},P('You’re invited to de Muse Village.'),P('This access is specially for you, and only you.'),P('Find your name in gold, then tap it to read.'),seal()),go('Come in',()=>{mem['in_'+code]=1;save();close()}))}
 function write(){turn++;const b=find(host()?host().id:0);if(b)face(b);const m=el('textarea',{id:'f-msg',maxLength:3000,value:(mem[code]||''),oninput:()=>{mem[code]=m.value;save()}});
  sheet(h2('For Tarry'),form(lab('Your letter',m),'Send it to Tarry',async()=>{const v=m.value.trim();if(!v)return{error:'empty'};const r=await rpc('kado_guest_reply',{p_code:code,p_body:v});if(!r||r.error)return r||{error:'net'};me.replies.push(v);delete mem[code];save();
-  lidK=b;burst(b);sheet(h2('It’s in Tarry’s box'),P('Thank you, '+me.name+'. Happy New Year!'),go('Back to the village',close))}),P('Only Tarry can read it.'))}
+  lidK=b;burst(b);sheet(h2('It’s in Tarry’s box'),P('Thank you, '+me.name+'. Happy New Year!'),go('Back to the village',close))}),P('It goes straight to Tarry.'))}
 
 /* ---------- Jingle Bells (J. Pierpont, 1857, domain publik), kotak musik yang disintesis di sini ---------- */
 let AC=null,out,noise,nextT=0,pos=0,timer=0,wantMusic=!mem.mute;
@@ -296,7 +297,10 @@ $('mine').onclick=()=>read(mine());
 (async()=>{const got=code?rpc('kado_guest',{p_code:code}):null;try{await Promise.race([document.fonts.load('italic 700 60px Playfair'),new Promise(r=>setTimeout(r,2500))])}catch{}
  const g=await got;if(g&&g.error)return sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));
  if(!g)return sheet(h2('de Muse Village'),P('You need your own invitation to come in. Ask Tarry for yours.'));
- me=g;people=[{id:'me',name:g.name,mine:true},...g.people.map((n,i)=>({id:'s'+i,name:n}))];build();
+ me=g;people=g.people.map((n,i)=>({id:'s'+i,name:n}));
+ /* Tarry tetap di kotaknya sendiri (urutan 0, depan bawah, sama dengan desa kelas); kotak tamu di sebelahnya */
+ {const n=people.length+1,gcd=(a,b)=>b?gcd(b,a%b):a;let step=10,i=1;while(gcd(step,n)>1)step++;while(i<n-1&&i*step%n!=1)i++;people.splice(i,0,{id:'me',name:g.name,mine:true})}
+ build();spin=-mineBox().a/2;
  $('l1').textContent=g.name+', you’re invited.';$('l2').textContent='Tap your name in gold.';$('mine').hidden=false;size();
  if(!mem['in_'+code])setTimeout(()=>{if(!document.body.classList.contains('busy'))invite()},still?0:1100)})();
 }
