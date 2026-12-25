@@ -262,7 +262,7 @@ async function read(p){if(!await go2(p,1350))return;
 function invite(){turn++;sheet(h2('Dear '+me.name+','),el('div',{className:'shut'},P('You’re invited to de Muse Village.'),P('This access is specially for you, and only you.'),P('Find your name in gold, then tap it to read.'),seal()),go('Come in',()=>{mem['in_'+code]=1;save();close()}))}
 function write(){turn++;const b=find(host()?host().id:0);if(b)face(b);const m=el('textarea',{id:'f-msg',maxLength:3000,value:(mem[code]||''),oninput:()=>{mem[code]=m.value;save()}});
  sheet(h2('For Tarry'),form(lab('Your letter',m),'Send it to Tarry',async()=>{const v=m.value.trim();if(!v)return{error:'empty'};const r=await rpc('kado_guest_reply',{p_code:code,p_body:v});if(!r||r.error)return r||{error:'net'};me.replies.push(v);delete mem[code];save();
-  lidK=b;burst(b);sheet(h2('It’s in Tarry’s box'),P('Thank you, '+me.name+'. Merry Christmas!'),go('Back to the village',close))}),P('Only Tarry can read it.'))}
+  lidK=b;burst(b);sheet(h2('It’s in Tarry’s box'),P('Thank you, '+me.name+'. Happy New Year!'),go('Back to the village',close))}),P('Only Tarry can read it.'))}
 
 /* ---------- Jingle Bells (J. Pierpont, 1857, domain publik), kotak musik yang disintesis di sini ---------- */
 let AC=null,out,noise,nextT=0,pos=0,timer=0,wantMusic=!mem.mute;
