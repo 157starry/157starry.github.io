@@ -303,6 +303,9 @@
     .s-heart .nb{--m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M50 88C20 66 2 48 2 28C2 12 14 2 28 2C38 2 46 8 50 16C54 8 62 2 72 2C86 2 98 12 98 28C98 48 80 66 50 88Z'/></svg>");aspect-ratio:10/9;padding:14% 20% 30%}
     .s-heart .txt{font-size:22px;line-height:1.1}.s-heart .sign{font-size:18px;margin-top:4px}.s-heart .dsm{margin-top:2px}
     .s-heart .washi{top:6%;left:26%;width:70px}
+    /* longer heart notes: the heart itself grows until the words fit (heartFit in the JS, Dec 2026) */
+    .s-heart.grow{max-width:none;flex:none}.s-heart.grow .nb{justify-content:flex-start;padding-bottom:0}.s-heart.grow .txt span{text-wrap:balance}
+    .s-heart.hscroll .txt{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
     /* torn paper, with a second sheet behind */
     .s-torn{filter:drop-shadow(0 1px 1px rgba(58,42,46,.12)) drop-shadow(0 10px 10px rgba(58,42,46,.18))}
     .s-torn::before{content:"";position:absolute;inset:6px -6px -6px 6px;background:#E8D2D3;transform:rotate(3deg);
@@ -1075,16 +1078,57 @@
       if (!more && h) { h.remove(); h = null; }
       sc.onscroll = () => { const end = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4; sc.classList.toggle("end", end); if (h) h.classList.toggle("gone", end); };
     }); }
+    // Heart notes: short words keep the normal size. When the words don't fit, the heart gets bigger (same lettering).
+    // Only where there is no more room (phones) does it get a little taller, then the letters a little smaller.
+    const HEART = new Path2D("M50 88C20 66 2 48 2 28C2 12 14 2 28 2C38 2 46 8 50 16C54 8 62 2 72 2C86 2 98 12 98 28C98 48 80 66 50 88Z");
+    const HCTX = document.createElement("canvas").getContext("2d");
+    function heartRoom(el, pad) {                                         // true = every line sits inside the heart, with `pad` px to spare
+      const nb = el.querySelector(".nb"), b = nb.getBoundingClientRect(), rs = [];
+      nb.querySelectorAll(".txt span, .ctx, .sign, .dsm, .nlink").forEach((e) => { const r = document.createRange(); r.selectNodeContents(e); rs.push(...r.getClientRects()); });
+      return rs.every((r) => { const y0 = r.top + 3 - pad / 2, y1 = r.bottom - 3 + pad / 2;
+        for (let i = 0; i <= 8; i++) { const px = (r.left - pad + (r.width + 2 * pad) * i / 8 - b.left) / b.width * 100;
+          for (const y of [y0, y1]) if (!HCTX.isPointInPath(HEART, px, (y - b.top) / b.height * 90)) return false; }
+        return true; });
+    }
+    function heartFit(el, room) {                                         // returns the width the heart needs, or 0 for the normal size
+      const nb = el.querySelector(".nb"), txt = el.querySelector(".txt");
+      el.classList.remove("grow", "hscroll"); el.style.width = nb.style.padding = nb.style.aspectRatio = txt.style.fontSize = txt.style.maxHeight = "";
+      el.style.transition = "none"; el.style.transform = "none";
+      const done = (w) => { el.style.transform = ""; void el.offsetWidth; el.style.transition = ""; return w; };
+      if (heartRoom(el, 2)) return done(0);
+      el.classList.add("grow");
+      const cap = Math.min(room, 480), from = Math.min(300, cap);
+      const tryAt = (w, tall) => {
+        el.style.width = w + "px"; nb.style.aspectRatio = `10/${9 * tall}`;
+        for (const pad of [18, 14, 10]) for (const top of [.2, .23, .26, .17]) for (const side of [.16, .2, .13, .24]) {
+          nb.style.padding = `${Math.round(w * top * tall)}px ${Math.round(w * side)}px 0`;
+          if (heartRoom(el, pad)) return true;
+        }
+        return false;
+      };
+      for (let w = from; w <= cap; w += 10) if (tryAt(w, 1)) return done(w);
+      for (const tall of [1.08, 1.16]) if (tryAt(cap, tall)) return done(cap);
+      for (let fs = 21; fs >= 17; fs--) { txt.style.fontSize = fs + "px"; if (tryAt(cap, 1.16)) return done(cap); }
+      nb.style.padding = `${Math.round(cap * .23)}px ${Math.round(cap * .2)}px 0`; txt.style.maxHeight = Math.round(cap * .4) + "px"; el.classList.add("hscroll");
+      return done(cap);
+    }
     function layout(force) {
       const box = $("notes"), items = [...box.querySelectorAll(".note")].sort((a, b) => a.dataset.i - b.dataset.i);
       if (!items.length || $("verbumView").hidden) return;
       const n = Math.max(1, Math.floor(box.clientWidth / 280));
-      if (!force && box.dataset.n == n) return;
-      box.dataset.n = n;
+      const hearts = items.filter((it) => it.classList.contains("s-heart"));
+      if (!force && box.dataset.n == n && !(hearts.length && box._w !== box.clientWidth)) return;
+      box.dataset.n = n; box._w = box.clientWidth;
+      const need = new Map(hearts.map((h) => [h, heartFit(h, box.clientWidth + (n === 1 ? 24 : 0))]));
+      const big = Math.max(0, ...need.values()) - 24;                     // a big heart may lean 12px into the gap on each side
+      let nc = n; while (nc > 1 && big > 0 && (box.clientWidth - big - 30 * (nc - 1)) / (nc - 1) < 225) nc--;
+      let wide = null;                                                    // the one column that makes room for big hearts
       box.innerHTML = "";
-      const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "ncol"; box.appendChild(c); return c; });
+      const cols = Array.from({ length: nc }, () => { const c = document.createElement("div"); c.className = "ncol"; box.appendChild(c); return c; });
       // newest first; each card goes to the currently shortest column, so the columns end (almost) level
-      items.forEach((it) => { let c = cols[0]; for (const k of cols) if (k.offsetHeight < c.offsetHeight - 2) c = k; c.appendChild(it); });
+      items.forEach((it) => { let c = cols[0]; for (const k of cols) if (k.offsetHeight < c.offsetHeight - 2) c = k;
+        if (nc > 1 && need.get(it) > c.clientWidth + 24) { c = wide = wide || c; wide.style.flex = `0 0 ${big}px`; }
+        c.appendChild(it); });
       xfit();
     }
     let lt; window.addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(() => { layout(); leonaSync(); }, 150); });
