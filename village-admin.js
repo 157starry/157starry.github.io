@@ -1,6 +1,7 @@
 // ============================================================
 //  s(T☆R)light · Keeper's room › Village Letters (demusevillage)
-//  Write, edit and remove letters. Needs demusevillage.sql.
+//  Write, edit and remove letters, and choose which ones visitors
+//  can read on village/. Needs demusevillage.sql.
 // ============================================================
 window.VillageAdmin = (function () {
   const { sb, esc, toast } = SL;
@@ -15,15 +16,16 @@ window.VillageAdmin = (function () {
   const WHY = { keeper: "Sign in again first.", empty: "The letter is empty.", gone: "That box is no longer here.", busy: "Busy right now, try again shortly.", tarry: "Sign in again first." };
   const fail = (error, data) => (error ? error.message : data && data.error ? WHY[data.error] || data.error : "");
 
-  let people = [], mine = {}, letters = {}, openId = null, turn = 0;
+  let people = [], mine = {}, letters = {}, shown = new Set(), openId = null, turn = 0;
 
   async function render(list) {
     const my = ++turn;
     openId = null;
-    const { data, error } = await sb.rpc("kado_board");
+    const [{ data, error }, vis] = await Promise.all([sb.rpc("kado_board"), sb.rpc("kado_shown")]);
     if (my !== turn) return;
+    if (!error && vis.error) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(vis.error.message)}</div>`; return; }
     if (error || !data || !data.mine) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(error ? error.message : "Sign in again first.")}</div>`; return; }
-    people = data.people; mine = data.mine; letters = {};
+    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String));
     const all = await Promise.all(people.map((p) => sb.rpc("kado_read", { p_person: p.id })));
     if (my !== turn) return;
     if (all.some((r) => r.error)) { list.innerHTML = `<div class="empty">Couldn't load the letters. Try again.</div>`; return; }
@@ -33,16 +35,21 @@ window.VillageAdmin = (function () {
   // letters by friends = everything except the Keeper's own (always first when it exists)
   const others = (id) => (mine[id] ? letters[id].slice(1) : letters[id]);
 
+  const isOpen = (l) => shown.has(String(l.id));
+  const words = (t) => (t.trim().match(/\S+/g) || []).length;
+  const toggle = (l) => `<button type="button" class="b line" data-show="${esc(String(l.id))}" aria-pressed="${isOpen(l)}">${isOpen(l) ? "Open to visitors · seal it" : "Sealed · open to visitors"}</button>`;
+
   function draw(list) {
     const done = people.filter((p) => mine[p.id]).length;
-    list.innerHTML = `<div class="top" style="margin-bottom:12px"><b>${done} of ${people.length} written</b>
-        <a class="b line" href="demusevillage/" target="_blank" rel="noopener">Open the village</a></div>`
+    list.innerHTML = `<div class="top" style="margin-bottom:12px"><b>${done} of ${people.length} written · ${shown.size} open to visitors</b>
+        <a class="b line" href="village/" target="_blank" rel="noopener">See it as a visitor</a>
+        <a class="b line" href="demusevillage/" target="_blank" rel="noopener">Open the class village</a></div>`
       + people.map((p) => {
-        const n = others(p.id).length, d = getDraft(p.id);
+        const n = others(p.id).length, d = getDraft(p.id), op = letters[p.id].filter(isOpen).length, w = mine[p.id] ? words(mine[p.id]) : 0;
         const badge = mine[p.id] ? `<span class="badge g">written ✓</span>` : d ? `<span class="badge">draft</span>` : "";
         return `<div class="row" style="flex-wrap:wrap" data-p="${esc(p.id)}">
-          <button type="button" class="t" style="text-align:left;background:none" aria-expanded="${openId === p.id}"><b>${esc(p.name)}${badge}</b>
-          <span>${n ? `${n} letter${n > 1 ? "s" : ""} from friends` : "no letters from friends yet"}</span></button>
+          <button type="button" class="t" style="text-align:left;background:none" aria-expanded="${openId === p.id}"><b>${esc(p.name)}${badge}${op ? `<span class="badge">open${op > 1 ? " · " + op : ""}</span>` : ""}</b>
+          <span>${w ? `${w} words · ` : ""}${n ? `${n} letter${n > 1 ? "s" : ""} from friends` : "no letters from friends yet"}</span></button>
           ${openId === p.id ? panel(p) : ""}</div>`;
       }).join("");
     list.querySelectorAll("[data-p]").forEach((row) => bind(list, row));
@@ -56,9 +63,10 @@ window.VillageAdmin = (function () {
       <p class="hint">Line breaks are kept. Drafts stay in this browser until you save. Everyone with the link can read saved letters.</p>
       <div class="error"></div>
       <button type="button" class="b pink" data-save>${mine[p.id] ? "Save changes" : "Put it in the box"}</button>
-      ${mine[p.id] ? `<button type="button" class="danger" data-del="${esc(String(letters[p.id][0].id))}" style="margin-left:12px">Delete my letter</button>` : ""}
+      ${mine[p.id] ? `<button type="button" class="danger" data-del="${esc(String(letters[p.id][0].id))}" style="margin-left:12px">Delete my letter</button>
+        <div style="margin-top:12px">${toggle(letters[p.id][0])}</div>` : ""}
       ${others(p.id).map((l) => `<div class="preview" style="margin-top:12px"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif)">${esc(l.body)}</div>
-        <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:10px"><b>${esc(l.sender)}</b><button type="button" class="danger" data-del="${esc(String(l.id))}">Delete</button></p></div>`).join("")}
+        <p style="margin:8px 0 0;display:flex;justify-content:space-between;gap:10px"><b>${esc(l.sender)}</b><button type="button" class="danger" data-del="${esc(String(l.id))}">Delete</button></p>${toggle(l)}</div>`).join("")}
     </div>`;
   }
 
@@ -89,6 +97,16 @@ window.VillageAdmin = (function () {
       if (openId === id) openId = null;
       draw(list);
     };
+    row.querySelectorAll("[data-show]").forEach((b) => b.onclick = async () => {
+      b.disabled = true; err.textContent = "";
+      const on = !shown.has(b.dataset.show), t = turn;
+      const { data, error } = await sb.rpc("kado_set_shown", { p_id: Number(b.dataset.show), p_on: on });
+      const why = fail(error, data);
+      if (why) { b.disabled = false; err.textContent = "Couldn't change it: " + why; return; }
+      if (t !== turn) return;
+      on ? shown.add(b.dataset.show) : shown.delete(b.dataset.show);
+      toast(on ? "Open to visitors ✧" : "Sealed"); draw(list);
+    });
     row.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Delete for good?"; return; }
       b.disabled = true;
@@ -96,7 +114,7 @@ window.VillageAdmin = (function () {
       const { data, error } = await sb.rpc("kado_delete", { p_id: Number(b.dataset.del) });
       const why = fail(error, data);
       if (why) { b.disabled = false; err.textContent = "Couldn't delete: " + why; return; }
-      const t = turn; if (own) { delete mine[id]; setDraft(id, null); } toast("Deleted");
+      const t = turn; shown.delete(b.dataset.del); if (own) { delete mine[id]; setDraft(id, null); } toast("Deleted");
       const ok = await refresh(); if (t !== turn) return;
       ok ? draw(list) : render(list);
     });

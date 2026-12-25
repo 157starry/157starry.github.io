@@ -70,3 +70,35 @@ revoke all on function public.kado_board(), public.kado_read(uuid), public.kado_
 grant execute on function public.kado_board(), public.kado_read(uuid), public.kado_send(uuid,text,text) to anon, authenticated;
 grant execute on function public.kado_delete(bigint) to authenticated;
 notify pgrst, 'reload schema';
+
+-- ===== 25 Des 2026: surat yang boleh dibaca pengunjung di village/ (sudah dijalankan) =====
+alter table public.kado_letters add column if not exists shown boolean not null default false;
+
+-- hanya surat yang dibuka Keeper; kotak lain datang dengan nama saja, tanpa id
+create or replace function public.kado_show() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('name', p.name, 'letters', coalesce(s.l, '[]'::jsonb)) order by p.position), '[]'::jsonb)
+  from public.kado_people p left join lateral (
+    select jsonb_agg(jsonb_build_object('sender', sender, 'body', body) order by by_keeper desc, id) l
+    from public.kado_letters where person = p.id and shown) s on true
+$$;
+
+create or replace function public.kado_shown() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case when coalesce(public.quefory_is_keeper(), false)
+    then (select coalesce(jsonb_agg(id), '[]'::jsonb) from public.kado_letters where shown) end
+$$;
+
+create or replace function public.kado_set_shown(p_id bigint, p_on boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not coalesce(public.quefory_is_keeper(), false) then return jsonb_build_object('error','keeper'); end if;
+  update public.kado_letters set shown = coalesce(p_on, false) where id = p_id;
+  if not found then return jsonb_build_object('error','gone'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+revoke all on function public.kado_show(), public.kado_shown(), public.kado_set_shown(bigint, boolean) from public, anon, authenticated;
+grant execute on function public.kado_show() to anon, authenticated;
+grant execute on function public.kado_shown(), public.kado_set_shown(bigint, boolean) to authenticated;
+notify pgrst, 'reload schema';
