@@ -503,6 +503,25 @@
     @keyframes skTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
     @media (prefers-reduced-motion:reduce){.starry .txt span,.starry .word,.starry .ttl,.starry .bt,.starry .glit i{animation:none}.starry .glit i{opacity:.7}}
 
+    /* ===== Ruby glitter: red glitter paper, same gold ink as Starry (any shape, all year; builds on .starry) ===== */
+    .ruby{--veil:radial-gradient(75% 62% at 50% 50%,rgba(110,8,30,.58),rgba(110,8,30,.12) 100%)}
+    .starry.ruby:not(.s-fold) .nb,.starry.ruby.s-fold .nb::before,.ruby .env,.ruby.s-book .bcover{background:var(--veil),linear-gradient(135deg,rgba(255,150,160,.2),transparent 38%,rgba(70,0,16,.3)),var(--glitter,none) 0 0/180px 180px,var(--nc)}
+    .ruby .env .flap{background:linear-gradient(180deg,rgba(255,170,180,.26),rgba(255,150,165,.06) 70%,rgba(70,0,16,.4)),var(--glitter,none) 0 0/180px 180px,var(--nc);filter:none}
+    .starry.ruby .nb{box-shadow:0 1px 2px rgba(80,6,22,.22),0 14px 26px -12px rgba(80,6,22,.55)}
+    .starry.ruby.s-stamp .nb,.starry.ruby.s-torn .nb,.starry.ruby.s-fold .nb,.starry.ruby.mask .nb,.starry.ruby.s-star .nb{box-shadow:none}
+    .starry.ruby .dstamp{background:rgba(90,4,22,.55)}
+    .starry.ruby.s-torn::before{background:#7A1026}
+    .starry.ruby.s-fold .nb::after{background:linear-gradient(315deg,transparent 50%,rgba(243,217,143,.4) 50%,rgba(80,4,20,.35))}
+    .ruby .ctx,.ruby .dsm,.ruby .hintx,.ruby .open,.ruby .pg{color:#F0D49A}
+    .ruby .env .open{background:none;box-shadow:none;border:0}
+    .ruby .env .ttl,.ruby .env .open{z-index:2}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      .starry.ruby .txt span,.starry.ruby .word,.starry.ruby .ttl,.starry.ruby .bt{filter:drop-shadow(0 1px 1px rgba(60,0,14,.55));
+        background-image:linear-gradient(100deg,#DDB062 0%,#FBE6AE 22%,#E9C377 40%,#FFF4D2 52%,#E0B566 66%,#F8DE9E 82%,#DDB062 100%)}}
+    .starry.ruby.s-star .after{--mauve:#8F2438;--muted:#7D5A62}
+    .starry.ruby.s-star .after .ctx,.starry.ruby.s-star .after .dsm{color:#7D5A62}
+    .starry.ruby.s-star .after .sign{color:#8F2438}
+
     /* ===== Lumina(Ry): theory cards + constellation map ===== */
     @media (max-width:440px){.ltabs{gap:16px}.ltabs button{font-size:18px}}
     .lm-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:2px 0 12px}
@@ -800,11 +819,11 @@
 
     // ---------- Scrip(Ta) | Verbum Diei ----------
     const { hash } = SL;
-    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E", starry: "#232A5C", parchment: "#EEDDB4",
+    const COLORS = { cream: "#F8F1E3", pink: "#EDD3D9", lilac: "#E6E1F1", blue: "#E3ECF3", green: "#E7EEDD", christmas: "#A8232E", starry: "#232A5C", ruby: "#A3142F", parchment: "#EEDDB4",
       polka: "#F8F1E3", polkapink: "#EDD3D9", polkalilac: "#E6E1F1", polkablue: "#E3ECF3" };
     // polka dot papers: dot colour per paper
     // watercolour tint inside booklets & letters, by cover colour
-    const ACC = { cream: "#B07A86", pink: "#C47F90", lilac: "#9585C2", blue: "#6F9BC2", green: "#86A873", polka: "#B07A86", polkapink: "#C47F90", polkalilac: "#9585C2", polkablue: "#6F9BC2", starry: "#C9A45C", christmas: "#B4262F" };
+    const ACC = { cream: "#B07A86", pink: "#C47F90", lilac: "#9585C2", blue: "#6F9BC2", green: "#86A873", polka: "#B07A86", polkapink: "#C47F90", polkalilac: "#9585C2", polkablue: "#6F9BC2", starry: "#C9A45C", ruby: "#B4263F", christmas: "#B4262F" };
     const DOTS = { polka: "rgba(176,122,134,.42)", polkapink: "rgba(255,255,255,.8)", polkalilac: "rgba(255,255,255,.8)", polkablue: "rgba(255,255,255,.85)" };
     const SEAL = `<span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 9l2.6 7.4 7.8.2-6.2 4.8 2.2 7.5L20 24.5l-6.4 4.4 2.2-7.5-6.2-4.8 7.8-.2z" fill="rgba(255,236,240,.55)"/></svg></span>`;
     const polkaOf = (x) => (DOTS[x.color] ? { cls: " polka", css: `;--dc:${DOTS[x.color]}` } : { cls: "", css: "" });
@@ -924,9 +943,27 @@
       }
       return `<span class="glit" aria-hidden="true">${s}</span>`; };
 
+    // Ruby glitter: a small seamless tile of fine grains, drawn once in the browser the first time a ruby note shows up
+    let glitterOn = false;
+    function glitter() {
+      if (glitterOn) return; glitterOn = true;
+      try {
+        const n = 360, c = document.createElement("canvas"); c.width = c.height = n;
+        const g = c.getContext("2d"); let q = 41; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
+        const TONES = ["#6E0A20", "#7F0D26", "#C2203F", "#D8344F", "#EE5A70", "#FF8E9C", "#FFC9C6", "#FFE3B0"], W = [.24, .48, .68, .82, .91, .96, .985, 1];
+        for (let i = 0; i < 9000; i++) {
+          const k = rnd(), t = W.findIndex((w) => k <= w), z = 1.4 + rnd() * 2.2, x = rnd() * n, y = rnd() * n, a = rnd() * 3.14;
+          g.fillStyle = TONES[t]; g.globalAlpha = .45 + rnd() * .5;
+          for (const dx of x < 5 ? [0, n] : x > n - 5 ? [0, -n] : [0]) for (const dy of y < 5 ? [0, n] : y > n - 5 ? [0, -n] : [0]) { g.save(); g.translate(x + dx, y + dy); g.rotate(a); g.fillRect(-z / 2, -z / 2, z, z * .8); g.restore(); }
+        }
+        document.documentElement.style.setProperty("--glitter", `url(${c.toDataURL("image/png")})`);
+      } catch {}
+    }
+
     function noteHtml(x) {
       if (x.color === "christmas") return xmasHtml(x);
-      if (x.color === "starry" && !x._sk) return noteHtml({ ...x, _sk: 1 }).replace('class="note ', 'class="note starry ').replace('<div class="nb">', `<div class="nb">${GLIT(x)}`);
+      if (x.color === "ruby") glitter();
+      if ((x.color === "starry" || x.color === "ruby") && !x._sk) return noteHtml({ ...x, _sk: 1 }).replace('class="note ', `class="note starry ${x.color === "ruby" ? "ruby " : ""}`).replace('<div class="nb">', `<div class="nb">${GLIT(x)}`);
       if (x.color === "parchment" && !x._pk) return noteHtml({ ...x, _pk: 1 }).replace('class="note ', 'class="note old ');
       const shape = x.shape || "square";
       const style = `--nc:${COLORS[x.color] || COLORS.cream};--r:${(hash(x.id) * 4 - 2).toFixed(1)}deg`;
