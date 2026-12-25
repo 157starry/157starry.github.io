@@ -13,19 +13,19 @@ window.VillageAdmin = (function () {
     if (text == null) delete m.draft[id]; else m.draft[id] = text;
     try { localStorage.setItem(STORE, JSON.stringify(m)); } catch {}
   }
-  const WHY = { keeper: "Sign in again first.", empty: "The letter is empty.", gone: "That box is no longer here.", long: "Too long, 3000 characters at most.", busy: "Busy right now, try again shortly.", tarry: "Sign in again first." };
+  const WHY = { keeper: "Sign in again first.", empty: "The letter is empty.", gone: "That box is no longer here.", name: "Add a name, 24 letters at most.", long: "Too long, 3000 characters at most.", busy: "Busy right now, try again shortly.", tarry: "Sign in again first." };
   const fail = (error, data) => (error ? error.message : data && data.error ? WHY[data.error] || data.error : "");
 
-  let people = [], mine = {}, letters = {}, shown = new Set(), fixed = {}, fixing = null, openId = null, turn = 0;
+  let people = [], mine = {}, letters = {}, shown = new Set(), fixed = {}, fixing = null, guests = [], openG = null, openId = null, turn = 0;
 
   async function render(list) {
     const my = ++turn;
     openId = null;
-    const [{ data, error }, vis, txt] = await Promise.all([sb.rpc("kado_board"), sb.rpc("kado_shown"), sb.rpc("kado_shown_text")]);
+    const [{ data, error }, vis, txt, gst] = await Promise.all([sb.rpc("kado_board"), sb.rpc("kado_shown"), sb.rpc("kado_shown_text"), sb.rpc("kado_guest_board")]);
     if (my !== turn) return;
     if (!error && (vis.error || txt.error)) { list.innerHTML = `<div class="empty">Couldn't load. ${esc((vis.error || txt.error).message)}</div>`; return; }
     if (error || !data || !data.mine) { list.innerHTML = `<div class="empty">Couldn't load. ${esc(error ? error.message : "Sign in again first.")}</div>`; return; }
-    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String)); fixed = txt.data || {}; fixing = null;
+    people = data.people; mine = data.mine; letters = {}; shown = new Set((vis.data || []).map(String)); fixed = txt.data || {}; fixing = null; guests = gst.data || []; openG = null;
     const all = await Promise.all(people.map((p) => sb.rpc("kado_read", { p_person: p.id })));
     if (my !== turn) return;
     if (all.some((r) => r.error)) { list.innerHTML = `<div class="empty">Couldn't load the letters. Try again.</div>`; return; }
@@ -53,7 +53,7 @@ window.VillageAdmin = (function () {
 
   function draw(list) {
     const done = people.filter((p) => mine[p.id]).length;
-    list.innerHTML = `<div class="top" style="margin-bottom:12px"><b>${done} of ${people.length} written · ${shown.size} open to visitors</b>
+    list.innerHTML = guestsHtml() + `<div class="top" style="margin:26px 0 12px"><b>${done} of ${people.length} written · ${shown.size} open to visitors</b>
         <a class="b line" href="village/" target="_blank" rel="noopener">See it as a visitor</a>
         <a class="b line" href="demusevillage/" target="_blank" rel="noopener">Open the class village</a></div>`
       + people.map((p) => {
@@ -65,6 +65,55 @@ window.VillageAdmin = (function () {
           ${openId === p.id ? panel(p) : ""}</div>`;
       }).join("");
     list.querySelectorAll("[data-p]").forEach((row) => bind(list, row));
+    bindGuests(list);
+  }
+
+  // ---------- personal villages: one tree and one private link per friend outside de Muse (page: gift/) ----------
+  const linkOf = (g) => `${location.origin}/gift/#${g.code}`;
+  function guestsHtml() {
+    const form = (g) => {
+      const k = g ? g.id : "new", d = getDraft("g_" + k);
+      return `<div style="flex-basis:100%">
+        <label class="lb" for="g_name">Their name</label><input class="field" id="g_name" maxlength="24" autocomplete="off" value="${esc(g ? g.name : "")}">
+        <label class="lb" for="g_letter">Your letter</label><textarea class="field" id="g_letter" maxlength="3000" style="min-height:200px">${esc(d ?? (g && g.letter) ?? "")}</textarea>
+        <p class="hint">Only the person with the link can read this, and only you can read the replies.</p>
+        <div class="error" id="g_err"></div>
+        <button type="button" class="b pink" data-gsave="${esc(k)}">${g ? "Save" : "Make the village"}</button>
+        ${g ? `<button type="button" class="b line" data-gcopy="${esc(g.id)}" style="margin-left:8px">Copy the link</button> <a class="b line" href="${esc(linkOf(g))}" target="_blank" rel="noopener">Open it</a>
+          <button type="button" class="danger" data-gdel="${esc(g.id)}" style="margin-left:12px">Delete this village</button>
+          ${g.replies.map((x) => `<div class="preview" style="margin-top:12px"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif)">${esc(x.body)}</div><p style="margin:8px 0 0"><b>${esc(g.name)}</b></p></div>`).join("")}` : ""}</div>`;
+    };
+    return `<div class="top" style="margin-bottom:12px"><b>Personal villages</b><button type="button" class="b line" data-gopen="new" aria-expanded="${openG === "new"}">${openG === "new" ? "Cancel" : "New village"}</button></div>`
+      + (openG === "new" ? `<div class="row" style="flex-wrap:wrap">${form(null)}</div>` : "")
+      + (guests.length ? guests.map((g) => `<div class="row" style="flex-wrap:wrap"><button type="button" class="t" data-gopen="${esc(g.id)}" style="text-align:left;background:none" aria-expanded="${openG === g.id}"><b>${esc(g.name)}${g.letter ? `<span class="badge g">written ✓</span>` : `<span class="badge">no letter yet</span>`}</b>
+          <span>${g.replies.length ? `${g.replies.length} ${g.replies.length > 1 ? "replies" : "reply"} to you` : "no reply yet"}</span></button>${openG === g.id ? form(g) : ""}</div>`).join("") : openG === "new" ? "" : `<p class="hint">One tree and one private link for each friend outside de Muse.</p>`);
+  }
+  function bindGuests(list) {
+    list.querySelectorAll("[data-gopen]").forEach((b) => b.onclick = () => { openG = openG === b.dataset.gopen ? null : b.dataset.gopen; draw(list); });
+    const save = list.querySelector("[data-gsave]"); if (!save) return;
+    const k = save.dataset.gsave, name = list.querySelector("#g_name"), body = list.querySelector("#g_letter"), err = list.querySelector("#g_err");
+    const reload = async () => { const { data, error } = await sb.rpc("kado_guest_board"); if (!error) guests = data || []; };
+    body.oninput = () => setDraft("g_" + k, body.value);
+    save.onclick = async () => {
+      err.textContent = ""; if (!name.value.trim()) { err.textContent = WHY.name; return; }
+      save.disabled = true; const t = turn;
+      const { data, error } = await sb.rpc("kado_guest_save", { p_id: k === "new" ? null : k, p_name: name.value.trim(), p_letter: body.value });
+      const why = fail(error, data);
+      if (why) { save.disabled = false; err.textContent = "Couldn't save: " + why; return; }
+      setDraft("g_" + k, null); await reload(); if (t !== turn) return;
+      openG = data.id; toast("Saved ✧"); draw(list);
+    };
+    const copy = list.querySelector("[data-gcopy]");
+    if (copy) copy.onclick = async () => { const u = linkOf(guests.find((g) => g.id === copy.dataset.gcopy)); try { await navigator.clipboard.writeText(u); toast("Link copied ✧"); } catch { prompt("Copy this link", u); } };
+    const del = list.querySelector("[data-gdel]");
+    if (del) del.onclick = async () => {
+      if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = "Delete the letter, link and replies?"; return; }
+      del.disabled = true; const t = turn;
+      const { data, error } = await sb.rpc("kado_guest_delete", { p_id: del.dataset.gdel });
+      const why = fail(error, data);
+      if (why) { del.disabled = false; err.textContent = "Couldn't delete: " + why; return; }
+      setDraft("g_" + k, null); await reload(); if (t !== turn) return; openG = null; toast("Deleted"); draw(list);
+    };
   }
 
   function panel(p) {

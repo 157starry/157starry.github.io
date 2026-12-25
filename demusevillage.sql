@@ -125,3 +125,8 @@ end $$;
 revoke all on function public.kado_shown_text(), public.kado_set_shown_text(bigint, text) from public, anon, authenticated;
 grant execute on function public.kado_shown_text(), public.kado_set_shown_text(bigint, text) to authenticated;
 notify pgrst, 'reload schema';
+
+-- ===== 25 Des 2026 malam: desa pribadi untuk teman di luar de Muse, halaman gift/ (sudah dijalankan) =====
+-- Tabel kado_guests (nama, kode link, surat) dan kado_guest_replies (balasan, hanya terlihat Keeper dan pemilik link).
+-- Fungsi umum: kado_guest(kode), kado_guest_reply(kode, isi). Fungsi Keeper: kado_guest_board(), kado_guest_save(id, nama, surat), kado_guest_delete(id).
+-- Skrip lengkapnya tersimpan di Supabase, Database > Migrations: kado_guest_trees.
