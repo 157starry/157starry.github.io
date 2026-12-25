@@ -274,3 +274,11 @@
 @keyframes sg-shake { 15% { transform: rotate(-4deg); } 35% { transform: rotate(3.5deg); } 55% { transform: rotate(-2deg); } 75% { transform: rotate(1deg); } }
 @keyframes sg-wave { 50% { transform: rotate(-8deg); } }
 .w-snow .sg-arm.r { animation-name: sg-wave-r; } @keyframes sg-wave-r { 50% { transform: rotate(8deg); } }
+
+/* Châtelaine 2027 — the planner's window */
+.w-tower { container-type: size; background: #1b1430; overflow: hidden; }
+.w-tower .tr-win { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+.w-tower .tr-win:focus-visible { outline: 3px solid #f6d88a; outline-offset: -5px; }
+.w-tower .tr-win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: 0; transition: opacity .9s ease; }
+.w-tower .tr-win img.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .w-tower .tr-win img { transition: none; } }

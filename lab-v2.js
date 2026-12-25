@@ -481,6 +481,21 @@ window.LAB_WORLDS = (function () {
     },
   });
 
+  // Châtelaine 2027 — the planner's window, no words on it; tap it and the day moves on
+  W.push({
+    test: (p) => /ch[aâ]telaine|\/planner\/?$/i.test(p.name + " " + p.url), cls: "w-tower", sticker: ["sealed ✧", "pink"],
+    html: () => `<button type="button" class="tr-win" aria-label="let the day move on">${["dawn", "day", "dusk", "night"].map((k) => `<img src="planner/sky-${k}.jpg" alt="">`).join("")}</button>`,
+    init(el) {
+      const im = [...el.querySelectorAll("img")];
+      let h = new Date().getHours();
+      try { h = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Singapore" }).format(new Date()); } catch (e) {}
+      let i = h < 6 || h >= 20 ? 3 : h < 10 ? 0 : h < 17 ? 1 : 2;
+      const show = () => im.forEach((x, n) => x.classList.toggle("on", n === i));
+      show();
+      el.querySelector(".tr-win").addEventListener("click", () => { i = (i + 1) % 4; show(); });
+    },
+  });
+
 const SANTAHAT = svg("0 0 60 50", `<path d="M8 38 Q22 2 50 14 L44 38 Z" fill="#D8342C" stroke="#3A2A2E" stroke-width="1.8" stroke-linejoin="round"/><rect x="4" y="34" width="46" height="12" rx="6" fill="#fff" stroke="#3A2A2E" stroke-width="1.8"/><circle cx="51" cy="13" r="6" fill="#fff" stroke="#3A2A2E" stroke-width="1.8"/>`);
   // where each character sits: [world test, svg, css position]
   const PEEKS = [
