@@ -56,7 +56,7 @@ header span{display:inline-block}
 </style>
 <main id="front">
 <div id="stage" aria-hidden="true"></div>
-<header><h1>de Muse Village</h1><p><span id="cnt">33 letters for 33 friends.</span> <span id="tag">Sealed with love.</span></p></header>
+<header><h1>de Muse Village</h1><p><span>Santa Tarry has hung a gift for you.</span> <span id="tag">Sealed with love.</span></p></header>
 <a id="lab" href="../lab.html" aria-label="Back to Starry Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <button id="mine" class="rnd" aria-label="Everyone in the village" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z"/></svg></button>
 <div id="dock"><button id="turn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6" width="10" height="14.5" rx="1.6" transform="rotate(-9 9.5 13)"/><rect x="9.5" y="4.5" width="10" height="14.5" rx="1.6" transform="rotate(9 14.5 12)"/></svg>Turn to the oracle</button></div>
@@ -315,7 +315,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC||!wantMusic)return;if(a
 /* ---------- mulai ---------- */
 $('mine').onclick=names;
 (async()=>{const got=board();try{await Promise.race([document.fonts.load('italic 700 60px Playfair'),new Promise(r=>setTimeout(r,2500))])}catch{}
- const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();$('cnt').textContent=`${r.length} letters for ${r.length} friends.`;$('mine').hidden=false;if(open().length){$('tag').textContent='The gold ones are open to read.';size()}}
+ const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();$('mine').hidden=false;if(open().length){$('tag').textContent='The gold ones are open to read.';size()}}
  if(location.hash=='#oracle')flip(true)})();
 if(LIVE)document.body.append(el('script',{src:'/views.js'}));
 }
