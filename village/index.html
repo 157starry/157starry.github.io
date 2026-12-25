@@ -196,13 +196,15 @@ const GOLD=mat(0xe9c27a,{roughness:.35,emissive:0x4a3208}),gTh=Cy(.007,.007,.42,
 const tagTex=(n,gold)=>tex(344,108,(c,w,h)=>{c.fillStyle=gold?'#ffd873':'#fffaf2';c.beginPath();const r=26,x=4,y=4,W=w-8,H=h-8;c.moveTo(x+r,y);c.arcTo(x+W,y,x+W,y+H,r);c.arcTo(x+W,y+H,x,y+H,r);c.arcTo(x,y+H,x,y,r);c.arcTo(x,y,x+W,y,r);c.fill();c.fillStyle='#3a1420';c.textAlign='center';c.textBaseline='middle';const z=6;c.scale(z,z);let s=11.5;do c.font=`italic 700 ${s}px Playfair,"Playfair Display",Georgia,serif`;while(c.measureText(n).width>(w-32)/z&&(s-=.25)>4);c.fillText(n,w/2/z,h/2/z+.4)});
 const ROW=[null,-1.75,-.6,.5,1.5];let boxes=[];
 function build(){for(const b of boxes){b.tag.material.map.dispose();b.tag.material.dispose()}hang.clear();boxes=[];
- const cap=[16,14,11,8,5],all=54,n=people.length,cnt=cap.map(c=>Math.floor(c*n/all));let left=n-cnt.reduce((a,b)=>a+b,0);cap.map((c,i)=>[c*n/all-cnt[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)cnt[i]++});
+ const cap=[16,14,11,8,5],all=54,n=people.filter(p=>!p.guest).length,cnt=cap.map(c=>Math.floor(c*n/all));let left=n-cnt.reduce((a,b)=>a+b,0);cap.map((c,i)=>[c*n/all-cnt[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)cnt[i]++});
  const slots=[];cnt.forEach((c,t)=>{for(let i=0;i<c;i++)slots.push([t,(i+[0,.5,.1,.6,.2][t])/c*TAU])});
  const gcd=(a,b)=>b?gcd(b,a%b):a;let step=10;while(gcd(step,n)>1)step++; /* langkah harus koprima dengan n, supaya kotak tidak bertumpuk */
- people.forEach((p,i)=>{const[t,a]=slots[(i*step)%n],si=(i*3+(i>>2))%4,s=SH[si],q=GEO[si],[m1,m2]=wrap(i),g=new THREE.Group(),lid=new THREE.Group();
+ /* teman di luar de Muse: kotak kecil di salju, di sela kotak depan mulai dari sebelah Tarry; 33 kotak lain tidak bergeser */
+ const nook=k=>{const c=cnt[0],j=k%c,o=k<c;return[0,(j%2?-1:1)*((j>>1)+(o?.5:1))/c*TAU,o?3.15:3.75]};let guest=0;
+ people.forEach((p,i)=>{const[t,a,R0=2.72]=p.guest?nook(guest++):slots[(i*step)%n],si=(i*3+(i>>2))%4,s=SH[si],q=GEO[si],[m1,m2]=wrap(i),g=new THREE.Group(),lid=new THREE.Group();
   lid.add(new THREE.Mesh(q.lid,m1),new THREE.Mesh(q.rl,m2));lid.position.y=s.h;g.add(new THREE.Mesh(q.body,m1),new THREE.Mesh(q.rb,m2),lid);if(t)g.add(mesh(gTh,GOLD,0,s.h+(s.r?.55:.42),0));
   const tag=new THREE.Mesh(gTag,new THREE.MeshBasicMaterial({map:tagTex(p.name,p.letters.length),transparent:true,alphaTest:.4,fog:false}));tag.position.set(0,t?-.13:.13,s.d/2+(t?.02:.07));g.add(tag);
-  const r=t?rad(ROW[t])+.34:2.72;g.position.set(Math.sin(a)*r,t?ROW[t]-s.h/2:G+.02,Math.cos(a)*r);g.rotation.y=a;g.traverse(o=>o.userData.p=p);hang.add(g);boxes.push({p,g,lid,tag,a,t,h:s.h,ph:rand()*TAU})})}
+  const r=t?rad(ROW[t])+.34:R0;if(p.guest){g.scale.setScalar(.66);tag.scale.setScalar(1.15)}g.position.set(Math.sin(a)*r,t?ROW[t]-s.h/2:G+.02,Math.cos(a)*r);g.rotation.y=a;g.traverse(o=>o.userData.p=p);hang.add(g);boxes.push({p,g,lid,tag,a,t,h:s.h,ph:rand()*TAU})})}
 const find=id=>boxes.find(b=>b.p.id==id);
 
 /* ---------- Santa ---------- */

@@ -138,7 +138,7 @@ alter table public.kado_guest_replies add column if not exists shown boolean not
 
 create or replace function public.kado_show() returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('name', x.name, 'letters', x.l) order by x.grp, x.pos, x.at), '[]'::jsonb) from (
+  select coalesce(jsonb_agg(jsonb_build_object('name', x.name, 'letters', x.l, 'guest', x.grp = 1) order by x.grp, x.pos, x.at), '[]'::jsonb) from (
     select 0 grp, p.position pos, null::timestamptz at, p.name, coalesce((
       select jsonb_agg(jsonb_build_object('sender', k.sender, 'body', coalesce(k.shown_body, k.body)) order by k.by_keeper desc, k.id)
       from public.kado_letters k where k.person = p.id and k.shown), '[]'::jsonb) l
