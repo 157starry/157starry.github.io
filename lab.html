@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Lora:ital@0;1&family=Courier+Prime&family=Press+Start+2P&family=Fredoka:wght@400;600&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Lora:ital@0;1&family=Courier+Prime&family=Press+Start+2P&family=Fredoka:wght@400;600&family=Unbounded:wght@500;700&family=Bagel+Fat+One&display=swap">
 <!-- the tiny worlds (same ones the old cards used) -->
-<link rel="stylesheet" href="lab-v2.css?v=20261226">
+<link rel="stylesheet" href="lab-v2.css?v=20261227">
 <style>
 :root{
   --bg:#F4EAEB; --ink:#3A2A2D; --ink-2:#5A4A4F; --muted:#6E5E63;
@@ -98,16 +98,17 @@ button{font:inherit;color:inherit}
 .flipper{transition:transform .32s ease-in}
 .flipper.flip{transform:scaleX(0)}
 .disc,.rim{position:absolute;inset:0}
-.disc{transition:transform 1s var(--ease)}
 .rim{border-radius:50%;background:conic-gradient(from 20deg,#7FC4EC,#B59CF0,#F59AC3,#F8D79A,#94DCC2,#7FC4EC);opacity:.9;
   -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
 .disc svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wedge{cursor:pointer;transition:fill-opacity .25s,fill .25s}
 .wedge:hover{fill-opacity:.22}
-.wedge.on{fill-opacity:.55}
+.wedge.on{fill-opacity:.7}
+.bcover{pointer-events:none}
+.bcover path{fill:none;stroke:#fff;stroke-width:5}
 #stickers{position:absolute;inset:0;pointer-events:none}
 
-.stk{position:absolute;aspect-ratio:1;transition:transform 1s var(--ease)}
+.stk{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}
 .stk .bub{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;
   border:3px solid #fff;box-shadow:0 6px 16px #8A4A5C33,0 1px 3px #3A2A2D22;transition:box-shadow .3s,transform .3s var(--ease);
   font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(14px,2.6vw,24px)}
@@ -117,6 +118,8 @@ button{font:inherit;color:inherit}
 .stk .no{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--card);color:var(--plum);border-radius:999px;padding:2px 8px;
   font:italic 600 11px/1.3 'Playfair Display',serif;box-shadow:0 2px 6px #8A4A5C26;white-space:nowrap}
 .stk.on .bub{box-shadow:0 0 0 3px var(--plum),0 10px 22px #8A4A5C55;transform:scale(1.06)}
+.stk.pic .bub{visibility:hidden}
+.stk.pic .no{bottom:auto;top:50%;transform:translate(-50%,-50%)}
 .stk.on .no{background:var(--plum);color:var(--card)}
 
 .bevel{border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 1.5px #FFFFFFEE,inset 0 0 0 10px #FFFFFF26,inset 0 16px 26px #FFFFFF8C,inset 0 -20px 32px #3A2A2D1F}
@@ -133,12 +136,13 @@ button{font:inherit;color:inherit}
 .label .sub{font-size:clamp(10px,1.6vw,12px);color:var(--muted)}
 .label .hole{width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #3A2A2D44;margin-top:6px}
 
-.arm{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px #3A2A2D2E)}
+.arm{inset:auto !important;left:0 !important;top:-7.143% !important;width:114.286%;height:107.143%;pointer-events:none;filter:drop-shadow(0 6px 8px #3A2A2D2E)}
 
 /* ---------- panel ---------- */
 .panel{display:flex;flex-direction:column;gap:20px;padding-top:24px;min-width:0}
 .sides{display:flex;gap:4px;background:#EBDCDD;border-radius:999px;padding:4px;align-self:flex-start}
-.sides button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s}
+.sides button{border:0;border-radius:999px;padding:7px 20px 8px;min-height:48px;background:transparent;font-weight:600;font-size:13px;line-height:1.3;cursor:pointer;transition:background .2s}
+.sides small{display:block;font-weight:400;font-size:11.5px;opacity:.8;white-space:nowrap}
 .sides button:hover{background:#F6ECEE}
 .sides button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 
@@ -155,6 +159,10 @@ button{font:inherit;color:inherit}
 .chip{background:var(--sage-bg);color:var(--sage);border-radius:999px;padding:4px 12px;font-size:12px;white-space:nowrap}
 .btn{border:0;cursor:pointer;background:var(--ink);color:var(--card);border-radius:999px;padding:12px 20px;min-height:44px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{color:var(--card);background:#2A1E21}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--card)}
+.btn[hidden]{display:none}
+.nowacts{display:flex;gap:8px;flex-wrap:wrap}
 .round{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
 .round:hover{background:var(--ink);color:var(--card)}
 
@@ -208,10 +216,14 @@ button{font:inherit;color:inherit}
   .stage{width:min(540px,calc(100% - 44px));margin-right:44px}  /* room for the tonearm */
   .panel{padding-top:28px}
   .sides{align-self:stretch}
-  .sides button{flex:1;padding:10px 8px;font-size:12px}
+  .sides button{flex:1;padding:7px 4px 8px}
+}
+@media (max-width: 480px){
+  .nowacts{gap:6px;flex-wrap:nowrap}
+  .nowacts .btn{padding:12px 13px;font-size:13px;white-space:nowrap}
 }
 @media (prefers-reduced-motion: reduce){
-  .disc,.stk,.flipper{transition:none}
+  .flipper{transition:none}
   .label .ring{animation:none}
   .labpc .eye{transition:none}
   .labpc .cur{animation:none}
@@ -246,7 +258,7 @@ button{font:inherit;color:inherit}
       <div class="glass" aria-hidden="true"></div>
       <div class="flipper" id="flipper">
         <div class="disc" id="disc">
-          <div class="rim" aria-hidden="true"></div>
+          <div class="rim" id="rim" aria-hidden="true"></div>
           <svg viewBox="-350 -350 700 700" id="discSvg" aria-hidden="true"></svg>
           <div id="stickers"></div>
         </div>
@@ -265,7 +277,7 @@ button{font:inherit;color:inherit}
         <span class="hole"></span>
       </div>
       <!-- tonearm: pivot top-right, needle rests on the outer grooves just above the chosen sticker -->
-      <svg class="arm" viewBox="-350 -350 700 700" aria-hidden="true" fill="none">
+      <svg class="arm" viewBox="-350 -400 800 750" aria-hidden="true" fill="none">
         <defs>
           <linearGradient id="armG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E4D3"/><stop offset=".5" stop-color="#D8BFA7"/><stop offset="1" stop-color="#B99A80"/></linearGradient>
         </defs>
@@ -307,7 +319,10 @@ button{font:inherit;color:inherit}
         <span class="chip" id="nowCat"></span>
       </div>
       <div class="row">
-        <button class="btn" id="openBtn" type="button">Open card ↗</button>
+        <div class="nowacts">
+          <button class="btn" id="openBtn" type="button">Open card</button>
+          <a class="btn line" href="#" id="stepBtn" target="_blank" rel="noopener">Step inside ↗</a>
+        </div>
         <div style="display:flex;gap:8px">
           <button class="round" id="prevBtn" type="button" aria-label="Previous track">‹</button>
           <button class="round" id="nextBtn" type="button" aria-label="Next track">›</button>
@@ -357,16 +372,44 @@ button{font:inherit;color:inherit}
    Starry Lab — the vinyl.
    Projects come from Supabase (star_projects), added in Keeper's room.
    Which side a project sits on:
-     · add the tag  side a  or  side b  in Keeper's room (it won't show as a chip), or
-     · leave it out: names matching SIDE_B below go to Side B, everything else to Side A.
+     · add the tag  side a / side b / side c / side d  in Keeper's room (it won't show as a chip), or
+     · leave it out: names matching SEASON go to Side B, names matching PLAY to Side C, everything else to Side A.
+     A side only shows up once something is on it. Aim for 10 tracks a side at most.
    What a project shows:
      · big picture = its tiny world from lab-v2.js; no world → its image_url; neither → a small poster
-     · sticker on the disc = image_url, else its emblem/character, else its initials
+     · picture on the disc = a photo changed in Keeper's room after the covers were made, else its cover
+       (lab-covers/), else image_url, else its emblem/character, else its initials
    ========================================================= */
-const SIDES = { A:{ name:'Side A', sub:'learn & tools' }, B:{ name:'Side B', sub:'play & talk' } };
-const SIDE_B = /quefory|keeper|christmas|bola.?salju|snow.?globe|novem|sudoku|song.?of.?the.?day|paralel|parallel|cinta|i ?love ?you|terima.?kasih|thank ?you/i;
+const SIDES = {
+  A:{ name:'Side A', sub:'learn & tools' },
+  B:{ name:'Side B', sub:'seasons' },
+  C:{ name:'Side C', sub:'play & talk' },
+  D:{ name:'Side D', sub:'bonus tracks' }
+};
+const SEASON = /christmas|bola.?salju|snow.?globe|de muse village|\/village\/?$/i;
+const PLAY = /quefory|keeper|novem|sudoku|song.?of.?the.?day|paralel|parallel|cinta|i ?love ?you|terima.?kasih|thank ?you/i;
+
+/* covers, all 560x560 with the subject in the middle: [test, file in lab-covers/, zoom on the small round sticker] */
+const COVERS_MADE = 1798223400000;   // photos uploaded later than this win over the cover
+const COVERS = [
+  [/snow.?globe|bola.?salju/i, 'snow-globe', 1.25],
+  [/christmas/i, 'christmas', 1.55],
+  [/i ?love ?you|aku.?cinta.?kamu/i, 'i-love-you', 1.35],
+  [/thank ?you|terima.?kasih/i, 'thank-you', 1.15],
+  [/purrfect|jam.?kosmik|\/tenses\/?$/i, 'tenses', 1.12],
+  [/ppangeul/i, 'ppangeul', 1.9],
+  [/fallac/i, 'fallacies', 1.6],
+  [/novem|sudoku/i, 'novem', 1],
+  [/quefory/i, 'quefory', 1.65],
+  [/tabula|gardenia/i, 'tabula', 1.65],
+  [/grind|study.?quest/i, 'grind', 1.75],
+  [/song.?of.?the.?day|\/song\/?$/i, 'song', 1.6],
+  [/paralel|parallel/i, 'somewhere', 1]
+];
 const NEEDLE = -24;              // where the needle touches the disc (deg, 0 = right, clockwise)
 const R_OUT = 340, R_IN = 228, R_STICKER = 284;
+const PLAYING = 51;             // the playing block is always this wide (deg); the others share the rest
+const COVER = 292;              // size of the cover behind that block
 
 /* little emblems for worlds that have no character of their own: [test, background, svg inside 0 0 100 100] */
 const EMBLEMS = [
@@ -381,7 +424,7 @@ const EMBLEMS = [
 /* ========================================================= */
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const state = { side:'A', idx:0, rot:0, open:false, lastFocus:null };
+const state = { side:'A', idx:0, cuts:null, on:null, raf:0, open:false, lastFocus:null };
 let PROJECTS = [];
 const items = () => PROJECTS.filter(p => p.side === state.side);
 const rad = d => d * Math.PI / 180;
@@ -396,18 +439,20 @@ function fromRow(r){
   const { safeUrl, tint } = SL;
   const url = safeUrl(r.url), name = String(r.name || 'Untitled');
   const raw = String(r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
-  const sideTag = raw.find(t => /^side\s*[ab]$/i.test(t));
+  const sideTag = raw.find(t => /^side\s*[a-d]$/i.test(t));
   const tags = raw.filter(t => t !== sideTag);
   const src = { ...r, name, url: url || '' };
   const w = W && W.find(src);
   const em = EMBLEMS.find(([re]) => re.test(name + ' ' + (url || '')));
+  const cv = COVERS.find(([re]) => re.test(name + ' ' + (url || '')));
+  const thumb = safeUrl(r.image_url), fresh = +(/\/(\d{13})-[^/]*$/.exec(thumb || '') || [])[1] > COVERS_MADE;
   const parts = name.split(/\s+·\s+/);
   return {
     id: slug(name), title: name, short: parts.length > 1 ? parts[parts.length - 1] : '', src,
-    side: sideTag ? sideTag.slice(-1).toUpperCase() : (SIDE_B.test(name + ' ' + url) ? 'B' : 'A'),
+    side: sideTag ? sideTag.slice(-1).toUpperCase() : (SEASON.test(name + ' ' + url) ? 'B' : PLAY.test(name + ' ' + url) ? 'C' : 'A'),
     category: tags[0] || '', tags, desc: String(r.description || '').trim(), why: String(r.why || '').trim() || (w && w.why) || '',
     url: (w && w.personal) ? '' : url, personal: !!(w && w.personal),
-    thumb: safeUrl(r.image_url), icon: initials(name), color: tint(name), label: w && w.sticker ? w.sticker[0] : '',
+    thumb, cover: cv && !fresh ? 'lab-covers/' + cv[1] + '.jpg' : thumb, zoom: cv && !fresh ? cv[2] : 1, icon: initials(name), color: tint(name), label: w && w.sticker ? w.sticker[0] : '',
     world: w || null, char: W && W.char ? W.char(src) : '', peek: W && W.peek ? W.peek(src) : '',
     emblem: em ? { bg: em[1], svg: `<svg viewBox="0 0 100 100" aria-hidden="true">${em[2]}</svg>` } : null
   };
@@ -417,7 +462,7 @@ function fromRow(r){
 function face(el, p){
   el.textContent = ''; el.classList.remove('char');
   el.style.color = fg(p);
-  if (p.thumb){ el.style.background = '#fff'; const img = new Image(); img.src = p.thumb; img.alt = ''; img.loading = 'lazy'; el.appendChild(img); }
+  if (p.cover){ el.style.background = '#fff'; const img = new Image(); img.src = p.cover; img.alt = ''; if (p.zoom !== 1) img.style.transform = `scale(${p.zoom})`; img.addEventListener('error', () => { p.cover = ''; face(el, p); }); el.appendChild(img); }
   else if (p.emblem){ el.style.background = p.emblem.bg; el.innerHTML = p.emblem.svg; }
   else if (p.char){ el.style.background = p.color; el.classList.add('char'); el.innerHTML = p.char; }
   else { el.style.background = p.color; el.textContent = p.icon; }
@@ -452,30 +497,27 @@ function mountWorld(box, p){
 }
 
 function buildDisc(){
-  const list = items(), n = list.length, a = 360 / n;
+  const list = items(), n = list.length;
   const svg = $('discSvg'), st = $('stickers');
-  let html = '';
+  let html = '<defs>' + list.map((p,i) => `<clipPath id="cut${i}"><path/></clipPath>`).join('') + '</defs>';
   [330,316,302,214,200,186].forEach((r,k) => html += `<circle r="${r}" fill="none" stroke="#fff" stroke-opacity="${k<3?.4:.32}"/>`);
-  list.forEach((p,i) => {
-    const s = -90 + i*a, e = s + a;
-    const d = n === 1
-      ? `M ${R_OUT} 0 A ${R_OUT} ${R_OUT} 0 1 1 -${R_OUT} 0 A ${R_OUT} ${R_OUT} 0 1 1 ${R_OUT} 0 M ${R_IN} 0 A ${R_IN} ${R_IN} 0 1 0 -${R_IN} 0 A ${R_IN} ${R_IN} 0 1 0 ${R_IN} 0 Z`
-      : `M ${pt(R_OUT,s)} A ${R_OUT} ${R_OUT} 0 0 1 ${pt(R_OUT,e)} L ${pt(R_IN,e)} A ${R_IN} ${R_IN} 0 0 0 ${pt(R_IN,s)} Z`;
-    html += `<path class="wedge" data-i="${i}" d="${d}" fill-rule="evenodd" fill="#FFFFFF" fill-opacity=".08" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>`;
-  });
+  list.forEach((p,i) => html += `<path class="wedge" data-i="${i}" fill="${p.color}" fill-opacity=".08" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>`);
+  list.forEach((p,i) => html += `<g class="bcover" opacity="0"><image width="${COVER}" height="${COVER}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cut${i})"/><path/></g>`);
   svg.innerHTML = html;
   svg.querySelectorAll('.wedge').forEach(w => w.addEventListener('click', () => tap(+w.dataset.i)));
+  svg.querySelectorAll('.bcover image').forEach((im,i) => {
+    if (!list[i].cover) return;
+    im.addEventListener('error', () => { list[i].cover = ''; svg.querySelectorAll('.bcover')[i].style.display = 'none'; st.children[i].classList.remove('pic'); });
+    im.setAttribute('href', list[i].cover);
+  });
 
-  // stickers: as big as the groove band allows (max 100 of 700 units)
-  const arc = 2 * Math.PI * R_STICKER / Math.max(n, 1);
+  // round stickers: as big as the groove band allows (max 100 of 700 units)
+  const arc = 2 * Math.PI * R_STICKER * (n > 1 ? (360 - PLAYING) / (n - 1) : 360) / 360;
   const size = Math.min(100, arc * .74) / 7;          // in % of the disc
   st.innerHTML = '';
   list.forEach((p,i) => {
-    const c = -90 + (i + .5)*a;
-    const x = 50 + (R_STICKER*Math.cos(rad(c)))/7, y = 50 + (R_STICKER*Math.sin(rad(c)))/7;
     const el = document.createElement('div');
-    el.className = 'stk';
-    el.style.cssText = `left:${x - size/2}%;top:${y - size/2}%;width:${size}%`;
+    el.className = 'stk'; el.style.width = size + '%';
     const bub = document.createElement('div'); bub.className = 'bub'; face(bub, p);
     const no = document.createElement('span'); no.className = 'no'; no.textContent = code(i);
     el.append(bub, no); st.appendChild(el);
@@ -498,26 +540,68 @@ function buildDisc(){
   });
 }
 
-let shownNow = null;
-function update(){
-  const list = items(), n = list.length, a = 360 / n, p = list[state.idx];
-  let target = NEEDLE - (-90 + (state.idx + .5)*a);
-  while (target - state.rot > 180) target -= 360;
-  while (target - state.rot < -180) target += 360;
-  state.rot = target;
-  $('disc').style.transform = `rotate(${state.rot}deg)`;
-  document.querySelectorAll('.stk').forEach((s,i) => { s.style.transform = `rotate(${-state.rot}deg)`; s.classList.toggle('on', i === state.idx); });
-  document.querySelectorAll('.wedge').forEach((w,i) => {
-    const on = i === state.idx;
-    w.classList.toggle('on', on);
-    w.setAttribute('fill', on ? list[i].color : '#FFFFFF');
+/* Where the cuts between blocks fall (deg) when track i plays: its block sits on the needle, the others share what is left. */
+function cutsFor(i, n){
+  if (n === 1) return [NEEDLE - 180, NEEDLE + 180];
+  const rest = (360 - PLAYING) / (n - 1), s = NEEDLE - PLAYING / 2;
+  return Array.from({ length: n + 1 }, (_, k) => k <= i ? s - (i - k) * rest : s + PLAYING + (k - i - 1) * rest);
+}
+function sector(s, e){
+  if (e - s > 359.9) e = s + 359.9;
+  const big = e - s > 180 ? 1 : 0;
+  return `M ${pt(R_OUT,s)} A ${R_OUT} ${R_OUT} 0 ${big} 1 ${pt(R_OUT,e)} L ${pt(R_IN,e)} A ${R_IN} ${R_IN} 0 ${big} 0 ${pt(R_IN,s)} Z`;
+}
+/* draw the disc for a set of cuts; on[i] = how much block i is the playing one (0 to 1) */
+function draw(){
+  const { cuts, on } = state, svg = $('discSvg');
+  const clips = svg.querySelectorAll('clipPath path'), wedges = svg.querySelectorAll('.wedge'), covers = svg.querySelectorAll('.bcover');
+  const stk = $('stickers').children, list = items();
+  $('rim').style.transform = `rotate(${cuts[0]}deg)`;
+  list.forEach((p,i) => {
+    const d = sector(cuts[i], cuts[i+1]), c = rad((cuts[i] + cuts[i+1]) / 2);
+    const x = R_STICKER * Math.cos(c), y = R_STICKER * Math.sin(c);
+    const c2 = c + (p.cover ? on[i] * rad(PLAYING/2 - 6) : 0);      // on a cover the number tag tucks into the lower corner
+    wedges[i].setAttribute('d', d);
+    stk[i].style.left = 50 + R_STICKER*Math.cos(c2)/7 + '%'; stk[i].style.top = 50 + R_STICKER*Math.sin(c2)/7 + '%';
+    covers[i].setAttribute('opacity', p.cover ? on[i].toFixed(3) : 0);
+    if (!on[i] || !p.cover) return;
+    clips[i].setAttribute('d', d);
+    const im = covers[i].firstElementChild; im.setAttribute('x', x - COVER/2); im.setAttribute('y', y - COVER/2);
+    covers[i].lastElementChild.setAttribute('d', d);
   });
+}
+function spin(jump){
+  const n = items().length, i = state.idx, to = cutsFor(i, n), goal = to.slice(1).map((_, k) => +(k === i));
+  cancelAnimationFrame(state.raf);
+  if (jump || reduce.matches || !state.cuts || state.cuts.length !== to.length){ state.cuts = to; state.on = goal; draw(); return; }
+  const from = state.cuts, was = state.on;
+  const turn = 360 * Math.round((from[i] + from[i+1] - to[i] - to[i+1]) / 720);      // the short way round
+  let t0 = 0;
+  const step = t => {
+    t0 = t0 || t;
+    const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+    state.cuts = to.map((v, j) => from[j] + (v + turn - from[j]) * e);
+    state.on = goal.map((v, j) => was[j] + (v - was[j]) * Math.min(1, e * 1.15));
+    draw();
+    if (k < 1) state.raf = requestAnimationFrame(step); else { state.cuts = to; state.on = goal; draw(); }
+  };
+  state.raf = requestAnimationFrame(step);
+}
+
+let shownNow = null;
+function update(jump){
+  const list = items(), p = list[state.idx];
+  spin(jump === true);
+  document.querySelectorAll('.stk').forEach((s,i) => { const on = i === state.idx; s.classList.toggle('on', on); s.classList.toggle('pic', on && !!list[i].cover); });
+  document.querySelectorAll('.wedge').forEach((w,i) => w.classList.toggle('on', i === state.idx));
   document.querySelectorAll('.trk').forEach((t,i) => t.setAttribute('aria-current', i === state.idx));
   $('nowTag').textContent = 'now playing · ' + code(state.idx);
   if (shownNow !== p){ mountWorld($('nowWorld'), p); shownNow = p; }
   $('nowTitle').textContent = p.short || p.title;
   $('nowCat').textContent = p.category;
   $('nowCat').hidden = !p.category;
+  $('stepBtn').hidden = !p.url; $('stepBtn').href = p.url || '#';
+  $('stepBtn').setAttribute('aria-label', 'Step inside ' + (p.short || p.title) + ' (opens in a new tab)');
   $('sides').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === state.side));
 }
 
@@ -526,8 +610,7 @@ function tap(i){ i === state.idx ? openCard() : select(i); }
 
 function setSide(side, idx = 0){
   if (side === state.side){ select(idx); return; }
-  const swap = () => { state.side = side; state.idx = idx; state.rot = 0; buildDisc();
-    $('disc').style.transition = 'none'; update(); $('disc').offsetWidth; $('disc').style.transition = ''; };
+  const swap = () => { state.side = side; state.idx = idx; buildDisc(); update(true); };
   if (reduce.matches){ swap(); return; }
   const f = $('flipper'); f.classList.add('flip');
   setTimeout(() => { swap(); f.classList.remove('flip'); }, 320);
@@ -657,7 +740,7 @@ $('stage').addEventListener('keydown', e => {
   const used = Object.keys(SIDES).filter(k => PROJECTS.some(p => p.side === k));
   used.forEach(k => {
     const v = SIDES[k], b = document.createElement('button');
-    b.type = 'button'; b.dataset.side = k; b.textContent = v.name + ' · ' + v.sub;
+    b.type = 'button'; b.dataset.side = k; b.innerHTML = `${v.name}<small>${v.sub}</small>`;
     b.addEventListener('click', () => setSide(k));
     $('sides').appendChild(b);
   });
@@ -666,7 +749,7 @@ $('stage').addEventListener('keydown', e => {
   state.side = fromHash ? fromHash.side : used[0];
   buildDisc();
   state.idx = fromHash ? items().indexOf(fromHash) : 0;
-  $('disc').style.transition = 'none'; update(); $('disc').offsetWidth; $('disc').style.transition = '';
+  update(true);
   if (fromHash) openCard();
   else {                                        // greet once per visit
     let seen = false;
