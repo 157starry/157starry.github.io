@@ -51,13 +51,14 @@ header span{display:inline-block}
 #lab svg,.rnd svg,#turn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .busy #lab,.busy .rnd{opacity:0;pointer-events:none}
 #turn{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px 10px 16px;border-radius:99px;font-weight:600;color:#2b1d47;background:linear-gradient(115deg,#ffe9b0,#ffc9e4 35%,#cfc0ff 70%,#bfe6ff);box-shadow:0 4px 16px #1d144055,inset 0 0 0 1.5px #fff8}
+.names small{color:#8a6a4a!important}.names small.gold{color:#3a1420!important;background:#ffd873;border-radius:99px;padding:2px 12px;font-weight:600}
 .shut{text-align:center}.shut svg{width:84px;height:84px;margin:4px 0 6px;transform:rotate(-9deg)}
 </style>
 <main id="front">
 <div id="stage" aria-hidden="true"></div>
 <header><h1>de Muse Village</h1><p><span>33 letters for 33 friends.</span> <span id="tag">Sealed with love.</span></p></header>
 <a id="lab" href="../lab.html" aria-label="Back to Starry Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-<button id="mine" class="rnd" aria-label="Open letters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z"/></svg></button>
+<button id="mine" class="rnd" aria-label="Everyone in the village" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z"/></svg></button>
 <div id="dock"><button id="turn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6" width="10" height="14.5" rx="1.6" transform="rotate(-9 9.5 13)"/><rect x="9.5" y="4.5" width="10" height="14.5" rx="1.6" transform="rotate(9 14.5 12)"/></svg>Turn to the oracle</button></div>
 <button id="snd" aria-label="Music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <style>
@@ -265,10 +266,10 @@ function replyHead(p,g){if(g.sender=='Tarry')return[];const w=citizen(g.sender);
  return[el('div',{className:'re'},i.content.firstChild,el('div',{},el('b',{textContent:`${w?w.name:g.sender} replied to Tarry’s letter`}),w&&w!=p&&w.letters.some(l=>l.sender=='Tarry')?txt('Re: For '+w.name,()=>read(w)):''))]}
 async function read(p){const my=++turn,b=find(p.id),has=p.letters.length;$('sheet').classList.remove('on');document.body.classList.add('busy');if(b){face(b);if(has)setTimeout(()=>{if(my==turn){lidK=b;burst(b,50)}},still?0:450)}
  await wait(has?1350:800);if(my!=turn)return;
- if(!has)return sheet(h2('For '+p.name),el('div',{className:'shut'},seal(),P('This letter is sealed. Only '+p.name+' knows what it says.')),...(open().length?[go('Read an open letter',names)]:[]));
+ if(!has)return sheet(h2('For '+p.name),el('div',{className:'shut'},seal(),P('This letter is sealed. Only '+p.name+' knows what it says.')),go('See everyone',names));
  const host=p.name=='Tarry'&&p.letters[0].sender=='Tarry';
- sheet(h2(host?'From Tarry, for everyone':'For '+p.name),...p.letters.flatMap((g,i)=>{const a=el('article',{className:'letter'},...replyHead(p,g),P(g.body),el('div',{className:'sign'},el('b',{textContent:g.sender}),seal()));return host&&i==1?[el('h2',{textContent:'For Tarry',style:'margin-top:26px'}),a]:[a]}),...(open().length>1?[go('Read another letter',names)]:[]))}
-function names(){turn++;rest();lidK=null;sheet(h2('Open letters'),el('ul',{className:'names'},...open().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>el('li',{},el('button',{textContent:p.name,onclick:()=>read(p)})))))}
+ sheet(h2(host?'From Tarry, for everyone':'For '+p.name),...p.letters.flatMap((g,i)=>{const a=el('article',{className:'letter'},...replyHead(p,g),P(g.body),el('div',{className:'sign'},el('b',{textContent:g.sender}),seal()));return host&&i==1?[el('h2',{textContent:'For Tarry',style:'margin-top:26px'}),a]:[a]}),go('Read another letter',names))}
+function names(){turn++;rest();lidK=null;sheet(h2('Everyone in the village'),el('ul',{className:'names'},...[...people].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>el('li',{},el('button',{textContent:p.name,onclick:()=>read(p)}),el('small',{className:p.letters.length?'gold':'',textContent:p.letters.length?'Open':'Sealed'})))))}
 
 /* ---------- balik halaman: desa di depan, deck oracle di belakang ---------- */
 const F=$('front'),K=$('back');let side=false,flipping=false;
@@ -313,7 +314,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC||!wantMusic)return;if(a
 /* ---------- mulai ---------- */
 $('mine').onclick=names;
 (async()=>{const got=board();try{await Promise.race([document.fonts.load('italic 700 60px Playfair'),new Promise(r=>setTimeout(r,2500))])}catch{}
- const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();if(open().length){$('mine').hidden=false;$('tag').textContent='The gold ones are open to read.';size()}}
+ const r=await got;if(!r)sheet(h2('de Muse Village'),P('Couldn’t load the village. Refresh to try again.'));else{people=r;build();$('mine').hidden=false;if(open().length){$('tag').textContent='The gold ones are open to read.';size()}}
  if(location.hash=='#oracle')flip(true)})();
 if(LIVE)document.body.append(el('script',{src:'/views.js'}));
 }
