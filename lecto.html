@@ -496,6 +496,9 @@
       .starry .txt span,.starry .word,.starry .ttl,.starry .bt{color:transparent;-webkit-background-clip:text;background-clip:text;background-size:250% 100%;
         background-image:linear-gradient(100deg,#B8893A 0%,#F6DC9A 22%,#D9AD5B 40%,#FFF1C6 52%,#C99A48 66%,#F3D38A 82%,#B8893A 100%);
         filter:drop-shadow(0 0 5px rgba(246,214,140,.32));animation:skShine 6s linear infinite}}
+    /* gold ink is only painted inside the text box: a little extra room so slanted letters (S, f, y) aren't cut at the ends */
+    .starry .txt span{padding-inline:.22em;margin-inline:-.22em}
+    .starry.s-star .txt{max-width:144px}.starry.s-star .txt span,.starry.s-flip .fb .txt span,.starry.hscroll .txt span{margin-inline:0}
     @keyframes skShine{from{background-position:0% 0}to{background-position:250% 0}}
     .starry .sign,.starry .nlink,.starry .hintx,.starry .open,.starry .pg{color:#E2BC72}
     .starry .ctx{color:#D2BB86}
