@@ -1,0 +1,54 @@
+/* ---------------- Home: 3D sky · replaces living-sky.css + sky-v3.css ----------------
+   The constellation has real depth: drag it and it comes apart, let go and it gathers again.
+   Works together with sky-3d.js. Colours, weather and the title come from style.css. */
+.sky3d { position: relative; z-index: 1; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sky3d.drag { cursor: grabbing; }
+.sky3d .stars-bg, .sky3d .sky-hz, .sky3d .wx { position: absolute; }
+.sky3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* header (sizes and fonts live in style.css) · the ☆ is the A, gold like the moon, always an outline */
+.sky3d .sky-head { left: 0; right: 0; pointer-events: none; transition: opacity .35s; }
+.sky3d .sky-head a { pointer-events: auto; }
+.sky-title .gstar { color: #f1dcae; text-shadow: 0 0 8px rgba(241,220,174,.55), 0 0 22px rgba(241,220,174,.3); }
+.sky3d .sky-hint { bottom: 2.2%; font: italic 13px var(--serif); color: #a5a1bf; pointer-events: none; transition: opacity .35s; }
+
+/* section stars: always face the visitor, sized by depth */
+.st { position: absolute; left: 0; top: 0; width: 0; height: 0; color: #F5E3E2; text-decoration: none; outline: 0; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.st::before { content: ""; position: absolute; left: -58px; top: -26px; width: 116px; height: 92px; }
+.st svg { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; overflow: visible; filter: drop-shadow(0 0 8px rgba(245,227,226,.8)); transition: transform .3s; }
+.st.small svg { left: -10px; top: -10px; width: 20px; height: 20px; }
+.st:hover svg, .st:focus-visible svg { transform: scale(1.25) rotate(15deg); }
+.st.flash svg { animation: star-flash 1.2s ease-out; }
+.st .t { position: absolute; top: 20px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+.st .l { display: block; font: 500 clamp(15px, 1.6vw, 19px)/1.3 var(--serif-display); letter-spacing: .01em; }
+.st .d { display: block; font: italic clamp(12.5px, 1.2vw, 14px)/1.3 var(--serif); color: #b9b5d2; transition: color .3s; }
+.st:hover .d, .st:focus-visible .d { color: #e3b4c0; }
+.st:focus-visible .t { outline: 1px dashed #f1dcae; outline-offset: 4px; border-radius: 6px; }
+
+/* the young moon inside Cancer, with Venus above */
+.sky3d .birth { right: auto; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 2; }
+.sky3d .birth svg { position: absolute; left: 50%; top: 50%; overflow: visible; }
+.sky3d .birth:focus-visible { outline: 1px dashed #f1dcae; border-radius: 50%; }
+.sky3d svg.cancer { position: absolute; overflow: visible; z-index: 1; cursor: pointer; transition: opacity .35s; }
+.sky3d .cancer .c { opacity: .48; }
+.sky3d .cancer:hover .c, .sky3d .cancer.on .c { opacity: .9; }
+
+#stars { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+#stars .st { pointer-events: auto; }
+.sky3d .whisper { left: 0; top: 0; z-index: 5; font-size: 13px; }
+
+/* hover preview */
+.sky-card { position: fixed; z-index: 31; width: 220px; padding: 12px 15px; border-radius: 14px; background: rgba(24,24,52,.92); border: 1px solid rgba(217,167,180,.35); color: #F5E3E2; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
+.sky-card.on { opacity: 1; transform: none; }
+.sky-card b { display: block; font: 500 17px var(--serif-display); }
+.sky-card small { display: block; font: italic 12.5px var(--serif); color: #b9b5d2; margin-top: 1px; }
+.sky-card p { font: 14px/1.45 var(--serif); margin-top: 6px; color: #efe2e8; }
+@media (hover: none) { .sky-card { display: none; } }
+
+/* flying into a star */
+.sky3d.diving .sky-head, .sky3d.diving .sky-hint, .sky3d.diving .birth, .sky3d.diving .cancer, .sky3d.diving .whisper { opacity: 0; }
+.sky3d.diving .st, .sky3d.diving .birth, .sky3d.diving .cancer { pointer-events: none; }
+.sky-dive { position: fixed; inset: 0; z-index: 40; pointer-events: none; visibility: hidden; clip-path: circle(0 at 50% 50%); background: radial-gradient(circle at 50% 50%, var(--a) 0%, var(--t) 42%, #12152a 100%); }
+.sky-dive.open { visibility: visible; clip-path: circle(150% at 50% 50%); transition: clip-path .5s cubic-bezier(.5,0,.3,1); }
+.sky-dive.closing { visibility: visible; clip-path: circle(0 at 50% 50%); transition: clip-path .5s cubic-bezier(.6,0,.8,.4); }
+@media (prefers-reduced-motion: reduce) { .st svg, .st.flash svg { transition: none; animation: none; } }
