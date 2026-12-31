@@ -523,6 +523,9 @@
       background:linear-gradient(to top right,transparent 50%,rgba(232,199,122,.7) 50%,transparent calc(50% + 2.2px)) left/50% 100% no-repeat,
                  linear-gradient(to top left,transparent 50%,rgba(232,199,122,.7) 50%,transparent calc(50% + 2.2px)) right/50% 100% no-repeat}
 
+    .starry:not(.ruby) .env .ttl,.starry:not(.ruby) .env .open{z-index:4}
+    .starry:not(.ruby) .env .dstamp{background:#2A3163}
+
     /* ===== Ruby glitter: red glitter paper, same gold ink as Starry (any shape, all year; builds on .starry) ===== */
     .ruby{--veil:radial-gradient(75% 62% at 50% 50%,rgba(110,8,30,.58),rgba(110,8,30,.12) 100%)}
     .starry.ruby:not(.s-fold) .nb,.starry.ruby.s-fold .nb::before,.ruby .env,.ruby.s-book .bcover{background:var(--veil),linear-gradient(135deg,rgba(255,150,160,.2),transparent 38%,rgba(70,0,16,.3)),var(--glitter,none) 0 0/180px 180px,var(--nc)}
@@ -985,7 +988,7 @@
     function noteHtml(x) {
       if (x.color === "christmas") return xmasHtml(x);
       if (x.color === "ruby") glitter();
-      if ((x.color === "starry" || x.color === "ruby") && !x._sk) return noteHtml({ ...x, _sk: 1 }).replace('class="note ', `class="note starry ${x.color === "ruby" ? "ruby " : ""}`).replace('<div class="nb">', `<div class="nb">${GLIT(x)}`);
+      if ((x.color === "starry" || x.color === "ruby") && !x._sk) return noteHtml({ ...x, _sk: 1 }).replace('class="note ', `class="note starry ${x.color === "ruby" ? "ruby " : ""}`).replace('<div class="nb">', `<div class="nb">${GLIT(x)}`).replace('<div class="flap"></div>', (m) => x.color === "starry" ? m + GLIT(x) : m);
       if (x.color === "parchment" && !x._pk) return noteHtml({ ...x, _pk: 1 }).replace('class="note ', 'class="note old ');
       const shape = x.shape || "square";
       const style = `--nc:${COLORS[x.color] || COLORS.cream};--r:${(hash(x.id) * 4 - 2).toFixed(1)}deg`;
