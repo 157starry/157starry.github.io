@@ -238,7 +238,7 @@
     .env .flap{position:absolute;inset:0 0 auto 0;height:58%;background:var(--nc);filter:brightness(.965);clip-path:polygon(0 0,100% 0,50% 100%);
       box-shadow:inset 0 -1px 0 rgba(58,42,46,.08)}
     .env .ttl{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--hand);font-size:32px;color:var(--ink);padding:0 16px}
-    .env .open{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .env .open{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border-radius:0}   /* no pill: style.css has a global .open button */
     .s-envelope:focus-visible{outline:2px solid var(--mauve);outline-offset:6px}
     /* envelope ✦ (new): soft shaded flap, deckled liner edge, wax seal */
     .env2 .env{border-radius:4px;box-shadow:0 1px 2px rgba(58,42,46,.10),0 16px 30px -14px rgba(58,42,46,.42)}
@@ -515,6 +515,13 @@
     .starry .glit i.d{clip-path:none;border-radius:50%;background:#F4D68E;box-shadow:0 0 4px #F4D68E;animation-duration:3.6s}
     @keyframes skTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
     @media (prefers-reduced-motion:reduce){.starry .txt span,.starry .word,.starry .ttl,.starry .bt,.starry .glit i{animation:none}.starry .glit i{opacity:.7}}
+
+    /* navy envelope: a lighter flap with a thin gold edge, so it reads as an envelope (Jan 2027) */
+    .starry:not(.ruby) .env{background:radial-gradient(90% 60% at 100% 100%,rgba(212,170,90,.12),transparent 60%),var(--nc)}
+    .starry:not(.ruby) .env .flap{filter:none;background:linear-gradient(180deg,rgba(150,162,236,.40),rgba(120,132,214,.20)),var(--nc)}
+    .starry:not(.ruby):not(.env2) .env .flap::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(to top right,transparent 50%,rgba(232,199,122,.7) 50%,transparent calc(50% + 2.2px)) left/50% 100% no-repeat,
+                 linear-gradient(to top left,transparent 50%,rgba(232,199,122,.7) 50%,transparent calc(50% + 2.2px)) right/50% 100% no-repeat}
 
     /* ===== Ruby glitter: red glitter paper, same gold ink as Starry (any shape, all year; builds on .starry) ===== */
     .ruby{--veil:radial-gradient(75% 62% at 50% 50%,rgba(110,8,30,.58),rgba(110,8,30,.12) 100%)}
@@ -1335,7 +1342,11 @@
         el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
       });
       layout(true);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(true));
+      if (document.fonts && document.fonts.ready) {                              // measure the hearts only after the handwriting font is really there (Safari)
+        const fit = () => layout(true);
+        document.fonts.ready.then(fit);
+        if (!document.fonts.check('26px "Caveat"')) document.fonts.load('26px "Caveat"').then(fit, () => {});
+      }
       if (vAnim && vMonth) {
         vAnim = false;
         const nb = $("notes"), hd = $("vmonth");
